@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Strata, comment ça marche</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+button{font:inherit;color:inherit}
+.plate{background-image:linear-gradient(rgba(198,255,61,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,61,.06) 1px,transparent 1px);background-size:28px 28px}
+.belt{background-image:repeating-linear-gradient(90deg,#2A2F35 0 18px,#1A1D21 18px 40px);animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:40px 0}}
+.token{position:absolute;top:-14px;animation:ride 7s linear infinite}
+@keyframes ride{from{left:0}to{left:calc(100% - 44px)}}
+@media (prefers-reduced-motion: reduce){.belt,.token{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #141414; background: #FAF7F0; width: 100%; min-height: 1420px; box-sizing: border-box; padding-bottom: 80px">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.5px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #FF5DA2"></span><span style="width: 22px; height: 6px; border-radius: 3px; background: #FFC93C"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #141414"></span></span>STRATA</a>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid #141414">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Accueil</a>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 40px 0">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700">COMMENT ÇA MARCHE</span>
+<h1 style="margin: 10px 0 12px; font-size: 76px; letter-spacing: -3px; line-height: 0.95">De ton idée à ta porte.</h1>
+<p style="margin: 0 0 32px; font-size: 20px; color: #4A4740; max-width: 640px; line-height: 1.45">Notre atelier en cinq postes. Choisis ton parcours, puis clique sur un poste pour voir qui fait quoi.</p>
+
+<div role="group" aria-label="Choisir le parcours" style="display: inline-flex; padding: 6px; border-radius: 999px; border: 2px solid #141414; background: #FFFFFF; gap: 4px; margin-bottom: 28px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+</sc-for>
+</div>
+
+<section aria-label="L'atelier" class="plate" style="background-color: #0C0E11; color: #F2F2EE; border-radius: 40px; padding: 44px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Space Mono', monospace; font-size: 13px; color: #9AA3AB">
+<span><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #C6FF3D; margin-right: 8px"></span>ATELIER EN MARCHE</span>
+<span>{{stepsLabel}}</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<sc-for list="{{stations}}" as="st" hint-placeholder-count="5">
+<button type="button" onClick="{{st.pick}}" aria-pressed="{{st.on}}" style="{{st.style}}">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%">
+<span style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: {{st.numColor}}">{{st.n}}</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid #3A4046; color: #9AA3AB">{{st.badge}}</span>
+</span>
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="{{st.iconColor}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{st.icon}}"></path></svg>
+<span style="font-size: 22px; font-weight: 700; text-align: left">{{st.name}}</span>
+</button>
+</sc-for>
+</div>
+
+<div aria-hidden="true" style="position: relative; height: 22px; border-radius: 11px; border: 1px solid #3A4046" class="belt">
+<span class="token" style="width: 44px; height: 44px; border-radius: 10px; background: #FFC93C; border: 2px solid #141414; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"></path></svg></span>
+</div>
+</section>
+
+<section aria-live="polite" style="margin-top: 28px; border-radius: 32px; border: 2px solid #141414; background: #FFFFFF; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #FF5DA2">POSTE {{cur.n}}</span>
+<h2 style="margin: 10px 0 14px; font-size: 52px; letter-spacing: -2px; line-height: 1">{{cur.name}}</h2>
+<span style="display: inline-block; padding: 8px 14px; border-radius: 999px; background: #FFF6DC; border: 2px solid #141414; font-weight: 600; font-size: 15px">{{cur.duree}}</span>
+</div>
+<div style="flex: 1 1 260px; border-radius: 24px; background: #FFE3EF; padding: 24px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; margin-bottom: 10px">CE QUE TU FAIS</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 600">{{cur.you}}</p>
+</div>
+<div style="flex: 1 1 260px; border-radius: 24px; background: #0C0E11; color: #F2F2EE; padding: 24px">
+<div style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #C6FF3D">CE QUE NOUS FAISONS</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 600">{{cur.us}}</p>
+</div>
+</section>
+
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-size: 18px; color: #4A4740">Délai total estimé : <strong style="color: #141414">{{totalLabel}}</strong></p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="Enfants.dc.html" style="padding: 16px 24px; border-radius: 999px; background: #FFC93C; border: 2px solid #141414; font-weight: 700">Univers Enfants</a>
+<a href="Moto.dc.html" style="padding: 16px 24px; border-radius: 999px; background: #0C0E11; color: #C6FF3D; border: 2px solid #0C0E11; font-weight: 700">Univers Auto &amp; Moto</a>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+const STATIONS = [
+{n:'01',name:'Commande',icon:'M4 5h16v11H9l-5 4z M8 9h8 M8 12h5',both:true,
+ etagere:{you:'Tu choisis un produit, sa couleur, et tu commandes.',us:'On confirme ta commande par téléphone ou WhatsApp.',duree:'Quelques minutes'},
+ perso:{you:'Tu envoies un dessin, des photos, des cotes ou simplement ton idée.',us:'On étudie la faisabilité et on t’envoie un devis clair.',duree:'Devis sous [DÉLAI]'}},
+{n:'02',name:'Design 3D',icon:'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',both:false,
+ perso:{you:'Rien d’autre que répondre à nos éventuelles questions.',us:'On modélise ta pièce en 3D, aux bonnes cotes et prête à imprimer.',duree:'[DÉLAI]'}},
+{n:'03',name:'Validation',icon:'M3 12a9 9 0 1 0 3-6.7 M3 4v5h5 M12 8v4l3 2',both:false,
+ perso:{you:'Tu fais tourner l’aperçu 3D et tu valides. Deux retouches incluses, puis acompte.',us:'On ajuste jusqu’à ce que ce soit exactement ce que tu veux.',duree:'Selon tes retours'}},
+{n:'04',name:'Impression',icon:'M8 3h8v6H8z M5 9h14v4H5z M11 13h2l-1 3z M4 20h16',both:true,
+ etagere:{you:'Tu suis l’avancement de ta commande.',us:'Impression couche par couche, contrôle qualité et finition.',duree:'[DÉLAI]'},
+ perso:{you:'Tu suis l’avancement de ta commande.',us:'Impression couche par couche, contrôle qualité et finition.',duree:'[DÉLAI]'}},
+{n:'05',name:'Livraison',icon:'M2 6h11v10H2z M13 10h5l3 3v3h-8 M6 19a2 2 0 1 0 0.01 0 M17 19a2 2 0 1 0 0.01 0',both:true,
+ etagere:{you:'Tu paies à la livraison, en espèces ou par carte.',us:'Expédition partout au Maroc avec suivi du colis.',duree:'[DÉLAI] selon la ville'},
+ perso:{you:'Tu règles le solde à la livraison.',us:'Expédition partout au Maroc avec suivi du colis.',duree:'[DÉLAI] selon la ville'}}
+];
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { mode:'perso', sel:'02' }; }
+renderVals() {
+const s = this.state;
+const modes = [['etagere','Sur étagère'],['perso','Sur-mesure']].map(([id,label]) => ({ label, on: s.mode === id, pick: () => this.setState({ mode: id, sel: id === 'etagere' && (s.sel === '02' || s.sel === '03') ? '01' : s.sel }), style: 'padding: 12px 22px; border-radius: 999px; border: none; cursor: pointer; font-weight: 700; font-size: 16px; background: ' + (s.mode === id ? '#141414; color: #FFFFFF' : 'transparent; color: #141414') }));
+const stations = STATIONS.map(st => {
+const active = s.mode === 'perso' || st.both;
+const on = s.sel === st.n && active;
+return { n: st.n, name: st.name, icon: st.icon, on,
+badge: active ? (on ? 'SÉLECTIONNÉ' : 'ACTIF') : 'SAUTÉ',
+numColor: active ? '#FF5DA2' : '#3A4046',
+iconColor: active ? '#C6FF3D' : '#3A4046',
+pick: () => { if (active) this.setState({ sel: st.n }); },
+style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; min-height: 210px; border-radius: 24px; cursor: ' + (active ? 'pointer' : 'not-allowed') + '; text-align: left; color: ' + (active ? '#F2F2EE' : '#5A6168') + '; background: ' + (on ? '#1E2227' : '#15181C') + '; border: ' + (on ? '2px solid #C6FF3D' : '1px solid #2A2F35') + '; box-shadow: ' + (on ? '0 0 30px rgba(198,255,61,0.18)' : 'none') + '; opacity: ' + (active ? '1' : '0.55') };
+});
+const st = STATIONS.find(x => x.n === s.sel) || STATIONS[0];
+const txt = st[s.mode] || st.perso;
+const count = STATIONS.filter(x => s.mode === 'perso' || x.both).length;
+return {
+modes, stations,
+cur: { n: st.n, name: st.name, you: txt.you, us: txt.us, duree: txt.duree },
+stepsLabel: count + ' POSTES SUR 5',
+totalLabel: s.mode === 'perso' ? '[DÉLAI SUR-MESURE]' : '[DÉLAI ÉTAGÈRE]'
+};
+}
+}
+</script>
+</body>
+</html>

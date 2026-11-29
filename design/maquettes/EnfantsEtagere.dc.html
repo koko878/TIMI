@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Univers Enfants, l'étagère</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF6DC}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+button{font:inherit;color:inherit}
+.prod{transition:transform .25s}.prod:hover{transform:translateY(-8px) rotate(-2deg)}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #141414; background: #FFF6DC; width: 100%; min-height: 1520px; box-sizing: border-box; position: relative; padding-bottom: 80px">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="couches" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="rgba(0,0,0,0.13)"></rect></pattern></defs></svg>
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.5px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #FF5DA2"></span><span style="width: 22px; height: 6px; border-radius: 3px; background: #FFC93C"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #141414"></span></span>STRATA</a>
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFC93C; border: 2px solid #141414; font-weight: 700; font-size: 15px">Univers Enfants</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Enfants.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid #141414">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</a>
+<button aria-label="{{bagLabel}}" style="position: relative; width: 46px; height: 46px; border-radius: 999px; border: 2px solid #141414; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+<sc-if value="{{hasBag}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: #FF5DA2; border: 2px solid #141414; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{bag}}</span></sc-if>
+</button>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 40px 0">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #3D5AFE">01 · SUR ÉTAGÈRE</span>
+<h1 style="margin: 10px 0 12px; font-size: 76px; letter-spacing: -3px; line-height: 0.95">L'étagère.</h1>
+<p style="margin: 0 0 28px; font-size: 20px; color: #4A4740; max-width: 620px; line-height: 1.45">Prends un objet sur l'étagère pour le voir de près, choisis sa couleur, et il part chez toi.</p>
+
+<div role="group" aria-label="Filtrer par catégorie" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
+<section style="margin-bottom: 60px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0 24px; align-items: end">
+<sc-for list="{{row.items}}" as="p" hint-placeholder-count="4">
+<button type="button" class="prod" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="border: none; background: transparent; padding: 0; cursor: pointer; display: flex; justify-content: center">
+<svg aria-hidden="true" width="170" height="170" viewBox="0 0 120 120" style="max-width: 100%; height: auto; overflow: visible"><ellipse cx="60" cy="112" rx="38" ry="5" fill="rgba(0,0,0,0.18)"></ellipse><path d="{{p.d}}" fill="{{p.color}}" stroke="#141414" stroke-width="3" stroke-linejoin="round"></path><path d="{{p.d}}" fill="url(#couches)"></path></svg>
+</button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="height: 18px; border-radius: 6px; background: linear-gradient(#FFFFFF, #F1E6C8); border: 2px solid #141414; box-shadow: 0 18px 24px -14px rgba(0,0,0,0.35)"></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 16px 24px 0; text-align: center">
+<sc-for list="{{row.items}}" as="p" hint-placeholder-count="4">
+<div><div style="font-weight: 700; font-size: 17px">{{p.name}}</div><div style="font-family: 'Space Mono', monospace; font-size: 14px; color: #4A4740">{{p.priceLabel}}</div></div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: center; padding: 22px; border-radius: 24px; border: 2px solid #141414; font-weight: 600; font-size: 16px; background: #FFFFFF">
+<span>Paiement à la livraison</span><span>Expédié sous [DÉLAI]</span><span>Imprimé à la commande au Maroc</span>
+</div>
+</main>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(20,20,20,0.45); display: flex; justify-content: center; align-items: flex-start; padding: 110px 24px 24px">
+<div role="dialog" aria-modal="true" aria-label="{{sel.name}}" style="width: 100%; max-width: 1080px; background: #FFF6DC; border: 2px solid #141414; border-radius: 36px; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; position: relative">
+<button type="button" onClick="{{close}}" aria-label="Fermer" style="position: absolute; top: 20px; right: 20px; width: 46px; height: 46px; border-radius: 999px; border: 2px solid #141414; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+<div style="flex: 1 1 380px; min-height: 420px; border-radius: 28px; background: {{sel.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<svg aria-hidden="true" width="320" height="320" viewBox="0 0 120 120" style="max-width: 90%; height: auto; overflow: visible"><ellipse cx="60" cy="112" rx="40" ry="5" fill="rgba(0,0,0,0.2)"></ellipse><path d="{{sel.d}}" fill="{{color}}" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"></path><path d="{{sel.d}}" fill="url(#couches)"></path></svg>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #4A4740">Aperçu 3D à faire tourner : [À VENIR]</span>
+</div>
+
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #3D5AFE">{{sel.cat}}</span>
+<h2 style="margin: 0; font-size: 48px; letter-spacing: -1.5px; line-height: 1">{{sel.name}}</h2>
+<div style="font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700">{{totalLabel}}</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #4A4740">{{sel.desc}}</p>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Couleur : {{colorName}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="8">
+<button type="button" onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.on}}" style="{{s.style}}"></button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap">
+<div style="display: flex; align-items: center; border: 2px solid #141414; border-radius: 999px; background: #FFFFFF">
+<button type="button" onClick="{{minus}}" aria-label="Retirer un" style="width: 48px; height: 52px; border: none; background: transparent; cursor: pointer; font-size: 22px; font-weight: 700">−</button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700; font-size: 18px">{{qty}}</span>
+<button type="button" onClick="{{plus}}" aria-label="Ajouter un" style="width: 48px; height: 52px; border: none; background: transparent; cursor: pointer; font-size: 22px; font-weight: 700">+</button>
+</div>
+<button type="button" onClick="{{add}}" style="flex: 1 1 200px; min-height: 52px; border-radius: 999px; border: none; background: #141414; color: #FFFFFF; font-weight: 700; font-size: 17px; cursor: pointer"><span aria-live="polite">{{addLabel}}</span></button>
+</div>
+<a href="EnfantsPerso.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; border: 2px solid #141414; background: #FF5DA2; font-weight: 700; font-size: 16px">Personnaliser ce produit (prénom, motif)
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p style="margin: 0; font-size: 14px; color: #4A4740">PLA non toxique · Paiement à la livraison · Livraison partout au Maroc</p>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+const PRODUCTS = [
+{id:'dragon',cat:'Jouets',name:'Dragon articulé',price:89,color:'#1FB57A',bg:'#DDF6EA',d:'M8 84 Q24 44 44 70 Q60 92 76 64 Q90 40 108 44 L112 58 Q96 56 88 74 Q70 104 46 86 Q30 66 20 92 Z',desc:'Imprimé d’un seul bloc, chaque anneau bouge. Le jouet qu’on ne lâche plus.'},
+{id:'fusee',cat:'Déco chambre',name:'Fusée tirelire',price:129,color:'#3D5AFE',bg:'#E3E8FF',d:'M60 6 Q84 30 82 72 L96 96 L78 92 L74 104 L46 104 L42 92 L24 96 L38 72 Q36 30 60 6 Z',desc:'Une fente sur le dessus, un bouchon dessous pour récupérer ses économies.'},
+{id:'lune',cat:'Veilleuses',name:'Veilleuse lune',price:149,color:'#FFC93C',bg:'#FFF0C2',d:'M70 10 A48 48 0 1 0 110 82 A40 40 0 1 1 70 10 Z',desc:'Lumière douce et chaude, câble USB fourni. Parfaite pour s’endormir.'},
+{id:'dino',cat:'Rangement',name:'Porte-crayons dino',price:69,color:'#FF8A3D',bg:'#FFE6D4',d:'M18 104 L22 74 Q16 54 34 50 L60 48 Q66 22 88 20 Q106 22 106 36 Q102 46 88 44 L84 62 Q98 80 94 104 L80 104 L76 86 L42 88 L38 104 Z',desc:'Un dino qui garde les crayons et les feutres en place sur le bureau.'},
+{id:'pieuvre',cat:'Jouets',name:'Pieuvre articulée',price:79,color:'#FF5DA2',bg:'#FFE3EF',d:'M28 62 Q28 18 60 18 Q92 18 92 62 L100 100 L86 82 L78 104 L68 84 L60 106 L52 84 L42 104 L34 82 L20 100 Z',desc:'Huit tentacules qui ondulent. Douce au toucher, sans pièce détachable.'},
+{id:'nuage',cat:'Déco chambre',name:'Patère nuage',price:79,color:'#FFFFFF',bg:'#E8F2FF',d:'M24 90 Q6 90 8 72 Q10 56 28 58 Q30 32 56 34 Q72 16 92 34 Q114 34 112 58 Q120 74 106 90 Z',desc:'Pour accrocher le sac d’école ou le peignoir. Vis et chevilles fournies.'},
+{id:'puzzle',cat:'Jouets',name:'Puzzle animaux',price:119,color:'#B69CFF',bg:'#EFE8FF',d:'M22 44 L46 44 Q44 28 60 28 Q76 28 74 44 L98 44 L98 68 Q112 66 112 80 Q112 94 98 92 L98 108 L22 108 Z',desc:'Neuf pièces épaisses, faciles à saisir pour les petites mains.'},
+{id:'dents',cat:'Rangement',name:'Boîte à dents de lait',price:59,color:'#FFFFFF',bg:'#FFF0C2',d:'M30 28 Q60 10 90 28 Q98 62 86 100 Q78 106 72 88 Q60 74 48 88 Q42 106 34 100 Q22 62 30 28 Z',desc:'Une petite boîte en forme de dent, couvercle vissé. Souvenir garanti.'},
+{id:'voiture',cat:'Jouets',name:'Voiture à friction',price:99,color:'#FF5DA2',bg:'#FFE3EF',d:'M10 80 L16 60 Q28 42 48 42 L74 42 Q90 44 98 58 L110 62 Q114 70 112 80 Z M26 86 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z M76 86 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z',desc:'On la tire en arrière, on la lâche, elle file. Roues imprimées en place.'},
+{id:'toupie',cat:'Jouets',name:'Toupie',price:39,color:'#3D5AFE',bg:'#E3E8FF',d:'M60 8 L65 30 Q102 40 98 60 Q92 80 60 106 Q28 80 22 60 Q18 40 55 30 Z',desc:'Équilibrée pour tourner longtemps. Lot de 3 couleurs possible.'},
+{id:'etoile',cat:'Veilleuses',name:'Veilleuse étoile',price:139,color:'#FF8A3D',bg:'#FFE6D4',d:'M60 8 L74 42 L110 44 L82 66 L92 102 L60 82 L28 102 L38 66 L10 44 L46 42 Z',desc:'Une étoile qui brille en douceur, à poser ou à accrocher au mur.'},
+{id:'labyrinthe',cat:'Jouets',name:'Labyrinthe à bille',price:149,color:'#1FB57A',bg:'#DDF6EA',d:'M18 28 Q18 16 30 16 L90 16 Q102 16 102 28 L102 92 Q102 104 90 104 L30 104 Q18 104 18 92 Z M34 34 L86 34 L86 50 L50 50 L50 66 L86 66 L86 86 L34 86 L34 70',desc:'Une bille, un parcours, beaucoup de patience. Couvercle transparent.'}
+];
+const COLORS = [['Jaune soleil','#FFC93C'],['Rose bonbon','#FF5DA2'],['Bleu','#3D5AFE'],['Vert','#1FB57A'],['Orange','#FF8A3D'],['Lilas','#B69CFF'],['Blanc','#FFFFFF'],['Noir','#141414']];
+const CATS = ['Tout','Jouets','Déco chambre','Rangement','Veilleuses'];
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { cat:'Tout', open:null, color:null, qty:1, added:false, bag:0 }; }
+renderVals() {
+const s = this.state;
+const list = PRODUCTS.filter(p => s.cat === 'Tout' || p.cat === s.cat).map(p => ({ ...p, priceLabel: p.price + ' DH', aria: p.name + ', ' + p.price + ' DH', pick: () => this.setState({ open: p.id, color: p.color, qty: 1, added: false }) }));
+const rows = [];
+for (let i = 0; i < list.length; i += 4) rows.push({ items: list.slice(i, i + 4) });
+const cats = CATS.map(c => ({ label: c, on: s.cat === c, pick: () => this.setState({ cat: c }), style: 'padding: 12px 20px; border-radius: 999px; border: 2px solid #141414; font-weight: 600; font-size: 15px; cursor: pointer; background: ' + (s.cat === c ? '#141414; color: #FFFFFF' : '#FFFFFF; color: #141414') }));
+const sel = PRODUCTS.find(p => p.id === s.open) || PRODUCTS[0];
+const color = s.color || sel.color;
+const swatches = COLORS.map(([name, hex]) => ({ name, on: hex === color, pick: () => this.setState({ color: hex }), style: 'width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: ' + hex + '; border: 2px solid #141414; box-shadow: ' + (hex === color ? '0 0 0 3px #FFF6DC, 0 0 0 6px #141414' : 'none') }));
+const named = COLORS.find(c => c[1] === color);
+return {
+cats, rows, sel, color, swatches,
+colorName: named ? named[0] : 'Couleur d’origine',
+isOpen: !!s.open, qty: s.qty,
+totalLabel: (sel.price * s.qty) + ' DH',
+addLabel: s.added ? 'Ajouté au panier' : 'Ajouter au panier',
+bag: s.bag, hasBag: s.bag > 0, bagLabel: 'Panier, ' + s.bag + ' article(s)',
+close: () => this.setState({ open: null }),
+minus: () => this.setState({ qty: Math.max(1, s.qty - 1) }),
+plus: () => this.setState({ qty: Math.min(9, s.qty + 1) }),
+add: () => this.setState({ added: true, bag: s.bag + s.qty })
+};
+}
+}
+</script>
+</body>
+</html>

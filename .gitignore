@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Python (Atelier)
+__pycache__/
+.venv/
+
+# Divers
+.DS_Store

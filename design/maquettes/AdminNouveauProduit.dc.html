@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier admin, nouveau produit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F0E8}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+button,input,textarea,select{font:inherit;color:inherit}
+.ln{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 6px)}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #141414; background: #F3F0E8; width: 100%; min-height: 1560px; box-sizing: border-box; padding-bottom: 80px">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="couches-a" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="rgba(0,0,0,0.13)"></rect></pattern></defs></svg>
+
+<header style="background: #141414; color: #FAF7F0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 22px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px"><span style="width: 24px; height: 5px; border-radius: 3px; background: #FF5DA2"></span><span style="width: 18px; height: 5px; border-radius: 3px; background: #FFC93C"></span><span style="width: 24px; height: 5px; border-radius: 3px; background: #C6FF3D"></span></span>STRATA <span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 400; color: #9AA3AB">ATELIER ADMIN</span></div>
+<nav aria-label="Administration" style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 600"><a href="#">Commandes</a><a href="#">Demandes sur-mesure</a><a href="#" style="color: #FFC93C">Catalogue</a><a href="#">Stock filament</a></nav>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 36px 40px 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700">CATALOGUE · NOUVEAU PRODUIT</span>
+<h1 style="margin: 8px 0 0; font-size: 60px; letter-spacing: -2px; line-height: 1">Un fichier, une fiche en ligne.</h1>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; color: #4A4740; line-height: 1.5">Dépose le fichier tranché dans Bambu Studio. L'app calcule le prix, génère les photos et rédige la fiche. Tu valides, c'est publié.</p>
+</div>
+
+<sc-if value="{{noFile}}" hint-placeholder-val="{{ false }}">
+<section style="border: 3px dashed #141414; border-radius: 32px; background: #FFFFFF; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>
+<h2 style="margin: 0; font-size: 32px">Dépose ton modèle ici</h2>
+<p style="margin: 0; color: #4A4740; font-size: 16px">.gcode.3mf recommandé (temps et poids lus automatiquement) · .3mf ou .stl acceptés</p>
+<button type="button" onClick="{{load}}" style="margin-top: 8px; padding: 16px 26px; border-radius: 999px; border: none; background: #141414; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Charger dragon-articule.gcode.3mf (démo)</button>
+</section>
+</sc-if>
+
+<sc-if value="{{hasFile}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Fichier" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: #FFFFFF; border: 2px solid #141414; border-radius: 22px; padding: 16px 22px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #DDF6EA; border: 2px solid #141414; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11845A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<div><strong style="font-size: 17px">dragon-articule.gcode.3mf</strong><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #4A4740">Analysé · plateau 1 · 1 objet</div></div>
+</div>
+<button type="button" onClick="{{reset}}" style="padding: 10px 18px; border-radius: 999px; border: 2px solid #141414; background: transparent; cursor: pointer; font-weight: 600">Changer de fichier</button>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<section aria-label="Analyse et prix" style="flex: 1 1 380px; background: #FFFFFF; border: 2px solid #141414; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">01 · LU DANS LE FICHIER</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Temps d'impression</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">3 h 00</div></div>
+<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Filament</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">60 g PLA</div></div>
+<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Dimensions</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">[L x l x h]</div></div>
+<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Couleurs AMS</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">1</div></div>
+</div>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; margin-top: 6px">02 · PRIX (FORMULES DU BUSINESS CASE)</span>
+<div style="display: flex; justify-content: space-between; font-size: 16px"><span style="color: #4A4740">Coût de revient</span><strong style="font-family: 'Space Mono', monospace">{{costLabel}}</strong></div>
+<div role="group" aria-label="Prix de vente" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{prices}}" as="p" hint-placeholder-count="3">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div style="{{marginBox}}">
+<div style="display: flex; justify-content: space-between; font-weight: 700"><span>Marge unitaire</span><span style="font-family: 'Space Mono', monospace">{{marginLabel}}</span></div>
+<div style="font-size: 14px; margin-top: 4px">{{marginHint}}</div>
+</div>
+</section>
+
+<section aria-label="Photos générées" style="flex: 2 1 560px; background: #FFFFFF; border: 2px solid #141414; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline">
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">03 · PHOTOS GÉNÉRÉES DEPUIS TON MODÈLE</span>
+<span style="font-size: 14px; color: #4A4740">{{photoCount}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<sc-for list="{{shots}}" as="sh" hint-placeholder-count="4">
+<button type="button" onClick="{{sh.pick}}" aria-pressed="{{sh.on}}" aria-label="{{sh.aria}}" style="{{sh.style}}">
+<span style="{{sh.scene}}">
+<svg aria-hidden="true" width="{{sh.size}}" height="{{sh.size}}" viewBox="0 0 120 120" style="overflow: visible"><ellipse cx="60" cy="110" rx="36" ry="5" fill="rgba(0,0,0,0.2)"></ellipse><path d="M8 84 Q24 44 44 70 Q60 92 76 64 Q90 40 108 44 L112 58 Q96 56 88 74 Q70 104 46 86 Q30 66 20 92 Z" fill="{{color}}" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"></path><path d="M8 84 Q24 44 44 70 Q60 92 76 64 Q90 40 108 44 L112 58 Q96 56 88 74 Q70 104 46 86 Q30 66 20 92 Z" fill="url(#couches-a)"></path></svg>
+<sc-if value="{{sh.is360}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; bottom: 10px; right: 10px; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #141414; color: #FFFFFF">360°</span></sc-if>
+<span style="{{sh.check}}">✓</span>
+</span>
+<span style="display: flex; justify-content: space-between; width: 100%; font-size: 15px; font-weight: 700; padding: 10px 4px 0">{{sh.label}}<span style="font-weight: 400; color: #4A4740; font-size: 13px">{{sh.state}}</span></span>
+</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Couleur des rendus" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px">
+<span style="font-weight: 700">Couleur des rendus :</span>
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="{{c.style}}"></button>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFF6DC; font-size: 14px; color: #4A4740">Rendus fidèles au modèle et au filament choisi. Remplace-les par de vraies photos dès la première impression.</p>
+</section>
+</div>
+
+<section aria-label="Fiche produit" style="background: #FFFFFF; border: 2px solid #141414; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 100%"><span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">04 · FICHE RÉDIGÉE PAR L'IA, À RELIRE</span></div>
+<div style="flex: 2 1 460px; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">Nom du produit
+<input type="text" value="Dragon articulé" style="border: 2px solid #141414; border-radius: 14px; padding: 12px 14px; font-size: 18px; font-weight: 700"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">Description
+<textarea rows="3" style="border: 2px solid #141414; border-radius: 14px; padding: 12px 14px; font-size: 16px; resize: vertical; line-height: 1.5">Imprimé d’un seul bloc, chaque anneau bouge. Le jouet qu’on ne lâche plus, en PLA non toxique, sans pièce détachable.</textarea></label>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">Univers
+<select style="border: 2px solid #141414; border-radius: 12px; padding: 11px; font-size: 15px; background: #FFFFFF"><option>Enfants</option><option>Auto &amp; Moto</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px">Catégorie
+<select style="border: 2px solid #141414; border-radius: 12px; padding: 11px; font-size: 15px; background: #FFFFFF"><option>Jouets</option><option>Déco chambre</option><option>Rangement</option><option>Veilleuses</option></select></label>
+</div>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4"><input type="checkbox" checked="{{rights}}" onChange="{{toggleRights}}" style="width: 20px; height: 20px; margin-top: 1px; accent-color: #141414"> J'ai le droit de vendre ce modèle (création perso ou licence commerciale)</label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4"><input type="checkbox" checked style="width: 20px; height: 20px; margin-top: 1px; accent-color: #141414"> Proposer « Personnaliser ce produit »</label>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: flex-end">
+<sc-if value="{{published}}" hint-placeholder-val="{{ false }}">
+<a href="EnfantsEtagere.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; background: #DDF6EA; border: 2px solid #141414; font-weight: 700">En ligne sur l'étagère Enfants · Voir</a>
+</sc-if>
+<span style="font-size: 14px; color: #4A4740">{{publishHint}}</span>
+<button type="button" style="padding: 17px 24px; border-radius: 999px; border: 2px solid #141414; background: transparent; font-weight: 700; font-size: 16px; cursor: pointer">Enregistrer en brouillon</button>
+<button type="button" onClick="{{publish}}" style="{{publishStyle}}">{{publishLabel}}</button>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+const BASE_COST = 63.5;
+const SHOTS = [
+['studio','Rendu studio','background: #FFFFFF; background-image: radial-gradient(circle at 50% 40%, #FFFFFF, #E9E6DE);',130,false],
+['chambre','Ambiance chambre','background: linear-gradient(#FFE3EF 0 68%, #F1E6C8 68% 72%, #FFF6DC 72%);',110,false],
+['detail','Détail des couches','background: #F3F0E8;',230,false],
+['tour','Vue 360°','background: #141414;',120,true]
+];
+const COLORS = [['Vert','#1FB57A'],['Rose bonbon','#FF5DA2'],['Bleu','#3D5AFE'],['Jaune soleil','#FFC93C'],['Lilas','#B69CFF']];
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { file: true, price: 99, picked: ['studio','chambre','tour'], color: '#1FB57A', rights: false, published: false }; }
+renderVals() {
+const s = this.state;
+const cost = BASE_COST + s.price * 0.01;
+const margin = s.price - cost;
+const pct = Math.round(margin / s.price * 100);
+const good = pct >= 30;
+const prices = [89, 99, 109].map(p => ({ label: p + ' DH' + (p === 99 ? ' · conseillé' : ''), on: s.price === p, pick: () => this.setState({ price: p, published: false }), style: 'padding: 11px 16px; border-radius: 999px; border: 2px solid #141414; cursor: pointer; font-weight: 700; font-size: 15px; background: ' + (s.price === p ? '#141414; color: #FFFFFF' : '#FFFFFF; color: #141414') }));
+const shots = SHOTS.map(([id, label, scene, size, is360]) => { const on = s.picked.includes(id); return { label, is360, size, on,
+aria: label + (on ? ', retenue' : ', non retenue'),
+state: on ? 'retenue' : 'écartée',
+pick: () => this.setState({ picked: on ? s.picked.filter(x => x !== id) : s.picked.concat(id), published: false }),
+scene: 'position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: 18px; overflow: hidden; ' + scene + ' opacity: ' + (on ? '1' : '0.45'),
+check: 'position: absolute; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #141414; background: ' + (on ? '#C6FF3D' : '#FFFFFF') + '; color: ' + (on ? '#141414' : 'transparent'),
+style: 'border: none; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; text-align: left' }; });
+const colors = COLORS.map(([name, hex]) => ({ name, on: s.color === hex, pick: () => this.setState({ color: hex }), style: 'width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: ' + hex + '; border: 2px solid #141414; box-shadow: ' + (s.color === hex ? '0 0 0 3px #FFFFFF, 0 0 0 5px #141414' : 'none') }));
+const ready = s.rights && s.picked.length > 0;
+return {
+noFile: !s.file, hasFile: s.file,
+load: () => this.setState({ file: true }),
+reset: () => this.setState({ file: false, published: false }),
+costLabel: cost.toFixed(1).replace('.', ',') + ' DH',
+prices,
+marginLabel: margin.toFixed(0) + ' DH · ' + pct + ' %',
+marginHint: good ? 'Bonne marge pour un produit catalogue.' : 'Marge faible : la livraison et les refus mangent le bénéfice. Monte le prix ou garde-le en produit d’appel.',
+marginBox: 'border-radius: 16px; padding: 14px 16px; border: 2px solid #141414; background: ' + (good ? '#DDF6EA' : '#FFE6D4'),
+shots, colors, color: s.color,
+photoCount: s.picked.length + ' sur 4 retenues',
+rights: s.rights,
+toggleRights: () => this.setState({ rights: !s.rights, published: false }),
+published: s.published,
+publishHint: ready ? '' : (s.rights ? 'Retiens au moins une photo.' : 'Coche la case sur les droits pour publier.'),
+publishLabel: s.published ? 'Publié' : 'Publier au catalogue',
+publishStyle: 'padding: 17px 26px; border-radius: 999px; border: 2px solid #141414; font-weight: 700; font-size: 16px; cursor: ' + (ready ? 'pointer' : 'not-allowed') + '; background: ' + (ready ? '#FFC93C' : '#E9E6DE') + '; color: #141414',
+publish: () => { if (ready) this.setState({ published: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

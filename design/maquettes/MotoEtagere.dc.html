@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Univers Auto et Moto, l'étagère</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0E11}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+button{font:inherit;color:inherit}
+.grid-bg{background-image:linear-gradient(rgba(198,255,61,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,61,.07) 1px,transparent 1px);background-size:32px 32px}
+.prod{transition:transform .25s,filter .25s}.prod:hover{transform:translateY(-8px);filter:drop-shadow(0 0 14px rgba(198,255,61,.35))}
+</style>
+</helmet>
+<div class="grid-bg" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #F2F2EE; background-color: #0C0E11; width: 100%; min-height: 1560px; box-sizing: border-box; position: relative; padding-bottom: 80px">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="couches-m" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="rgba(255,255,255,0.06)"></rect></pattern></defs></svg>
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.5px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #C6FF3D"></span><span style="width: 22px; height: 6px; border-radius: 3px; background: #6B737B"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #F2F2EE"></span></span>STRATA</a>
+<span style="padding: 8px 16px; border-radius: 999px; background: #C6FF3D; color: #0C0E11; font-weight: 700; font-size: 15px">Univers Auto &amp; Moto</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Moto.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 1px solid #3A4046">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</a>
+<button aria-label="{{bagLabel}}" style="position: relative; width: 46px; height: 46px; border-radius: 999px; border: 1px solid #3A4046; background: #15181C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+<sc-if value="{{hasBag}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: #C6FF3D; color: #0C0E11; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{bag}}</span></sc-if>
+</button>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 40px 0">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #C6FF3D">01 · SUR ÉTAGÈRE</span>
+<h1 style="margin: 10px 0 12px; font-size: 76px; letter-spacing: -3px; line-height: 0.95">L'atelier.</h1>
+<p style="margin: 0 0 28px; font-size: 20px; color: #B8BEC4; max-width: 640px; line-height: 1.45">Des pièces déjà conçues, imprimées en ASA ou PETG. Filtre par véhicule et prends celle qu'il te faut.</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 56px">
+<div role="group" aria-label="Filtrer par véhicule" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{types}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9AA3AB">{{countLabel}}</span>
+</div>
+
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
+<section style="margin-bottom: 60px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0 24px; align-items: end">
+<sc-for list="{{row.items}}" as="p" hint-placeholder-count="4">
+<button type="button" class="prod" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="border: none; background: transparent; padding: 0; cursor: pointer; display: flex; justify-content: center">
+<svg aria-hidden="true" width="170" height="170" viewBox="0 0 120 120" style="max-width: 100%; height: auto; overflow: visible"><ellipse cx="60" cy="114" rx="38" ry="4" fill="rgba(198,255,61,0.12)"></ellipse><path d="{{p.d}}" fill="#1E2227" stroke="#C6FF3D" stroke-width="2.5" stroke-linejoin="round"></path><path d="{{p.d}}" fill="url(#couches-m)"></path></svg>
+</button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="height: 16px; border-radius: 4px; background: linear-gradient(#4A5058, #22262B); border-top: 1px solid #8A929B; box-shadow: 0 18px 26px -14px rgba(198,255,61,0.18)"></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 16px 24px 0; text-align: center">
+<sc-for list="{{row.items}}" as="p" hint-placeholder-count="4">
+<div><div style="font-weight: 700; font-size: 17px">{{p.name}}</div><div style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9AA3AB">{{p.typesLabel}} · <span style="color: #C6FF3D">{{p.priceLabel}}</span></div></div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: center; padding: 22px; border-radius: 24px; border: 1px solid #2A2F35; background: #15181C; font-weight: 600; font-size: 16px">
+<span>Paiement à la livraison</span><span>Expédié sous [DÉLAI]</span><span>Aucune pièce de sécurité</span>
+</div>
+</main>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: flex-start; padding: 110px 24px 24px">
+<div role="dialog" aria-modal="true" aria-label="{{sel.name}}" style="width: 100%; max-width: 1080px; background: #15181C; border: 1px solid #C6FF3D; border-radius: 36px; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; position: relative">
+<button type="button" onClick="{{close}}" aria-label="Fermer" style="position: absolute; top: 20px; right: 20px; width: 46px; height: 46px; border-radius: 999px; border: 1px solid #3A4046; background: #0C0E11; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+<div class="grid-bg" style="flex: 1 1 380px; min-height: 420px; border-radius: 28px; background-color: #0C0E11; border: 1px solid #2A2F35; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<svg aria-hidden="true" width="320" height="320" viewBox="0 0 120 120" style="max-width: 90%; height: auto; overflow: visible"><ellipse cx="60" cy="114" rx="40" ry="4" fill="rgba(198,255,61,0.15)"></ellipse><path d="{{sel.d}}" fill="{{color}}" stroke="#C6FF3D" stroke-width="1.8" stroke-linejoin="round"></path><path d="{{sel.d}}" fill="url(#couches-m)"></path></svg>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9AA3AB">{{sel.dims}}</span>
+</div>
+
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #C6FF3D">{{sel.typesLabel}}</span>
+<h2 style="margin: 0; font-size: 46px; letter-spacing: -1.5px; line-height: 1">{{sel.name}}</h2>
+<div style="font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700">{{totalLabel}}</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #B8BEC4">{{sel.desc}}</p>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Matériau</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{mats}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}"><strong>{{m.label}}</strong> <span style="font-weight: 400; color: #9AA3AB">{{m.hint}}</span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Couleur : {{colorName}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.on}}" style="{{s.style}}"></button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap">
+<div style="display: flex; align-items: center; border: 1px solid #3A4046; border-radius: 999px; background: #0C0E11">
+<button type="button" onClick="{{minus}}" aria-label="Retirer un" style="width: 48px; height: 52px; border: none; background: transparent; cursor: pointer; font-size: 22px; font-weight: 700">−</button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700; font-size: 18px">{{qty}}</span>
+<button type="button" onClick="{{plus}}" aria-label="Ajouter un" style="width: 48px; height: 52px; border: none; background: transparent; cursor: pointer; font-size: 22px; font-weight: 700">+</button>
+</div>
+<button type="button" onClick="{{add}}" style="flex: 1 1 200px; min-height: 52px; border-radius: 999px; border: none; background: #C6FF3D; color: #0C0E11; font-weight: 700; font-size: 17px; cursor: pointer"><span aria-live="polite">{{addLabel}}</span></button>
+</div>
+<a href="MotoPerso.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; border: 1px solid #C6FF3D; color: #C6FF3D; font-weight: 700; font-size: 16px">Adapter à mon véhicule
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+const PRODUCTS = [
+{id:'tel-guidon',types:['Moto','Scooter'],name:'Support téléphone guidon',price:129,mat:'PETG',dims:'Guidon Ø 22 mm · téléphone jusqu’à 6,7"',d:'M38 10 L82 10 Q90 10 90 18 L90 78 Q90 86 82 86 L38 86 Q30 86 30 78 L30 18 Q30 10 38 10 Z M52 86 L68 86 L68 98 L52 98 Z M44 98 L76 98 Q80 98 80 104 Q80 110 76 110 L44 110 Q40 110 40 104 Q40 98 44 98 Z',desc:'Pince à vis, insert laiton, berceau ajusté à ton téléphone. Se monte en deux minutes.'},
+{id:'tel-grille',types:['Voiture'],name:'Support téléphone grille',price:99,mat:'PETG',dims:'Clip grille d’aération · téléphone jusqu’à 6,7"',d:'M30 18 L90 18 Q96 18 96 24 L96 74 Q96 80 90 80 L30 80 Q24 80 24 74 L24 24 Q24 18 30 18 Z M46 80 L56 80 L50 110 L40 110 Z M64 80 L74 80 L80 110 L70 110 Z',desc:'Se clipse sur la grille de ventilation sans outil, tient le téléphone droit.'},
+{id:'org-topcase',types:['Moto','Scooter'],name:'Organiseur top case',price:149,mat:'PETG',dims:'Selon le modèle de top case',d:'M14 44 L106 44 L100 100 L20 100 Z M44 44 L46 100 M76 44 L74 100',desc:'Des compartiments pour les gants, le cadenas et les papiers. Plus rien ne bouge en roulant.'},
+{id:'org-console',types:['Voiture'],name:'Organiseur console',price:149,mat:'PETG',dims:'Selon le modèle de véhicule',d:'M20 40 Q20 30 30 30 L90 30 Q100 30 100 40 L96 100 L24 100 Z M24 64 L96 64',desc:'Un plateau ajusté à ta console centrale pour ranger clés, monnaie et câbles.'},
+{id:'clip',types:['Moto','Scooter'],name:'Clips de carénage x10',price:69,mat:'ASA',dims:'Diamètre de perçage à préciser',d:'M30 30 L90 30 L90 46 L66 46 L66 96 Q60 106 54 96 L54 46 L30 46 Z',desc:'Les petits clips qui cassent toujours et que plus personne ne vend. Résistants au soleil.'},
+{id:'agrafe',types:['Voiture'],name:'Agrafes de garniture x20',price:59,mat:'ASA',dims:'Diamètre de perçage à préciser',d:'M60 14 Q86 14 86 30 Q86 44 60 44 Q34 44 34 30 Q34 14 60 14 Z M52 44 L68 44 L66 98 L60 108 L54 98 Z',desc:'Pour refixer une garniture de porte ou un passage de roue qui pendouille.'},
+{id:'boitier',types:['Moto','Scooter','Voiture'],name:'Boîtier électronique étanche',price:149,mat:'ASA',dims:'Intérieur 90 x 60 x 35 mm',d:'M20 40 L60 22 L102 40 L102 88 L60 106 L20 88 Z M20 40 L60 58 L102 40 M60 58 L60 106',desc:'Pour un traceur GPS, un module LED ou une batterie. Joint et passe-câble inclus.'},
+{id:'camera',types:['Moto'],name:'Support caméra guidon',price:119,mat:'PETG',dims:'Fixation standard caméra d’action',d:'M40 20 L80 20 L80 56 L40 56 Z M54 56 L66 56 L66 80 L54 80 Z M30 80 L90 80 Q96 80 96 90 Q96 100 90 100 L30 100 Q24 100 24 90 Q24 80 30 80 Z',desc:'Pour filmer tes balades. Pince guidon avec rotule réglable.'},
+{id:'valves',types:['Moto','Scooter','Voiture'],name:'Bouchons de valve x4',price:49,mat:'ASA',dims:'Filetage valve standard',d:'M18 50 L38 50 L38 96 L18 96 Z M42 40 L62 40 L62 96 L42 96 Z M66 50 L86 50 L86 96 L66 96 Z M90 40 L110 40 L110 96 L90 96 Z',desc:'Gravés à ton initiale ou au logo de ton club. Le détail qui se remarque.'},
+{id:'crochet',types:['Scooter'],name:'Crochet porte-sac',price:59,mat:'PETG',dims:'Selon le modèle de scooter',d:'M50 14 L70 14 L70 70 Q70 100 46 100 Q26 100 26 80 L40 80 Q40 88 48 88 Q56 88 56 70 L56 28 L50 28 Z',desc:'Pour accrocher le sac de courses au tablier du scooter sans qu’il glisse.'},
+{id:'gobelet',types:['Voiture'],name:'Porte-gobelet adaptable',price:79,mat:'PETG',dims:'Gobelet jusqu’à 90 mm',d:'M30 30 L90 30 L84 100 L36 100 Z M24 30 L96 30 L96 40 L24 40 Z',desc:'Se glisse dans un vide-poche pour tenir une bouteille ou un café.'},
+{id:'portecle',types:['Moto','Scooter','Voiture'],name:'Porte-clés gravé',price:39,mat:'PETG',dims:'50 x 25 mm',d:'M28 40 Q28 30 38 30 L100 30 Q108 30 108 40 L108 80 Q108 90 100 90 L38 90 Q28 90 28 80 Z M8 60 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z',desc:'Ton prénom, ton modèle ou le nom de ton club, en relief.'}
+];
+const TYPES = ['Tous','Moto','Scooter','Voiture'];
+const COLORS = [['Noir','#1E2227'],['Gris acier','#6B737B'],['Blanc','#E8E8E3'],['Vert néon','#C6FF3D']];
+const MATS = [['ASA','extérieur, anti-UV'],['PETG','intérieur, robuste']];
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { type:'Tous', open:null, color:'#1E2227', mat:'ASA', qty:1, added:false, bag:0 }; }
+renderVals() {
+const s = this.state;
+const list = PRODUCTS.filter(p => s.type === 'Tous' || p.types.includes(s.type)).map(p => ({ ...p, typesLabel: p.types.join(' · '), priceLabel: p.price + ' DH', aria: p.name + ', ' + p.price + ' DH', pick: () => this.setState({ open: p.id, mat: p.mat, color: '#1E2227', qty: 1, added: false }) }));
+const rows = [];
+for (let i = 0; i < list.length; i += 4) rows.push({ items: list.slice(i, i + 4) });
+const types = TYPES.map(t => ({ label: t, on: s.type === t, pick: () => this.setState({ type: t }), style: 'padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid ' + (s.type === t ? '#C6FF3D; background: #C6FF3D; color: #0C0E11' : '#3A4046; background: #15181C; color: #F2F2EE') }));
+const base = PRODUCTS.find(p => p.id === s.open) || PRODUCTS[0];
+const sel = { ...base, typesLabel: base.types.join(' · ') };
+const swatches = COLORS.map(([name, hex]) => ({ name, on: hex === s.color, pick: () => this.setState({ color: hex }), style: 'width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: ' + hex + '; border: 1px solid #6B737B; box-shadow: ' + (hex === s.color ? '0 0 0 3px #15181C, 0 0 0 5px #C6FF3D' : 'none') }));
+const mats = MATS.map(([label, hint]) => ({ label, hint, on: s.mat === label, pick: () => this.setState({ mat: label }), style: 'padding: 12px 18px; border-radius: 14px; cursor: pointer; font-size: 15px; background: #0C0E11; color: #F2F2EE; border: 1px solid ' + (s.mat === label ? '#C6FF3D' : '#3A4046') }));
+const named = COLORS.find(c => c[1] === s.color);
+return {
+types, rows, sel, swatches, mats, color: s.color,
+countLabel: list.length + ' pièces',
+colorName: named ? named[0] : '',
+isOpen: !!s.open, qty: s.qty,
+totalLabel: (sel.price * s.qty) + ' DH',
+addLabel: s.added ? 'Ajouté au panier' : 'Ajouter au panier',
+bag: s.bag, hasBag: s.bag > 0, bagLabel: 'Panier, ' + s.bag + ' article(s)',
+close: () => this.setState({ open: null }),
+minus: () => this.setState({ qty: Math.max(1, s.qty - 1) }),
+plus: () => this.setState({ qty: Math.min(9, s.qty + 1) }),
+add: () => this.setState({ added: true, bag: s.bag + s.qty })
+};
+}
+}
+</script>
+</body>
+</html>
