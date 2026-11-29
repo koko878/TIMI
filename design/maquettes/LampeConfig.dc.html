@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lampe prénom, configurateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Baloo+2:wght@800&family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF6DC}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+button,input{font:inherit;color:inherit}
+.letter{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px);-webkit-background-clip:text;background-clip:text;transition:color .3s,text-shadow .3s}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #141414; background: #FFF6DC; width: 100%; min-height: 1240px; box-sizing: border-box; padding-bottom: 80px">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.5px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #FF5DA2"></span><span style="width: 22px; height: 6px; border-radius: 3px; background: #FFC93C"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #141414"></span></span>STRATA</a>
+<span style="padding: 8px 16px; border-radius: 999px; background: #FFC93C; border: 2px solid #141414; font-weight: 700; font-size: 15px">Univers Enfants</span>
+</div>
+<a href="EnfantsPerso.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid #141414">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</a>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 16px 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<section aria-label="Aperçu" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border-radius: 40px; border: 2px solid #141414; background: {{sceneBg}}; min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; box-sizing: border-box; position: relative; overflow: hidden; transition: background .4s">
+<span style="position: absolute; top: 22px; left: 24px; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; color: {{sceneInk}}">APERÇU EN DIRECT</span>
+<span style="position: absolute; top: 22px; right: 24px; font-family: 'Space Mono', monospace; font-size: 12px; color: {{sceneInk}}">{{dimsLabel}}</span>
+<div aria-hidden="true" style="display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 4px; max-width: 100%">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="4">
+<span class="letter" style="{{l.style}}">{{l.ch}}</span>
+</sc-for>
+</div>
+<div aria-hidden="true" style="width: {{baseWidth}}; max-width: 92%; height: 34px; margin-top: 6px; border-radius: 10px; background: {{baseColor}}; border: 3px solid #141414; box-shadow: 0 16px 30px -12px rgba(0,0,0,0.45)"></div>
+<p style="margin: 22px 0 0; font-size: 15px; color: {{sceneInk}}">{{previewNote}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600">
+<span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 2px solid #141414">PLA non toxique</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 2px solid #141414">LED basse tension, câble USB</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 2px solid #141414">Aperçu 3D envoyé avant impression</span>
+</div>
+</section>
+
+<section aria-label="Personnalisation" style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #FF5DA2">PERSONNALISÉ</span>
+<h1 style="margin: 8px 0 6px; font-size: 52px; letter-spacing: -2px; line-height: 1">Lampe prénom LED</h1>
+<div style="font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700">{{priceLabel}}</div>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 16px">Le prénom <span style="font-weight: 400; font-size: 14px; color: #4A4740">{{countLabel}}</span>
+<input type="text" value="{{name}}" onChange="{{setName}}" maxlength="8" style="border: 2px solid #141414; border-radius: 16px; padding: 16px 18px; font-size: 24px; font-weight: 700; background: #FFFFFF; letter-spacing: 2px; text-transform: uppercase"></label>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Style des lettres</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{fonts}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Couleurs : {{paletteName}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{palettes}}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" aria-label="{{p.label}}" style="{{p.style}}">
+<sc-for list="{{p.dots}}" as="d" hint-placeholder-count="3"><span aria-hidden="true" style="{{d.style}}"></span></sc-for>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Lumière</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{lights}}" as="li" hint-placeholder-count="4">
+<button type="button" onClick="{{li.pick}}" aria-pressed="{{li.on}}" style="{{li.style}}"><span aria-hidden="true" style="{{li.dot}}"></span>{{li.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: none; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 16px; margin-bottom: 10px">Taille</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{sizes}}" as="sz" hint-placeholder-count="3">
+<button type="button" onClick="{{sz.pick}}" aria-pressed="{{sz.on}}" style="{{sz.style}}"><strong style="font-size: 17px">{{sz.label}}</strong><span style="font-size: 13px; color: #4A4740">{{sz.dims}}</span><span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700">{{sz.price}}</span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="border-radius: 24px; border: 2px solid #141414; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px">
+<div style="display: flex; justify-content: space-between"><span>Acompte à la commande (30 %)</span><strong style="font-family: 'Space Mono', monospace">{{depositLabel}}</strong></div>
+<div style="display: flex; justify-content: space-between; color: #4A4740"><span>Solde à la livraison</span><span style="font-family: 'Space Mono', monospace">{{balanceLabel}}</span></div>
+</div>
+
+<a href="Confirmation.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 999px; background: #141414; color: #FFFFFF; font-weight: 700; font-size: 18px">Commander et payer l'acompte
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p style="margin: 0; font-size: 14px; color: #4A4740; text-align: center">Tu reçois l'aperçu 3D sous [DÉLAI] et tu valides avant qu'on imprime.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+const FONTS = [['ronde','Ronde',"'Baloo 2', sans-serif"],['baton','Bâton',"'Bricolage Grotesque', sans-serif"],['script','Attachée',"'Pacifico', cursive"]];
+const PALETTES = [['arc','Arc-en-ciel',['#FF5DA2','#3D5AFE','#FFC93C','#1FB57A','#FF8A3D','#B69CFF']],['rose','Rose et lilas',['#FF5DA2','#B69CFF']],['ocean','Océan',['#3D5AFE','#1FB57A']],['soleil','Soleil',['#FFC93C','#FF8A3D']],['blanc','Tout blanc',['#FFFFFF']]];
+const LIGHTS = [['off','Éteinte',null],['chaud','Blanc chaud','#FFD98A'],['rose','Rose','#FF7EB6'],['bleu','Bleu nuit','#7DA2FF']];
+const SIZES = [['s','Petite','15 cm',199],['m','Moyenne','22 cm',249],['l','Grande','30 cm',299]];
+const shade = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.max(0, Math.round(v * 0.72)); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { name: 'LINA', font: 'ronde', pal: 'arc', light: 'chaud', size: 'm' }; }
+renderVals() {
+const s = this.state;
+const font = FONTS.find(f => f[0] === s.font);
+const pal = PALETTES.find(p => p[0] === s.pal);
+const light = LIGHTS.find(l => l[0] === s.light);
+const size = SIZES.find(z => z[0] === s.size);
+const lit = !!light[2];
+const raw = (s.name || '').toUpperCase().slice(0, 8);
+const chars = raw.length ? raw.split('') : ['?'];
+const px = Math.round(Math.min(170, 620 / Math.max(3, chars.length)) * (s.size === 's' ? 0.8 : s.size === 'l' ? 1.1 : 1));
+const letters = chars.map((ch, i) => { const c = pal[2][i % pal[2].length]; return { ch: ch === ' ' ? ' ' : ch, style: 'display: inline-block; font-family: ' + font[2] + '; font-weight: 800; font-size: ' + px + 'px; line-height: 1; color: ' + c + '; text-shadow: 0 ' + Math.round(px / 14) + 'px 0 ' + shade(c) + (lit ? ', 0 0 ' + Math.round(px / 3) + 'px ' + light[2] + ', 0 0 ' + Math.round(px / 1.4) + 'px ' + light[2] : '') + '; -webkit-text-stroke: 3px #141414' }; });
+const pill = (on, extra) => 'padding: 12px 18px; border-radius: 999px; border: 2px solid #141414; cursor: pointer; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; background: ' + (on ? '#141414; color: #FFFFFF' : '#FFFFFF; color: #141414') + (extra || '');
+const deposit = Math.round(size[3] * 0.3);
+return {
+name: s.name,
+setName: (e) => this.setState({ name: e.target.value.slice(0, 8) }),
+countLabel: raw.length + ' / 8 lettres',
+letters,
+baseWidth: Math.min(640, chars.length * px * 0.78 + 60) + 'px',
+baseColor: '#FFFFFF',
+sceneBg: lit ? '#1B1530' : '#FFE3EF',
+sceneInk: lit ? '#E9E2FF' : '#4A4740',
+previewNote: lit ? 'Lumière allumée : ' + light[1].toLowerCase() : 'Lumière éteinte, en plein jour',
+dimsLabel: 'LARGEUR ~' + size[2].replace(' cm', '') + ' CM',
+fonts: FONTS.map(f => ({ label: f[1], on: s.font === f[0], pick: () => this.setState({ font: f[0] }), style: pill(s.font === f[0], '; font-family: ' + f[2]) })),
+palettes: PALETTES.map(p => ({ label: p[1], on: s.pal === p[0], pick: () => this.setState({ pal: p[0] }), dots: p[2].slice(0, 4).map(c => ({ style: 'width: 18px; height: 18px; border-radius: 50%; border: 2px solid #141414; background: ' + c })), style: 'padding: 10px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 4px; background: #FFFFFF; border: 2px solid #141414; box-shadow: ' + (s.pal === p[0] ? '0 0 0 3px #FFF6DC, 0 0 0 6px #141414' : 'none') })),
+paletteName: pal[1],
+lights: LIGHTS.map(l => ({ label: l[1], on: s.light === l[0], pick: () => this.setState({ light: l[0] }), dot: 'width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; background: ' + (l[2] || 'transparent') + (l[2] ? '; box-shadow: 0 0 8px ' + l[2] : ''), style: pill(s.light === l[0]) })),
+sizes: SIZES.map(z => ({ label: z[1], dims: z[2], price: z[3] + ' DH', on: s.size === z[0], pick: () => this.setState({ size: z[0] }), style: 'display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 14px; border-radius: 18px; cursor: pointer; text-align: left; border: 2px solid #141414; background: ' + (s.size === z[0] ? '#FFC93C' : '#FFFFFF') })),
+priceLabel: size[3] + ' DH',
+depositLabel: deposit + ' DH',
+balanceLabel: (size[3] - deposit) + ' DH'
+};
+}
+}
+</script>
+</body>
+</html>
