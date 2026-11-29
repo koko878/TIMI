@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 /*
- * STRATA : tokens des deux univers.
+ * TIMI : tokens des deux univers.
  *
  * 1. Palette brute (@theme) : utilisable partout (bg-rose, text-neon…).
  * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs neutres

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { BandeauReassurance } from "@/components/strata/BandeauReassurance";
-import { imageProduit } from "@/components/strata/CarteProduit";
-import { EnTeteUnivers } from "@/components/strata/EnTeteUnivers";
-import { PastilleCouleur } from "@/components/strata/PastilleCouleur";
+import { BandeauReassurance } from "@/components/timi/BandeauReassurance";
+import { imageProduit } from "@/components/timi/CarteProduit";
+import { EnTeteUnivers } from "@/components/timi/EnTeteUnivers";
+import { PastilleCouleur } from "@/components/timi/PastilleCouleur";
 import { lireSettings, produitsPublies, trouverProduit } from "@/lib/catalogue";
 import { couleursProduit } from "@/lib/couleurs";
 import { formatDimensions, formatPrix, LIBELLE_CATEGORIE, LIBELLE_VEHICULE } from "@/lib/format";
