@@ -1,0 +1,107 @@
+# Déploiement du POC sur GitHub Pages (export statique Next.js).
+# Prérequis : Settings → Pages → Source = « GitHub Actions ». Voir docs/DEPLOIEMENT.md.
+name: Déploiement Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissions minimales par défaut ; le job deploy élargit ce dont il a besoin.
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois ; on ne coupe pas un déploiement en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Lire la configuration Pages
+        id: pages
+        uses: actions/configure-pages@v6
+        # Pas de « static_site_generator » : next.config.ts lit déjà
+        # NEXT_PUBLIC_BASE_PATH, on ne laisse pas l'action réécrire la config.
+
+      - name: Calculer le sous-chemin (basePath)
+        id: base
+        env:
+          # vars.BASE_PATH : variable de dépôt facultative.
+          #   non définie ou vide → sous-chemin fourni par GitHub Pages (ex. /TIMI)
+          #   "/"                 → domaine racine, aucun sous-chemin
+          #   "/autre"            → sous-chemin imposé
+          OVERRIDE: ${{ vars.BASE_PATH }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ "$OVERRIDE" = "/" ]; then
+            value=""
+          elif [ -n "$OVERRIDE" ]; then
+            value="$OVERRIDE"
+          else
+            value="$PAGES_BASE_PATH"
+          fi
+          # Normalisation : un seul "/" en tête, aucun en fin.
+          value="${value%/}"
+          case "$value" in
+            ""|/*) ;;
+            *) value="/$value" ;;
+          esac
+          if [ -n "$value" ] && ! printf '%s\n' "$value" | grep -Eq '^(/[A-Za-z0-9._~-]+)+$'; then
+            echo "::error::BASE_PATH invalide : '$value'"
+            exit 1
+          fi
+          echo "NEXT_PUBLIC_BASE_PATH='$value'"
+          echo "value=$value" >> "$GITHUB_OUTPUT"
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build (export statique)
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.value }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
+      - name: Désactiver Jekyll
+        run: touch out/.nojekyll
+
+      - name: Publier l'artefact Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
