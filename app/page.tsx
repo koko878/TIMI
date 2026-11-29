@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { BandeauReassurance } from "@/components/strata/BandeauReassurance";
-import { Fleche } from "@/components/strata/Fleche";
-import { Logo } from "@/components/strata/Logo";
+import { BandeauReassurance } from "@/components/timi/BandeauReassurance";
+import { Fleche } from "@/components/timi/Fleche";
+import { Logo } from "@/components/timi/Logo";
+import { MARQUE } from "@/lib/marque";
 
 /** Accueil : choix de l'univers (maquette design/maquettes/Main.dc.html). */
 export default function Accueil() {
@@ -12,7 +13,7 @@ export default function Accueil() {
         <p className="order-3 w-full text-lg font-semibold sm:order-none sm:w-auto sm:text-[22px]">
           Pour qui on imprime aujourd&apos;hui ?
         </p>
-        <span className="font-mono text-xs text-encre-douce sm:text-[13px]">Imprimé en 3D au Maroc</span>
+        <span className="font-mono text-xs text-encre-douce sm:text-[13px]">{MARQUE.signature} · imprimé en 3D au Maroc</span>
       </header>
 
       <main className="flex flex-1 flex-col gap-4 sm:gap-5 lg:flex-row">

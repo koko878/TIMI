@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { Fleche } from "@/components/strata/Fleche";
-import { Logo } from "@/components/strata/Logo";
+import { Fleche } from "@/components/timi/Fleche";
+import { Logo } from "@/components/timi/Logo";
 
 export default function PageIntrouvable() {
   return (

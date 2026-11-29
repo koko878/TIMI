@@ -8,15 +8,16 @@ import "@fontsource/space-mono/latin-700.css";
 import "@fontsource-variable/baloo-2/index.css";
 import "@fontsource/pacifico/latin-400.css";
 import "./globals.css";
+import { MARQUE } from "@/lib/marque";
 
 export const metadata: Metadata = {
   title: {
-    default: "STRATA, objets imprimés en 3D au Maroc",
-    template: "%s · STRATA",
+    default: `${MARQUE.nom} · ${MARQUE.signature}, objets imprimés en 3D au Maroc`,
+    template: `%s · ${MARQUE.nom}`,
   },
   description:
     "Jouets, déco de chambre et accessoires auto et moto imprimés en 3D au Maroc, sur étagère ou sur-mesure. Paiement à la livraison.",
-  applicationName: "STRATA",
+  applicationName: MARQUE.nom,
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
-# Spécification STRATA
+# Spécification TIMI (ThinkIt MakeIt)
 
 > Phase POC sur GitHub Pages. Les éléments marqués **[PROD]** arrivent avec l'hébergement de production.
 

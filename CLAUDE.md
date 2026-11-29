@@ -1,6 +1,6 @@
-# STRATA : marketplace d'objets imprimés en 3D (Maroc)
+# TIMI (ThinkIt MakeIt) : marketplace d'objets imprimés en 3D (Maroc)
 
-> « STRATA » est un nom de travail. Le remplacer partout quand la marque sera choisie.
+> Marque : **TIMI**, signature « ThinkIt MakeIt ». Dans le code du site, le nom est centralisé dans `lib/marque.ts`.
 > **Phase actuelle : POC hébergé sur GitHub Pages.** Pas de vente réelle (voir « Contraintes du POC »).
 
 ## Le projet en bref
@@ -78,7 +78,7 @@ L'agent principal orchestre quatre sous-agents :
 ```
 app/                     pages Next.js (route /atelier seulement en développement)
 components/ui/           shadcn et composants 21st.dev adaptés
-components/strata/       composants métier (Etagere, FicheProduit, Configurateur…)
+components/timi/         composants métier (Etagere, FicheProduit, Configurateur…)
 content/products/        un JSON par produit
 content/settings.json    hypothèses de coût (business case)
 public/products/<slug>/  rendus WebP et modèle GLB

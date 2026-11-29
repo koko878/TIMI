@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { MARQUE } from "@/lib/marque";
 import type { Univers } from "@/lib/schemas/produit";
 
 /** Les trois couches du logo, aux couleurs de l'univers (maquettes Main, Enfants, Moto). */
@@ -21,7 +22,7 @@ export function Logo({ univers, className }: { univers?: Univers; className?: st
         <span className={cn("h-1.5 w-[22px] rounded-[3px]", b)} />
         <span className={cn("h-1.5 w-7 rounded-[3px]", c)} />
       </span>
-      STRATA
+      {MARQUE.nom}
       <span className="masque"> – accueil</span>
     </Link>
   );

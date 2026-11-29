@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Bouton shadcn/ui (style new-york, Tailwind 4), adapté à STRATA :
+ * Bouton shadcn/ui (style new-york, Tailwind 4), adapté à TIMI :
  * pilules (rounded-full) et bordure à l'épaisseur de l'univers (--border-width).
  */
 const buttonVariants = cva(
