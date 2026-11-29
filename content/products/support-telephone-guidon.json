@@ -1,0 +1,54 @@
+{
+  "slug": "support-telephone-guidon",
+  "nom": "Support téléphone guidon",
+  "univers": "auto-moto",
+  "categorie": "supports",
+  "type": "etagere",
+  "personnalisable": false,
+  "prix_dh": 129,
+  "description": "Pince à vis, insert laiton, berceau ajusté à ton téléphone. Se monte en deux minutes. Pour guidon de 22 mm de diamètre et téléphone jusqu’à 6,7 pouces.",
+  "materiaux": [
+    "PETG"
+  ],
+  "couleurs": [
+    "noir",
+    "gris-acier",
+    "blanc",
+    "vert-neon"
+  ],
+  "impression": {
+    "minutes": 240,
+    "filament_g": {
+      "PETG": 70
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 15
+  },
+  "composants_dh": 6,
+  "dimensions_mm": [
+    95,
+    85,
+    110
+  ],
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [
+    {
+      "type": "moto"
+    },
+    {
+      "type": "scooter"
+    }
+  ],
+  "options": [],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Boîtier électronique étanche, aperçu">
+  <defs><pattern id="couches-m" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+  <ellipse cx="60" cy="114" rx="40" ry="4" fill="rgba(198,255,61,0.15)"/>
+  <path d="M20 40 L60 22 L102 40 L102 88 L60 106 L20 88 Z M20 40 L60 58 L102 40 M60 58 L60 106" fill="#1E2227" stroke="#C6FF3D" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M20 40 L60 22 L102 40 L102 88 L60 106 L20 88 Z M20 40 L60 58 L102 40 M60 58 L60 106" fill="url(#couches-m)"/>
+</svg>

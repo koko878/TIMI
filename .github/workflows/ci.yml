@@ -1,0 +1,60 @@
+# Intégration continue : lint, types, tests et build statique.
+# Déclenché sur les pull requests et les pushs hors de main (main → deploy.yml).
+# Pas de pull_request_target : le code des PR tourne sans secret ni droit d'écriture.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Vérifier les types
+        # next-env.d.ts et les types de routes (PageProps, LayoutProps) sont générés.
+        run: |
+          npx next typegen
+          npx tsc --noEmit
+
+      - name: Tests
+        run: npm test
+
+      - name: Build (export statique sous /TIMI)
+        env:
+          NEXT_PUBLIC_BASE_PATH: /TIMI
+        run: npm run build
+
+      - name: Vérifier l'export
+        run: |
+          test -f out/index.html || { echo "::error::out/index.html absent"; exit 1; }
+          grep -q '/TIMI/_next/' out/index.html || { echo "::error::out/index.html ne référence pas /TIMI/_next/"; exit 1; }
+          echo "Export OK"

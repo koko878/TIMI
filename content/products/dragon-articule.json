@@ -1,0 +1,58 @@
+{
+  "slug": "dragon-articule",
+  "nom": "Dragon articulé",
+  "univers": "enfants",
+  "categorie": "jouets",
+  "type": "etagere",
+  "personnalisable": true,
+  "prix_dh": 99,
+  "description": "Imprimé d’un seul bloc, chaque anneau bouge. Le jouet qu’on ne lâche plus. Les articulations sont imprimées en place : aucune pièce à assembler, aucune pièce qui se détache.",
+  "materiaux": [
+    "PLA"
+  ],
+  "couleurs": [
+    "vert",
+    "rose-bonbon",
+    "bleu",
+    "orange",
+    "lilas"
+  ],
+  "impression": {
+    "minutes": 180,
+    "filament_g": {
+      "PLA": 60
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 10
+  },
+  "composants_dh": 0,
+  "dimensions_mm": [
+    220,
+    70,
+    35
+  ],
+  "age_min_ans": 3,
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [],
+  "options": [
+    {
+      "type": "texte",
+      "id": "prenom",
+      "label": "Prénom gravé sur le flanc",
+      "max": 8,
+      "requis": false,
+      "supplement_dh": 20
+    }
+  ],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}

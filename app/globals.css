@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * STRATA : tokens des deux univers.
+ *
+ * 1. Palette brute (@theme) : utilisable partout (bg-rose, text-neon…).
+ * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs neutres
+ *    sur :root (accueil), remappées par l'attribut data-univers="enfants" |
+ *    "auto-moto" posé sur un conteneur. Les composants shadcn et 21st.dev
+ *    suivent automatiquement l'univers dans lequel ils sont placés.
+ */
+
+@custom-variant enfants (&:where([data-univers="enfants"], [data-univers="enfants"] *));
+@custom-variant auto-moto (&:where([data-univers="auto-moto"], [data-univers="auto-moto"] *));
+
+@theme {
+  /* Polices auto-hébergées (@fontsource, importées dans app/layout.tsx). */
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-ronde: "Baloo 2 Variable", "Baloo 2", system-ui, sans-serif;
+  --font-attachee: "Pacifico", cursive;
+
+  /* Univers Enfants */
+  --color-creme: #fff6dc;
+  --color-creme-fonce: #f1e6c8;
+  --color-encre: #141414;
+  --color-encre-douce: #4a4740;
+  --color-rose: #ff5da2;
+  --color-rose-ombre: #c93a7c;
+  --color-soleil: #ffc93c;
+  --color-soleil-ombre: #d9a400;
+  --color-bleu: #3d5afe;
+  --color-bleu-ombre: #2236b0;
+  --color-bleu-pale: #e3e8ff;
+  --color-vert: #1fb57a;
+  --color-vert-ombre: #11845a;
+  --color-orange: #ff8a3d;
+  --color-lilas: #b69cff;
+
+  /* Univers Auto & Moto */
+  --color-nuit: #0c0e11;
+  --color-surface: #15181c;
+  --color-surface-2: #1e2227;
+  --color-trait: #2a2f35;
+  --color-trait-fort: #3a4046;
+  --color-neon: #c6ff3d;
+  --color-acier: #9aa3ab;
+  --color-acier-clair: #b8bec4;
+  --color-acier-fonce: #6b737b;
+  --color-craie: #f2f2ee;
+
+  /* Accueil */
+  --color-papier: #faf7f0;
+
+  /* Rayons au-delà de l'échelle shadcn (panneaux des maquettes, 36 à 40 px) */
+  --radius-panneau: 2.25rem;
+  --radius-geant: 2.5rem;
+}
+
+:root {
+  --radius: 1.5rem; /* 24 px */
+  --border-width: 2px;
+
+  /* Accueil (neutre, papier) */
+  --background: #faf7f0;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #ffc93c;
+  --secondary-foreground: #141414;
+  --muted: #f1e6c8;
+  --muted-foreground: #4a4740;
+  --accent: #ff5da2;
+  --accent-foreground: #141414;
+  --destructive: #c62828;
+  --border: #141414;
+  --input: #141414;
+  --ring: #3d5afe;
+
+  /* Motif signature : couleur des fines lignes de couches d'impression */
+  --couches-trait: rgb(0 0 0 / 0.12);
+  /* Grille fine Auto & Moto */
+  --grille-trait: rgb(198 255 61 / 0.08);
+  --grille-pas: 32px;
+}
+
+[data-univers="enfants"] {
+  --radius: 1.5rem;
+  --border-width: 2px;
+  --background: #fff6dc;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #fff6dc;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #ffc93c;
+  --secondary-foreground: #141414;
+  --muted: #f1e6c8;
+  --muted-foreground: #4a4740;
+  --accent: #ff5da2;
+  --accent-foreground: #141414;
+  --border: #141414;
+  --input: #141414;
+  --ring: #3d5afe;
+  --couches-trait: rgb(0 0 0 / 0.12);
+  color-scheme: light;
+}
+
+[data-univers="auto-moto"] {
+  --radius: 1.5rem;
+  --border-width: 1px;
+  --background: #0c0e11;
+  --foreground: #f2f2ee;
+  --card: #15181c;
+  --card-foreground: #f2f2ee;
+  --popover: #15181c;
+  --popover-foreground: #f2f2ee;
+  --primary: #c6ff3d;
+  --primary-foreground: #0c0e11;
+  --secondary: #1e2227;
+  --secondary-foreground: #f2f2ee;
+  --muted: #1e2227;
+  --muted-foreground: #9aa3ab;
+  --accent: #c6ff3d;
+  --accent-foreground: #0c0e11;
+  --destructive: #ff6b6b;
+  --border: #2a2f35;
+  --input: #3a4046;
+  --ring: #c6ff3d;
+  --couches-trait: rgb(255 255 255 / 0.06);
+  --grille-trait: rgb(198 255 61 / 0.08);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/* Motif signature : fines lignes horizontales des couches d'impression. */
+@utility couches {
+  background-image: repeating-linear-gradient(0deg, var(--couches-trait) 0 2px, transparent 2px 6px);
+}
+
+/* Grille fine de l'univers Auto & Moto. */
+@utility grille {
+  background-image:
+    linear-gradient(var(--grille-trait) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grille-trait) 1px, transparent 1px);
+  background-size: var(--grille-pas) var(--grille-pas);
+}
+
+/* Bordure à l'épaisseur et à la couleur de l'univers (2 px noire / 1 px acier). */
+@utility bordure {
+  border: var(--border-width) solid var(--border);
+}
+
+/* Texte réservé aux lecteurs d'écran (identique à sr-only, nommé pour lisibilité). */
+@utility masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus visible partout, à la couleur de l'univers. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

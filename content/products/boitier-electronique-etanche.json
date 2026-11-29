@@ -1,0 +1,56 @@
+{
+  "slug": "boitier-electronique-etanche",
+  "nom": "Boîtier électronique étanche",
+  "univers": "auto-moto",
+  "categorie": "boitiers",
+  "type": "etagere",
+  "personnalisable": false,
+  "prix_dh": 149,
+  "description": "Pour un traceur GPS, un module LED ou une batterie. Joint et passe-câble inclus. Intérieur de 90 × 60 × 35 mm, en ASA qui tient au soleil et à la chaleur.",
+  "materiaux": [
+    "ASA"
+  ],
+  "couleurs": [
+    "noir",
+    "gris-acier",
+    "blanc"
+  ],
+  "impression": {
+    "minutes": 360,
+    "filament_g": {
+      "ASA": 120
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 12
+  },
+  "composants_dh": 10,
+  "dimensions_mm": [
+    100,
+    70,
+    45
+  ],
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [
+    {
+      "type": "moto"
+    },
+    {
+      "type": "scooter"
+    },
+    {
+      "type": "voiture"
+    }
+  ],
+  "options": [],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}
