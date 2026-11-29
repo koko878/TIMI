@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dragon articulé, aperçu">
+  <defs><pattern id="couches" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="rgba(0,0,0,0.13)"/></pattern></defs>
+  <ellipse cx="60" cy="112" rx="40" ry="5" fill="rgba(0,0,0,0.2)"/>
+  <path d="M8 84 Q24 44 44 70 Q60 92 76 64 Q90 40 108 44 L112 58 Q96 56 88 74 Q70 104 46 86 Q30 66 20 92 Z" fill="#1FB57A" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M8 84 Q24 44 44 70 Q60 92 76 64 Q90 40 108 44 L112 58 Q96 56 88 74 Q70 104 46 86 Q30 66 20 92 Z" fill="url(#couches)"/>
+</svg>

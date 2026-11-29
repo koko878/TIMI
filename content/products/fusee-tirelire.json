@@ -1,0 +1,48 @@
+{
+  "slug": "fusee-tirelire",
+  "nom": "Fusée tirelire",
+  "univers": "enfants",
+  "categorie": "deco-chambre",
+  "type": "etagere",
+  "personnalisable": false,
+  "prix_dh": 129,
+  "description": "Une fente sur le dessus, un bouchon dessous pour récupérer ses économies. Elle trône sur l’étagère de la chambre en attendant le grand départ.",
+  "materiaux": [
+    "PLA"
+  ],
+  "couleurs": [
+    "bleu",
+    "rose-bonbon",
+    "blanc",
+    "jaune-soleil"
+  ],
+  "impression": {
+    "minutes": 330,
+    "filament_g": {
+      "PLA": 110
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 12
+  },
+  "composants_dh": 0,
+  "dimensions_mm": [
+    95,
+    95,
+    180
+  ],
+  "age_min_ans": 3,
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [],
+  "options": [],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}

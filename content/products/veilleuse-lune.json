@@ -1,0 +1,73 @@
+{
+  "slug": "veilleuse-lune",
+  "nom": "Veilleuse lune",
+  "univers": "enfants",
+  "categorie": "veilleuses",
+  "type": "etagere",
+  "personnalisable": true,
+  "prix_dh": 149,
+  "description": "Lumière douce et chaude, câble USB fourni. Parfaite pour s’endormir. La LED basse tension reste froide au toucher et se loge dans un socle fermé.",
+  "materiaux": [
+    "PLA"
+  ],
+  "couleurs": [
+    "jaune-soleil",
+    "blanc",
+    "lilas"
+  ],
+  "impression": {
+    "minutes": 300,
+    "filament_g": {
+      "PLA": 90
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 12
+  },
+  "composants_dh": 18,
+  "dimensions_mm": [
+    150,
+    60,
+    150
+  ],
+  "age_min_ans": 3,
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [],
+  "options": [
+    {
+      "type": "texte",
+      "id": "prenom",
+      "label": "Prénom sur le socle",
+      "max": 8,
+      "requis": false,
+      "supplement_dh": 20
+    },
+    {
+      "type": "choix",
+      "id": "lumiere",
+      "label": "Lumière",
+      "valeurs": [
+        {
+          "id": "chaude",
+          "label": "Blanc chaud",
+          "supplement_dh": 0
+        },
+        {
+          "id": "multicolore",
+          "label": "Multicolore avec télécommande",
+          "supplement_dh": 30
+        }
+      ]
+    }
+  ],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}

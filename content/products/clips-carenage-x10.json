@@ -1,0 +1,52 @@
+{
+  "slug": "clips-carenage-x10",
+  "nom": "Clips de carénage x10",
+  "univers": "auto-moto",
+  "categorie": "clips-agrafes",
+  "type": "etagere",
+  "personnalisable": false,
+  "prix_dh": 69,
+  "description": "Les petits clips qui cassent toujours et que plus personne ne vend. Résistants au soleil. Lot de dix, diamètre de perçage à préciser à la commande.",
+  "materiaux": [
+    "ASA"
+  ],
+  "couleurs": [
+    "noir",
+    "gris-acier"
+  ],
+  "impression": {
+    "minutes": 75,
+    "filament_g": {
+      "ASA": 15
+    },
+    "couleurs_ams": 1,
+    "main_oeuvre_min": 6
+  },
+  "composants_dh": 0,
+  "dimensions_mm": [
+    20,
+    20,
+    25
+  ],
+  "medias": {
+    "rendus": [
+      "apercu.svg"
+    ],
+    "glb": null,
+    "photos": []
+  },
+  "compat_vehicules": [
+    {
+      "type": "moto"
+    },
+    {
+      "type": "scooter"
+    }
+  ],
+  "options": [],
+  "droits_confirmes": {
+    "le": "2026-11-29",
+    "par": "hamza"
+  },
+  "publie": true
+}
