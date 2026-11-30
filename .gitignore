@@ -22,3 +22,7 @@ next-env.d.ts
 .vercel
 *.pem
 npm-debug.log*
+
+# Binaire du skill impeccable, téléchargé au premier usage
+.claude/skills/impeccable/scripts/bin/
+.impeccable/
