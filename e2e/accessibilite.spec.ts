@@ -2,6 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { aller, attendreFicheFermee, ficheOuverte, ouvrirFiche, remplirCoordonnees } from "./aide";
 
+type AxePage = ConstructorParameters<typeof AxeBuilder>[0]["page"];
+
 /**
  * Accessibilité : axe (WCAG 2 A et AA) sur chaque écran du lot 1, et navigation
  * au clavier sur l'étagère. Toute violation « serious » ou « critical » échoue,
@@ -9,7 +11,9 @@ import { aller, attendreFicheFermee, ficheOuverte, ouvrirFiche, remplirCoordonne
  */
 
 async function auditer(page: Page, ecran: string, inclure?: string) {
-  let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]);
+  // @axe-core/playwright est typé sur le playwright-core hoisté (1.65), @playwright/test sur 1.63 :
+  // les deux Page sont identiques à l'exécution, seul le type diffère.
+  let axe = new AxeBuilder({ page: page as unknown as AxePage }).withTags(["wcag2a", "wcag2aa"]);
   if (inclure) axe = axe.include(inclure);
   const { violations } = await axe.analyze();
   const graves = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
