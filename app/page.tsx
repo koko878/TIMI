@@ -9,25 +9,25 @@ import { formatPrix } from "@/lib/format";
 import { MARQUE } from "@/lib/marque";
 
 /**
- * Accueil : la thèse, puis les deux univers (maquette design/maquettes/Main.dc.html).
- * Chaque panneau montre un objet qui se fabrique sous les yeux : le prénom LINA
+ * Accueil : la thèse, puis les deux univers (maquette design/maquettes/Main.dc.html).
+ * Chaque panneau montre un objet qui se fabrique sous les yeux : le prénom LINA
  * s'imprime couche par couche, le support guidon se trace et se cote.
  */
 export default function Accueil() {
-  // Le support guidon dessiné est le vrai produit du catalogue : son prix en vient.
+  // Le support guidon dessiné est le vrai produit du catalogue : son prix en vient.
   const support = trouverProduit("auto-moto", "support-telephone-guidon");
 
   return (
     <div className="flex min-h-dvh flex-col bg-papier text-encre">
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-        <div className="flex items-baseline gap-3">
+      <header className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-8 sm:pt-6 lg:px-10">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <Logo />
-          <span className="text-[15px] font-semibold text-encre-douce sm:text-base">{MARQUE.signature}</span>
+          <span className="truncate pt-0.5 text-[13px] font-semibold text-encre-douce sm:text-base">{MARQUE.signature}</span>
         </div>
         <nav aria-label="Informations">
           <Link
             href="/comment-ca-marche/"
-            className="inline-flex min-h-11 items-center rounded-full px-1 text-[15px] font-semibold underline decoration-rose hover:decoration-encre sm:text-base"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-1 text-sm font-semibold underline decoration-rose hover:decoration-encre sm:text-base"
           >
             Comment ça marche
           </Link>
@@ -36,15 +36,16 @@ export default function Accueil() {
 
       <main className="flex flex-1 flex-col gap-5 px-3 pt-5 pb-3 sm:gap-6 sm:px-5 sm:pt-8 sm:pb-5">
         <div className="flex flex-col gap-3 px-1 sm:px-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-5">
-          <h1 className="text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[4rem] lg:text-[5.5rem]">
+          <h1 className="text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[4rem] lg:text-[clamp(4rem,4.75vw,5.5rem)]">
             Votre idée devient un objet.
           </h1>
-          <p className="max-w-[36ch] text-[17px] leading-snug text-encre-douce sm:text-lg lg:pb-2 lg:text-right">
-            Imprimé en 3D à la commande, au Maroc. Vous payez à la livraison.
+          <p className="max-w-[36ch] text-[17px] leading-snug text-encre-douce sm:text-lg lg:max-w-none lg:pb-1 lg:text-right">
+            <span className="lg:block">Imprimé en 3D à la commande, au Maroc.</span>{" "}
+            <span className="lg:block">Vous payez à la livraison.</span>
           </p>
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 sm:gap-4 lg:min-h-[600px] lg:flex-row">
+        <div className="flex flex-1 flex-col gap-3 sm:gap-4 lg:min-h-[30rem] lg:flex-row">
           {/* Univers Enfants */}
           <Link
             href="/enfants/"
@@ -55,16 +56,12 @@ export default function Accueil() {
               id="accueil"
               className="absolute top-4 right-5 w-11 rotate-12 sm:top-9 sm:right-12 sm:w-[4.5rem]"
             />
-            <span
-              aria-hidden="true"
-              className="absolute top-[58%] left-[7%] hidden size-14 rounded-full border-3 border-encre bg-bleu couches lg:block"
-            />
             <div className="flex flex-1 items-center justify-center pt-4 sm:pt-6">
               <Impression
                 couches={30}
                 duree={1700}
                 buse="#141414"
-                className="w-full max-w-[34rem] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5"
+                className="w-full max-w-[34rem] lg:max-w-[40rem] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5"
               >
                 <PrenomStrie id="lina" lettres={LINA} />
               </Impression>
@@ -83,7 +80,7 @@ export default function Accueil() {
             </div>
           </Link>
 
-          {/* Univers Auto & Moto. Le focus est tracé en encre : il se pose sur le papier. */}
+          {/* Univers Auto & Moto. Le focus est tracé en encre : il se pose sur le papier. */}
           <Link
             href="/auto-moto/"
             data-univers="auto-moto"

@@ -109,10 +109,10 @@ export function SupportGuidonCote({ className }: { className?: string }) {
           <path d="M138 24 H322 M138 14 V36 M322 14 V36" />
           <path d="M268 300 H372" />
         </g>
-        <g fill="#B8BEC4" style={{ fontFamily: "var(--font-mono)" }} fontSize="14">
-          <text x="200" y="18">95.0</text>
-          <text x="24" y="194">110.0</text>
-          <text x="380" y="305">Ø 22</text>
+        <g fill="#B8BEC4" style={{ fontFamily: "var(--font-mono)" }} fontSize="17">
+          <text x="230" y="17" textAnchor="middle">95.0</text>
+          <text x="80" y="194" textAnchor="end">110.0</text>
+          <text x="380" y="306">Ø 22</text>
         </g>
       </g>
     </svg>

@@ -21,20 +21,20 @@ export function BandeauReassurance({
     <ul
       aria-label="Nos engagements"
       className={cn(
-        "flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[15px] font-semibold sm:gap-x-6 sm:text-base",
+        "flex flex-col items-center gap-y-2 text-center text-[15px] font-semibold sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-2.5 sm:text-base",
         encadre && "bordure rounded-lg bg-card p-[22px]",
         className
       )}
     >
       {elements.map((e, i) => (
         <li key={e} className="flex items-center gap-4 sm:gap-6">
-          {i > 0 && <span aria-hidden="true" className="h-[3px] w-4 rounded-full bg-current opacity-35" />}
+          {i > 0 && <span aria-hidden="true" className="hidden h-[3px] w-4 rounded-full bg-current opacity-35 sm:block" />}
           {e}
         </li>
       ))}
       {children && (
         <li className="flex items-center gap-4 sm:gap-6">
-          {elements.length > 0 && <span aria-hidden="true" className="h-[3px] w-4 rounded-full bg-current opacity-35" />}
+          {elements.length > 0 && <span aria-hidden="true" className="hidden h-[3px] w-4 rounded-full bg-current opacity-35 sm:block" />}
           {children}
         </li>
       )}

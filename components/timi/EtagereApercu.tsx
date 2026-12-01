@@ -16,7 +16,7 @@ export function EtagereApercu({ produits, univers }: { produits: readonly Produi
 
   return (
     <div aria-hidden="true" className="flex flex-col">
-      <div className="grid grid-cols-3 items-end gap-2 px-1 sm:gap-5 sm:px-3">
+      <div className="relative z-10 -mb-[3%] grid grid-cols-3 items-end gap-2 px-1 sm:gap-5 sm:px-3">
         {rayon.map((p) => (
           <Image
             key={p.slug}
@@ -30,7 +30,7 @@ export function EtagereApercu({ produits, univers }: { produits: readonly Produi
       </div>
       <div
         className={cn(
-          "couches mt-1 h-3.5 rounded-full",
+          "couches h-3.5 rounded-full",
           enfants ? "border-2 border-encre bg-creme-fonce" : "border border-trait-fort bg-surface-2"
         )}
       />
