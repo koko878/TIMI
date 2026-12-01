@@ -27,3 +27,7 @@ npm-debug.log*
 .claude/skills/impeccable/scripts/bin/
 # Impeccable : seuls les réglages locaux restent hors du repo
 .impeccable/config.local.json
+
+# Playwright
+playwright-report/
+test-results/
