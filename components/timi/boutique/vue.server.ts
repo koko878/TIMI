@@ -16,7 +16,7 @@ const INDICATION: Record<Materiau, string> = {
 };
 
 /** Plus petite taille affichée : en dessous, l'objet ne se lit plus sur la planche. */
-const ECHELLE_MIN = 0.32;
+const ECHELLE_MIN = 0.4;
 
 function libelleVehicule(v: CompatVehicule): string {
   const base = [LIBELLE_VEHICULE[v.type], v.marque, v.modele].filter(Boolean).join(" ");

@@ -253,9 +253,9 @@ export function FicheProduit({
             data-testid="lien-personnaliser"
           >
             {enfants ? "Personnaliser ce produit" : "Adapter à mon véhicule"}
-            <span className="font-semibold opacity-80">sur WhatsApp</span>
+            <span className="font-semibold opacity-80 max-sm:masque">sur WhatsApp</span>
             <ArrowUpRight aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
-            <span className="masque"> (nouvel onglet)</span>
+            <span className="masque"> (WhatsApp, nouvel onglet)</span>
           </a>
           {mode === "dialogue" && (
             <Link

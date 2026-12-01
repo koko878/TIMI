@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, LoaderCircle, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Check, LoaderCircle, ShoppingBag } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Turnstile, TURNSTILE_ACTIF, type TurnstileHandle } from "../Turnstile";
 import {
@@ -84,9 +84,13 @@ export function PageCommande() {
     return null;
   }
 
-  /** Validation d'un champ à la sortie, seulement s'il a déjà été rempli ou signalé. */
+  /**
+   * À la sortie d'un champ déjà signalé, on revalide pour effacer ou préciser
+   * l'erreur. Un champ jamais signalé n'affiche rien avant l'envoi : un message
+   * qui apparaît au blur décalerait le bouton au moment où on le vise.
+   */
   function validerChamp(champ: Exclude<Champ, "consentement">) {
-    if (!v[champ] && !erreurs[champ]) return;
+    if (!erreurs[champ]) return;
     const res = clientSchema.shape[champ].safeParse(v[champ]);
     setErreurs((e) => ({ ...e, [champ]: res.success ? undefined : res.error.issues[0]?.message }));
   }
@@ -220,7 +224,7 @@ export function PageCommande() {
                     {listeErreurs.map((c) => (
                       <li key={c}>
                         <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
-                          {ETIQUETTES[c]} : {erreurs[c]}
+                          {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
                         </a>
                       </li>
                     ))}
@@ -303,8 +307,14 @@ export function PageCommande() {
                     onChange={(e) => maj("consentement", e.target.checked)}
                     aria-invalid={erreurs.consentement ? true : undefined}
                     aria-describedby={erreurs.consentement ? `${id}-consentement-err` : undefined}
-                    className="mt-0.5 size-6 shrink-0 cursor-pointer accent-[var(--primary)]"
+                    className="peer masque"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[7px] border-(length:--border-width) border-input bg-card text-transparent transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring auto-moto:bg-nuit"
+                  >
+                    <Check className="size-4" strokeWidth={3.5} />
+                  </span>
                   <span className="text-[15px] leading-normal">
                     J&apos;accepte que TIMI utilise ces coordonnées uniquement pour me rappeler, confirmer et livrer cette
                     commande, conformément à la loi 09-08 sur la protection des données personnelles. Je peux demander

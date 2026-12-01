@@ -98,7 +98,8 @@ export function Etagere({
       });
       vt.finished.finally(() => {
         el.style.viewTransitionName = "";
-        d.removeAttribute("data-vt");
+        // À l'ouverture, data-vt reste posé : le retirer relancerait l'animation d'entrée.
+        if (sens === "fermer") d.removeAttribute("data-vt");
       });
       return true;
     },
@@ -176,7 +177,7 @@ export function Etagere({
           ))}
         </div>
         <p aria-live="polite" className="font-mono text-[13px] text-muted-foreground tabular-nums" data-testid="compte-etagere">
-          {nombre} {unite}
+          {nombre === 0 ? (enfants ? "Aucun objet" : "Aucune pièce") : `${nombre} ${unite}`}
         </p>
       </div>
 
@@ -197,7 +198,8 @@ export function Etagere({
           e.preventDefault();
           fermer();
         }}
-        onClose={() => {
+        onClose={(e) => {
+          e.currentTarget.removeAttribute("data-vt");
           // Fermeture imposée par le navigateur (Échap répété) : l'URL suit.
           if (lireParam()) fermer();
         }}

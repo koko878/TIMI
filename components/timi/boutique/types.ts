@@ -33,7 +33,7 @@ export interface ProduitVue {
   image: string;
   /** URL du GLB (basePath compris), ou null : la visionneuse 3D n'est alors jamais chargée. */
   glb: string | null;
-  /** Taille relative sur l'étagère (0,32 à 1), d'après dimensions_mm. */
+  /** Taille relative sur l'étagère (0,4 à 1), d'après dimensions_mm. */
   echelle: number;
   personnalisable: boolean;
 }

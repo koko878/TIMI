@@ -30,7 +30,7 @@ export function EnTeteUnivers({
             univers === "enfants" ? "bordure bg-soleil text-encre" : "bg-neon text-nuit"
           )}
         >
-          <span className="max-[379px]:masque">Univers </span>
+          <span className="max-sm:masque">Univers </span>
           {LIBELLE_UNIVERS[univers]}
         </span>
       </div>

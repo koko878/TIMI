@@ -46,10 +46,10 @@ export function LigneArticle({
             {formatPrix(ligne.prix_unitaire_dh * ligne.quantite)}
           </span>
         </div>
-        <span className="flex flex-wrap items-center gap-x-2 text-[15px] text-muted-foreground">
+        <span className="text-[15px] leading-snug text-muted-foreground">
           <span
             aria-hidden="true"
-            className="inline-block size-3.5 shrink-0 rounded-full border-2 border-foreground/70"
+            className="mr-2 inline-block size-3.5 rounded-full border-2 border-foreground/70 align-[-2px]"
             style={{ backgroundColor: ligne.couleur.hex }}
           />
           {ligne.couleur.nom} · {ligne.materiau}

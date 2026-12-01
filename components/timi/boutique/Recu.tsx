@@ -258,9 +258,11 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
         </section>
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href={retour} className={cn(demo ? "bouton-contour" : "bouton-plein", "flex-1")}>
-            Retour à l&apos;étagère
-          </Link>
+          {u && (
+            <Link href={retour} className={cn(demo ? "bouton-contour" : "bouton-plein", "flex-1")}>
+              Retour à l&apos;étagère
+            </Link>
+          )}
           <Link href="/" className="bouton-contour flex-1">
             Retour à l&apos;accueil
           </Link>
