@@ -22,3 +22,8 @@ next-env.d.ts
 .vercel
 *.pem
 npm-debug.log*
+
+# Binaire du skill impeccable, téléchargé au premier usage
+.claude/skills/impeccable/scripts/bin/
+# Impeccable : seuls les réglages locaux restent hors du repo
+.impeccable/config.local.json

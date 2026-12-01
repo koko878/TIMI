@@ -55,10 +55,20 @@ L'agent principal orchestre quatre sous-agents :
 
 | Agent | Périmètre |
 |---|---|
-| **frontend** | Pages Next.js, composants React, intégration des maquettes et des composants 21st.dev. Utilise les skills `impeccable` (direction artistique) et `ui-ux-pro-max` (design). |
+| **frontend** | Pages Next.js, composants React, intégration des maquettes et des composants 21st.dev. Charge obligatoirement les skills `impeccable` (directeur artistique) et `ui-ux-pro-max` (designer). |
 | **backend** | Schéma Supabase et règles d'accès, service local de l'Atelier (analyse du 3MF, pilotage de Blender, API Claude, publication git). |
 | **devsecops** | GitHub Actions, configuration de Pages, secrets, règles Supabase en insertion seule, Turnstile, sécurité des uploads. |
 | **quality** | Tests unitaires (formule de prix, analyse du 3MF), tests e2e Playwright, accessibilité, performance mobile. |
+
+## Direction artistique (consigne d'Hamza)
+
+L'application doit être au plus haut niveau de qualité de design : elle représente ce que TIMI sait faire.
+
+- **Impeccable** (`.claude/skills/impeccable`) est le **directeur artistique** : toute création, refonte, critique, audit ou finition d'interface passe par lui (`/impeccable …`), en suivant ses références (`craft-floor`, `new-work`, `polish`, `audit`).
+- **UI UX Pro Max** (`.claude/skills/ui-ux-pro-max`) est le **designer** : il fournit les recommandations concrètes (styles, palettes, typographie, règles UX, stack Next.js et Tailwind).
+- Le contexte produit est dans `PRODUCT.md` et le système visuel dans `DESIGN.md`. Les deux font autorité pour tout travail d'interface.
+- Rien n'est livré sans vérification visuelle du rendu (mobile et desktop) et sans passage du détecteur d'Impeccable.
+- L'agent frontend charge ces deux skills avant toute modification d'interface.
 
 ## Règles non négociables
 
@@ -71,7 +81,7 @@ L'agent principal orchestre quatre sous-agents :
 7. **Uploads clients.** Bucket Supabase en insertion seule : types autorisés jpg, png et webp, 10 Mo maximum par fichier, 5 fichiers maximum, Turnstile obligatoire, aucune lecture publique.
 8. **Ne jamais faire confiance aux prix envoyés par le navigateur.** L'Atelier ou l'admin recalcule toujours le prix à partir du catalogue avant de confirmer une commande.
 9. **Secrets.** La clé Supabase publique (anon) est la seule clé présente dans le front. Les clés Claude et `service_role` restent dans le `.env` local de l'Atelier, qui est dans `.gitignore`.
-10. **Tout le texte du site est en français** et tous les montants sont en dirhams (DH).
+10. **Tout le texte du site est en français, au vouvoiement**, et tous les montants sont en dirhams (DH). Les maquettes tutoient : reformuler leur texte.
 
 ## Arborescence cible
 
