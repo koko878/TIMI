@@ -20,8 +20,8 @@ export const CLE_DERNIERE_DEMANDE = "timi:derniere-demande";
 /** Supprime les caractères de contrôle et réduit les espaces (une seule ligne). */
 function uneLigne(v: string): string {
   return v
-    .replace(/[​-‏‪-‮⁦-⁩﻿]/g, "") // bidi et largeur nulle
-    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/[\u061C\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g, "") // bidi, séparateurs et largeur nulle
+    .replace(/[\u0000-\u001F\u007F-\u009F]+/g, " ") // contrôles C0 et C1
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -116,7 +116,7 @@ export function messageWhatsApp(d: Demande): string {
     `Ville : ${d.client.ville}`,
     `Adresse : ${d.client.adresse}`,
     "",
-    "Pourriez-vous me recontacter pour confirmer la commande ? Merci.",
+    "Pourriez-vous me recontacter pour confirmer la commande ? Merci.",
   ].join("\n");
 }
 

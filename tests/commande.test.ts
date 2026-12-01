@@ -169,8 +169,7 @@ describe("messageWhatsApp", () => {
 
   // Bug connu (voir compte rendu quality) : uneLigne() laisse passer les contrôles C1
   // (U+0080–U+009F, dont NEL U+0085) et la marque de lettre arabe U+061C (contrôle bidi).
-  // Quand lib/commande.ts sera corrigé, ce test échouera : remplacer it.fails par it.
-  it.fails("retire aussi les contrôles C1 et U+061C", () => {
+  it("retire aussi les contrôles C1 et U+061C", () => {
     const piege = demandeSchema.parse(entree({}, { nom: "Sara\u0085 El\u061c Amrani\u009b" }));
     expect(messageWhatsApp(piege)).not.toMatch(/[\u0080-\u009f\u061c]/);
   });

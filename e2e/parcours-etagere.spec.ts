@@ -102,8 +102,11 @@ test.describe("Parcours étagère Enfants", () => {
     await expect(resume).toContainText("Téléphone WhatsApp");
     await expect(page.getByLabel("Téléphone WhatsApp")).toHaveAttribute("aria-invalid", "true");
 
-    // Saisie correcte et envoi (mode démo).
+    // Saisie correcte, sortie du champ (Tab), puis envoi (mode démo).
+    // Le Tab évite le bug du premier clic perdu, couvert par le test dédié plus bas.
     await page.getByLabel("Téléphone WhatsApp").fill(CLIENT.telephone);
+    await page.getByLabel("Téléphone WhatsApp").press("Tab");
+    await expect(resume).toHaveCount(0);
     await page.getByTestId("envoyer-demande").click();
     await expect(page).toHaveURL(/\/commande\/confirmation\/$/);
 
@@ -137,6 +140,26 @@ test.describe("Parcours étagère Enfants", () => {
     await aller(page, "enfants/etagere/?produit=inexistant");
     await expect(page.getByTestId("etagere")).toBeVisible();
     expect(await ficheOuverte(page)).toBe(false);
+  });
+
+  test("corriger le dernier champ en erreur puis cliquer Envoyer : le clic n'est pas perdu", async ({ page }, info) => {
+    // Bug connu (compte rendu quality) : au mousedown, le blur du champ corrigé revalide
+    // (PageCommande.tsx, validerChamp), le résumé des erreurs disparaît au-dessus du bouton,
+    // le bouton remonte d'environ 66 px avant le mouseup et le clic est perdu (desktop).
+    // Quand le bug sera corrigé, ce test passera et test.fail le signalera : retirer la ligne.
+    test.fail(info.project.name === "desktop", "premier clic perdu après correction (bug applicatif)");
+    await aller(page, "enfants/etagere/");
+    await ouvrirFiche(page, "dragon-articule");
+    await page.getByTestId("ajouter-panier").click();
+    await expect(page.getByTestId("compteur-panier")).toHaveText("1");
+    await aller(page, "commande/");
+    await remplirCoordonnees(page);
+    await page.getByLabel("Téléphone WhatsApp").fill("12345");
+    await page.getByTestId("envoyer-demande").click();
+    await expect(page.getByTestId("resume-erreurs")).toBeVisible();
+    await page.getByLabel("Téléphone WhatsApp").fill(CLIENT.telephone);
+    await page.getByTestId("envoyer-demande").click();
+    await expect(page).toHaveURL(/\/commande\/confirmation\/$/);
   });
 
   test("reçu sans demande en session : état vide", async ({ page }) => {
