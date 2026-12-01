@@ -1,137 +1,131 @@
 import Link from "next/link";
 import { BandeauReassurance } from "@/components/timi/BandeauReassurance";
+import { EtoileImprimee, LINA, PrenomStrie, SupportGuidonCote } from "@/components/timi/Dessins";
 import { Fleche } from "@/components/timi/Fleche";
+import { Impression } from "@/components/timi/Impression";
 import { Logo } from "@/components/timi/Logo";
+import { trouverProduit } from "@/lib/catalogue";
+import { formatPrix } from "@/lib/format";
 import { MARQUE } from "@/lib/marque";
 
-/** Accueil : choix de l'univers (maquette design/maquettes/Main.dc.html). */
+/**
+ * Accueil : la thèse, puis les deux univers (maquette design/maquettes/Main.dc.html).
+ * Chaque panneau montre un objet qui se fabrique sous les yeux : le prénom LINA
+ * s'imprime couche par couche, le support guidon se trace et se cote.
+ */
 export default function Accueil() {
+  // Le support guidon dessiné est le vrai produit du catalogue : son prix en vient.
+  const support = trouverProduit("auto-moto", "support-telephone-guidon");
+
   return (
-    <div className="flex min-h-dvh flex-col gap-4 bg-papier p-3 text-encre sm:gap-5 sm:p-5">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 py-1 sm:px-5">
-        <Logo />
-        <p className="order-3 w-full text-lg font-semibold sm:order-none sm:w-auto sm:text-[22px]">
-          Pour qui on imprime aujourd&apos;hui ?
-        </p>
-        <span className="font-mono text-xs text-encre-douce sm:text-[13px]">{MARQUE.signature} · imprimé en 3D au Maroc</span>
+    <div className="flex min-h-dvh flex-col bg-papier text-encre">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
+        <div className="flex items-baseline gap-3">
+          <Logo />
+          <span className="text-[15px] font-semibold text-encre-douce sm:text-base">{MARQUE.signature}</span>
+        </div>
+        <nav aria-label="Informations">
+          <Link
+            href="/comment-ca-marche/"
+            className="inline-flex min-h-11 items-center rounded-full px-1 text-[15px] font-semibold underline decoration-rose hover:decoration-encre sm:text-base"
+          >
+            Comment ça marche
+          </Link>
+        </nav>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 sm:gap-5 lg:flex-row">
-        <h1 className="masque">Choisis ton univers</h1>
+      <main className="flex flex-1 flex-col gap-5 px-3 pt-5 pb-3 sm:gap-6 sm:px-5 sm:pt-8 sm:pb-5">
+        <div className="flex flex-col gap-3 px-1 sm:px-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-5">
+          <h1 className="text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[4rem] lg:text-[5.5rem]">
+            Votre idée devient un objet.
+          </h1>
+          <p className="max-w-[36ch] text-[17px] leading-snug text-encre-douce sm:text-lg lg:pb-2 lg:text-right">
+            Imprimé en 3D à la commande, au Maroc. Vous payez à la livraison.
+          </p>
+        </div>
 
-        {/* Univers 01 : Enfants */}
-        <Link
-          href="/enfants/"
-          data-univers="enfants"
-          className="group relative flex min-h-[560px] flex-1 flex-col justify-between overflow-hidden rounded-[32px] bg-soleil p-6 text-encre sm:rounded-geant sm:p-12 lg:min-h-[760px]"
-        >
-          <span className="relative z-10 self-start rounded-full bg-encre px-4 py-2 font-mono text-[13px] font-bold text-soleil">
-            UNIVERS 01
-          </span>
-
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[22%] sm:top-[170px]">
-            <div className="flex justify-center gap-1.5 text-[clamp(120px,30vw,250px)] leading-none font-extrabold tracking-[-0.04em]">
-              <span className="text-rose [text-shadow:0_0.065em_0_var(--color-rose-ombre)]">L</span>
-              <span className="text-bleu [text-shadow:0_0.065em_0_var(--color-bleu-ombre)]">I</span>
-              <span className="text-white [text-shadow:0_0.065em_0_var(--color-soleil-ombre)]">N</span>
-              <span className="text-vert [text-shadow:0_0.065em_0_var(--color-vert-ombre)]">A</span>
-            </div>
-            <div className="couches absolute inset-x-0 top-0 h-full opacity-50 mix-blend-multiply" />
-          </div>
-          <svg
-            aria-hidden="true"
-            className="absolute top-[88px] right-6 size-14 sm:top-[120px] sm:right-16 sm:size-20"
-            viewBox="0 0 70 70"
+        <div className="flex flex-1 flex-col gap-3 sm:gap-4 lg:min-h-[600px] lg:flex-row">
+          {/* Univers Enfants */}
+          <Link
+            href="/enfants/"
+            data-univers="enfants"
+            className="group relative isolate flex min-h-[40svh] flex-1 flex-col gap-4 overflow-hidden rounded-[28px] bg-soleil p-5 text-encre sm:rounded-geant sm:p-10 lg:p-12"
           >
-            <path
-              d="M35 4l8 22 23 1-18 14 6 23-19-13-19 13 6-23L4 27l23-1z"
-              fill="#FF5DA2"
-              stroke="#141414"
-              strokeWidth="3"
-              strokeLinejoin="round"
+            <EtoileImprimee
+              id="accueil"
+              className="absolute top-4 right-5 w-11 rotate-12 sm:top-9 sm:right-12 sm:w-[4.5rem]"
             />
-          </svg>
-          <span
-            aria-hidden="true"
-            className="absolute top-[46%] left-8 hidden size-[60px] rounded-full border-3 border-encre bg-bleu sm:top-[440px] sm:left-[60px] sm:block"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-[47%] right-[110px] hidden h-[38px] w-20 -rotate-[14deg] rounded-[20px] border-3 border-encre bg-vert sm:top-[450px] sm:block"
-          />
+            <span
+              aria-hidden="true"
+              className="absolute top-[58%] left-[7%] hidden size-14 rounded-full border-3 border-encre bg-bleu couches lg:block"
+            />
+            <div className="flex flex-1 items-center justify-center pt-4 sm:pt-6">
+              <Impression
+                couches={30}
+                duree={1700}
+                buse="#141414"
+                className="w-full max-w-[34rem] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5"
+              >
+                <PrenomStrie id="lina" lettres={LINA} />
+              </Impression>
+            </div>
+            <div className="relative flex flex-col items-start gap-2 sm:gap-4">
+              <h2 className="text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-[4rem] lg:text-[5rem]">
+                Enfants
+              </h2>
+              <p className="max-w-[30rem] text-base leading-[1.45] sm:text-xl">
+                Jouets, déco de chambre, prénoms lumineux et créations faites à partir de leurs dessins.
+              </p>
+              <span className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-encre px-6 text-[17px] font-semibold text-white sm:min-h-14 sm:px-7 sm:text-lg">
+                Entrer dans l&apos;univers
+                <Fleche className="size-5 text-soleil motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
 
-          <div className="relative z-10 flex flex-col gap-4 sm:gap-[18px]">
-            <h2 className="text-[56px] leading-[0.95] font-extrabold tracking-[-2px] sm:text-[80px] sm:tracking-[-3px]">
-              Enfants
-            </h2>
-            <p className="max-w-[420px] text-lg leading-[1.45] sm:text-xl">
-              Jouets, déco de chambre, prénoms lumineux et créations faites à partir de leurs dessins.
-            </p>
-            <span className="inline-flex items-center gap-3 self-start rounded-full bg-encre px-6 py-4 text-[17px] font-semibold text-white sm:px-7 sm:py-[18px] sm:text-lg">
-              Entrer dans l&apos;univers
-              <Fleche className="size-5 text-soleil motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-            </span>
-          </div>
-        </Link>
-
-        {/* Univers 02 : Auto & Moto */}
-        <Link
-          href="/auto-moto/"
-          data-univers="auto-moto"
-          className="group grille relative flex min-h-[560px] flex-1 flex-col justify-between overflow-hidden rounded-[32px] bg-nuit p-6 text-craie [--grille-trait:rgb(198_255_61/0.09)] sm:rounded-geant sm:p-12 lg:min-h-[760px]"
-        >
-          <span className="relative z-10 self-start rounded-full bg-neon px-4 py-2 font-mono text-[13px] font-bold text-nuit">
-            UNIVERS 02
-          </span>
-
-          <svg
-            aria-hidden="true"
-            className="absolute top-[76px] left-1/2 h-auto w-[min(500px,86%)] -translate-x-1/2 sm:top-[130px]"
-            viewBox="0 0 460 330"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          {/* Univers Auto & Moto. Le focus est tracé en encre : il se pose sur le papier. */}
+          <Link
+            href="/auto-moto/"
+            data-univers="auto-moto"
+            className="group grille relative isolate flex min-h-[40svh] flex-1 flex-col gap-4 overflow-hidden rounded-[28px] bg-nuit p-5 text-craie [--grille-trait:rgb(198_255_61/0.09)] [--ring:#141414] sm:rounded-geant sm:p-10 lg:p-12"
           >
-            <g stroke="#C6FF3D" strokeWidth="2.5">
-              <path d="M150 60 L310 60 L340 80 L340 230 L310 250 L150 250 L120 230 L120 80 Z" />
-              <path d="M150 60 L150 250 M310 60 L310 250" />
-              <path d="M140 90 L320 90 M140 220 L320 220" />
-              <circle cx="230" cy="290" r="26" />
-              <circle cx="230" cy="290" r="12" />
-              <path d="M205 250 L205 275 M255 250 L255 275" />
-            </g>
-            <g stroke="#6B737B" strokeWidth="1.2" strokeDasharray="4 5">
-              <path d="M80 60 L80 250 M70 60 L95 60 M70 250 L95 250" />
-              <path d="M150 30 L310 30 M150 22 L150 40 M310 22 L310 40" />
-              <path d="M270 290 L380 290" />
-            </g>
-            <g fill="#9AA3AB" stroke="none" fontFamily="Space Mono, monospace" fontSize="13">
-              <text x="20" y="160">164.0</text>
-              <text x="205" y="20">78.5</text>
-              <text x="388" y="295">Ø 22 mm</text>
-            </g>
-          </svg>
-
-          <div className="relative z-10 flex flex-col gap-4 sm:gap-[18px]">
-            <h2 className="text-[56px] leading-[0.95] font-extrabold tracking-[-2px] sm:text-[80px] sm:tracking-[-3px]">
-              Auto &amp; Moto
-            </h2>
-            <p className="max-w-[440px] text-lg leading-[1.45] text-acier-clair sm:text-xl">
-              Accessoires, pièces introuvables et pièces conçues sur-mesure pour ton véhicule.
-            </p>
-            <span className="inline-flex items-center gap-3 self-start rounded-full bg-neon px-6 py-4 text-[17px] font-semibold text-nuit sm:px-7 sm:py-[18px] sm:text-lg">
-              Entrer dans l&apos;univers
-              <Fleche className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-            </span>
-          </div>
-        </Link>
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 pt-2">
+              <Impression
+                mode="trace"
+                duree={1400}
+                delai={450}
+                className="w-[min(100%,15rem)] sm:w-[min(100%,26rem)]"
+              >
+                <SupportGuidonCote />
+              </Impression>
+              {support && (
+                <p className="text-sm text-acier-clair sm:text-[15px]">
+                  {support.nom}, <span className="font-mono font-bold text-neon">{formatPrix(support.prix_dh)}</span>
+                </p>
+              )}
+            </div>
+            <div className="relative flex flex-col items-start gap-2 sm:gap-4">
+              <h2 className="text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-[4rem] lg:text-[5rem]">
+                Auto &amp; Moto
+              </h2>
+              <p className="max-w-[30rem] text-base leading-[1.45] text-acier-clair sm:text-xl">
+                Accessoires, pièces introuvables et pièces conçues sur-mesure pour votre véhicule.
+              </p>
+              <span className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-neon px-6 text-[17px] font-semibold text-nuit sm:min-h-14 sm:px-7 sm:text-lg">
+                Entrer dans l&apos;univers
+                <Fleche className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+        </div>
       </main>
 
-      <footer className="px-2 pt-1.5 pb-1">
-        {/* « Comment ça marche » : lien ajouté avec la page du lot 1. */}
-        <BandeauReassurance
-          elements={["Paiement à la livraison", "Livraison partout au Maroc", "Aperçu 3D avant impression"]}
-        />
+      <footer className="px-4 pt-2 pb-6 sm:pb-8">
+        <BandeauReassurance elements={["Paiement à la livraison", "Livraison partout au Maroc", "Aperçu 3D avant impression"]}>
+          <Link href="/comment-ca-marche/" className="underline decoration-rose hover:decoration-encre">
+            Comment ça marche
+          </Link>
+        </BandeauReassurance>
       </footer>
     </div>
   );
