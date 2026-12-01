@@ -87,6 +87,12 @@
   /* Grille fine Auto & Moto */
   --grille-trait: rgb(198 255 61 / 0.08);
   --grille-pas: 32px;
+
+  /* Surfaces du navigateur (sélection, caret, barre de défilement) */
+  --selection: #ffc93c;
+  --selection-texte: #141414;
+  --defilement-pouce: #141414;
+  --defilement-piste: #f1e6c8;
 }
 
 [data-univers="enfants"] {
@@ -110,6 +116,10 @@
   --input: #141414;
   --ring: #3d5afe;
   --couches-trait: rgb(0 0 0 / 0.12);
+  --selection: #ff5da2;
+  --selection-texte: #141414;
+  --defilement-pouce: #141414;
+  --defilement-piste: #f1e6c8;
   color-scheme: light;
 }
 
@@ -136,6 +146,10 @@
   --ring: #c6ff3d;
   --couches-trait: rgb(255 255 255 / 0.06);
   --grille-trait: rgb(198 255 61 / 0.08);
+  --selection: #c6ff3d;
+  --selection-texte: #0c0e11;
+  --defilement-pouce: #3a4046;
+  --defilement-piste: #0c0e11;
   color-scheme: dark;
 }
 
@@ -204,6 +218,53 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--defilement-pouce) var(--defilement-piste);
+    background-color: var(--background);
+  }
+
+  /* La page d'un univers donne sa couleur au fond du document et à sa barre de défilement. */
+  html:has(body [data-univers="enfants"]:not(a)) {
+    --background: #fff6dc;
+    --defilement-piste: #f1e6c8;
+  }
+  html:has(body [data-univers="auto-moto"]:not(a)) {
+    --background: #0c0e11;
+    --defilement-pouce: #3a4046;
+    --defilement-piste: #15181c;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--selection-texte);
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--ring);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Prix, cotes et mesures : chiffres de même largeur. */
+  .font-mono,
+  data,
+  time {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {
@@ -229,5 +290,120 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/*
+ * Signature : l'impression couche par couche (components/timi/Impression.tsx).
+ *
+ * Par défaut, l'objet est visible : l'animation ne fait que rejouer sa
+ * fabrication une fois, au chargement. L'escalier (--escalier, une fonction
+ * linear() calculée par le composant) avance d'une couche à la fois, avec un
+ * ralenti exponentiel en fin d'impression. Sans prise en charge de linear(),
+ * la révélation reste continue.
+ */
+@keyframes impression-couches {
+  from {
+    clip-path: inset(100% -4% 0 -4%);
+  }
+  to {
+    clip-path: inset(-4% -4% -4% -4%);
+  }
+}
+
+@keyframes impression-buse {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes impression-buse-fin {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes impression-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes impression-apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-impression] {
+  --duree: 1600ms;
+  --delai: 0ms;
+  --escalier: linear;
+}
+
+[data-impression="couches"] {
+  position: relative;
+  animation: impression-couches var(--duree) var(--escalier) var(--delai) backwards;
+}
+
+/* La buse : un trait au front de la couche en cours, qui s'efface à la fin. */
+[data-impression="couches"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--buse, currentColor);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(100%);
+  animation:
+    impression-buse var(--duree) var(--escalier) var(--delai) both,
+    impression-buse-fin 240ms ease-out calc(var(--delai) + var(--duree)) both;
+}
+
+[data-impression="couches"]:not([data-etat])::after,
+[data-impression="couches"][data-etat="joue"]::after {
+  opacity: 1;
+}
+
+[data-impression="trace"] .trace {
+  stroke-dasharray: 1;
+  animation: impression-trace var(--duree) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delai) + var(--i, 0) * 140ms) backwards;
+}
+
+[data-impression="trace"] .trace-apres {
+  animation: impression-apparait 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delai) + var(--duree) * 0.7) backwards;
+}
+
+/* Hors écran au chargement : l'objet attend d'être vu pour s'imprimer. */
+[data-impression="couches"][data-etat="attente"] {
+  animation: none;
+  clip-path: inset(100% -4% 0 -4%);
+}
+[data-impression="couches"][data-etat="attente"]::after {
+  animation: none;
+}
+[data-impression="trace"][data-etat="attente"] .trace {
+  animation: none;
+  stroke-dashoffset: 1;
+}
+[data-impression="trace"][data-etat="attente"] .trace-apres {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-impression],
+  [data-impression] .trace,
+  [data-impression] .trace-apres {
+    animation: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  [data-impression]::after {
+    display: none;
   }
 }
