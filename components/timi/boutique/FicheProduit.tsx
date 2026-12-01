@@ -206,8 +206,11 @@ export function FicheProduit({
 
         <div
           className={cn(
-            "barre-action -mx-5 mt-6 flex flex-col gap-3 border-t-(length:--border-width) border-border px-5 pt-4 lg:static lg:mx-0 lg:border-0 lg:px-0 lg:pt-0",
-            mode === "dialogue" ? "enfants:bg-background auto-moto:bg-card" : "bg-background lg:bg-transparent"
+            "barre-action mt-6 flex flex-col gap-3 border-t-(length:--border-width) border-border pt-4 lg:static lg:mx-0 lg:border-0 lg:px-0 lg:pt-0",
+            // La barre déborde jusqu'aux bords : sa marge négative compense exactement le gouttière du conteneur.
+            mode === "dialogue"
+              ? "-mx-5 px-5 enfants:bg-background auto-moto:bg-card"
+              : "-mx-4 px-4 sm:-mx-10 sm:px-10 bg-background lg:bg-transparent"
           )}
         >
           <div className="flex items-stretch gap-3">
