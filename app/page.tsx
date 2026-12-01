@@ -118,7 +118,7 @@ export default function Accueil() {
       </main>
 
       <footer className="px-4 pt-2 pb-6 sm:pb-8">
-        <BandeauReassurance elements={["Paiement à la livraison", "Livraison partout au Maroc", "Aperçu 3D avant impression"]}>
+        <BandeauReassurance elements={["Paiement à la livraison", "Livraison partout au Maroc", "Imprimé à la commande dans notre atelier"]}>
           <Link href="/comment-ca-marche/" className="underline decoration-rose hover:decoration-encre">
             Comment ça marche
           </Link>

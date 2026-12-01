@@ -49,13 +49,6 @@ function formatTelephone(t: string): string {
   return m ? `+212 ${m.slice(1).join(" ")}` : t;
 }
 
-/** Couleurs des bandes du reçu : les filaments commandés, complétés par la palette de l'univers. */
-function bandes(couleurs: string[], autoMoto: boolean): string[] {
-  const palette = autoMoto ? ["#C6FF3D", "#6B737B", "#E8E8E3", "#1E2227"] : ["#FF5DA2", "#FFC93C", "#3D5AFE", "#1FB57A"];
-  const uniques = [...new Set(couleurs.map((c) => c.toUpperCase()))].slice(0, 4);
-  return [...uniques, ...palette.filter((p) => !uniques.includes(p))].slice(0, 4);
-}
-
 /**
  * Reçu de la demande (maquette Confirmation, composant « Receipt ») :
  * articles, coordonnées, totaux indicatifs et suivi en 5 étapes.
@@ -107,15 +100,6 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
       aria-labelledby="titre-recu"
       data-testid="recu"
     >
-      <div aria-hidden="true" className="flex h-3.5 border-b-(length:--border-width) border-border">
-        {bandes(
-          demande.articles.map((a) => a.couleur.hex),
-          autoMoto
-        ).map((c, i) => (
-          <span key={i} className="flex-1" style={{ backgroundColor: c }} />
-        ))}
-      </div>
-
       <div className="flex flex-col gap-8 p-5 sm:gap-9 sm:p-10">
         <div className="flex flex-col gap-4">
           <span

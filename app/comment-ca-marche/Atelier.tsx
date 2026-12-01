@@ -98,7 +98,6 @@ export function Atelier() {
 
   const courant = POSTES.find((p) => p.n === sel) ?? POSTES[0];
   const texte = (mode === "etagere" ? courant.etagere : undefined) ?? courant.perso;
-  const nbActifs = POSTES.filter((p) => actif(p, mode)).length;
 
   return (
     <>
@@ -127,16 +126,11 @@ export function Atelier() {
         aria-label="L'atelier"
         className="grille rounded-[28px] bg-nuit p-4 text-craie [--ring:#c6ff3d] [--grille-pas:28px] [--grille-trait:rgb(198_255_61/0.06)] sm:rounded-geant sm:p-10"
       >
-        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1 sm:mb-8">
-          <p className="text-[15px] text-acier-clair sm:text-base">
-            {mode === "perso"
-              ? "Le sur-mesure passe par les cinq postes."
-              : "L'étagère saute le design et la validation : l'objet est déjà conçu."}
-          </p>
-          <p className="font-mono text-[13px] text-acier">
-            {nbActifs} postes sur 5
-          </p>
-        </div>
+        <p className="mb-5 px-1 text-[15px] text-acier-clair sm:mb-8 sm:text-base">
+          {mode === "perso"
+            ? "Le sur-mesure passe par les cinq postes."
+            : "L'étagère saute le design et la validation : l'objet est déjà conçu."}
+        </p>
 
         <ol className="grid gap-2 sm:gap-3 md:grid-cols-5 md:gap-4">
           {POSTES.map((p) => {
@@ -217,11 +211,12 @@ export function Atelier() {
               </svg>
             </span>
           </Impression>
-          <h2 id="poste-courant" className="flex flex-col gap-1">
-            <span className="font-mono text-base font-bold text-rose-ombre">Poste {courant.n}</span>
-            <span className="text-[2.25rem] leading-none font-extrabold tracking-[-0.035em] sm:text-[3.25rem]">
-              {courant.nom}
-            </span>
+          <h2
+            id="poste-courant"
+            className="flex flex-wrap items-baseline gap-x-3 text-[2.25rem] leading-none font-extrabold tracking-[-0.035em] sm:text-[3.25rem]"
+          >
+            <span className="font-mono text-[0.6em] font-bold tracking-normal text-rose-ombre">{courant.n}</span>
+            <span>{courant.nom}</span>
           </h2>
         </div>
         <div className="rounded-3xl bg-[#ffe3ef] p-5 sm:p-6">

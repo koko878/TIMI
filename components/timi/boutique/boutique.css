@@ -55,21 +55,28 @@
   .bouton-contour:hover {
     background: var(--muted);
   }
-  /* Accent : rose côté Enfants, contour néon côté Auto & Moto (maquettes). */
+  /* Action secondaire : contour, jamais un second aplat primaire sur la fiche.
+     Enfants : contour d'encre, flèche rose ; Auto & Moto : contour néon (maquettes). */
   .bouton-accent {
-    background: #ff5da2;
+    background: transparent;
     color: #141414;
     border: 2px solid #141414;
     font-size: 16px;
   }
+  .bouton-accent svg {
+    color: #ff5da2;
+  }
   .bouton-accent:hover {
-    background: #ff74b0;
+    background: rgb(255 93 162 / 0.14);
   }
   [data-univers="auto-moto"] .bouton-accent,
   [data-univers="auto-moto"].bouton-accent {
     background: transparent;
     color: #c6ff3d;
     border: 1px solid #c6ff3d;
+  }
+  [data-univers="auto-moto"] .bouton-accent svg {
+    color: currentColor;
   }
   [data-univers="auto-moto"] .bouton-accent:hover {
     background: rgb(198 255 61 / 0.1);
@@ -197,21 +204,35 @@
 }
 
 /* ---------- Étagère : planches continues, une cellule par objet ---------- */
+/*
+ * Colonnes = min(objets, colonnes du point de rupture), posées par Etagere.tsx
+ * dans --c2 / --c3 / --c4. La planche épouse ses objets ; une dernière rangée
+ * incomplète est centrée sur sa propre planche, plus courte.
+ */
 .rayon {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   row-gap: 44px;
+}
+.rayon > .case {
+  flex: 0 0 auto;
+  width: calc(100% / var(--c2, 2));
 }
 @media (min-width: 768px) {
   .rayon {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 56px;
+  }
+  .rayon > .case {
+    width: calc(100% / var(--c3, 3));
   }
 }
 @media (min-width: 1024px) {
   .rayon {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     row-gap: 64px;
+  }
+  .rayon > .case {
+    width: calc(100% / var(--c4, 4));
   }
 }
 
@@ -233,47 +254,166 @@
 @media (max-width: 767px) {
   .case[data-d2] .planche {
     border-left: 2px solid #141414;
-    border-radius: 6px 0 0 6px;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
     margin-left: 4px;
   }
   .case[data-f2] .planche {
     border-right: 2px solid #141414;
-    border-radius: 0 6px 6px 0;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
     margin-right: 4px;
-  }
-  .case[data-v2="0"] {
-    display: none;
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .case[data-d3] .planche {
     border-left: 2px solid #141414;
-    border-radius: 6px 0 0 6px;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
   }
   .case[data-f3] .planche {
     border-right: 2px solid #141414;
-    border-radius: 0 6px 6px 0;
-  }
-  .case[data-v3="0"] {
-    display: none;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
   }
 }
 @media (min-width: 1024px) {
   .case[data-d4] .planche {
     border-left: 2px solid #141414;
-    border-radius: 6px 0 0 6px;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
   }
   .case[data-f4] .planche {
     border-right: 2px solid #141414;
-    border-radius: 0 6px 6px 0;
-  }
-  .case[data-v4="0"] {
-    display: none;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
   }
 }
 [data-univers="auto-moto"] .case .planche {
   border-left: 0;
   border-right: 0;
+}
+
+/* ---------- Cotes : la mesure réelle à côté de l'objet ---------- */
+.cote-objet {
+  --trait: rgb(20 20 20 / 0.55);
+  position: absolute;
+  pointer-events: none;
+}
+.cote-objet[data-axe="h"] {
+  width: 0;
+  border-left: 1px solid var(--trait);
+}
+.cote-objet[data-axe="l"] {
+  height: 0;
+  border-top: 1px solid var(--trait);
+}
+.cote-objet::before,
+.cote-objet::after {
+  content: "";
+  position: absolute;
+}
+.cote-objet[data-axe="h"]::before,
+.cote-objet[data-axe="h"]::after {
+  left: -4px;
+  width: 7px;
+  border-top: 1px solid var(--trait);
+}
+.cote-objet[data-axe="h"]::before {
+  top: 0;
+}
+.cote-objet[data-axe="h"]::after {
+  bottom: 0;
+}
+.cote-objet[data-axe="l"]::before,
+.cote-objet[data-axe="l"]::after {
+  top: -4px;
+  height: 7px;
+  border-left: 1px solid var(--trait);
+}
+.cote-objet[data-axe="l"]::before {
+  left: 0;
+}
+.cote-objet[data-axe="l"]::after {
+  right: 0;
+}
+.cote-valeur {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #141414;
+  font-variant-numeric: tabular-nums;
+}
+.cote-objet[data-axe="h"] .cote-valeur {
+  top: 50%;
+  left: 5px;
+  translate: 0 -50%;
+}
+.cote-objet[data-axe="l"] .cote-valeur {
+  bottom: 6px;
+  left: 50%;
+  translate: -50% 0;
+}
+[data-univers="auto-moto"] .cote-objet {
+  --trait: #6b737b;
+}
+[data-univers="auto-moto"] .cote-valeur {
+  color: #b8bec4;
+}
+
+/* Dessin coté de la fiche Auto & Moto (même langage que le support guidon de l'accueil). */
+.cotes-dessin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: #b8bec4;
+  font-variant-numeric: tabular-nums;
+}
+.cote-l,
+.cote-h {
+  position: absolute;
+  border: 0 dashed #6b737b;
+}
+.cote-l {
+  height: 9px;
+  border-inline-width: 1px;
+}
+.cote-l::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 4px;
+  border-top: 1px dashed #6b737b;
+}
+.cote-l > span {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.cote-h {
+  width: 9px;
+  border-block-width: 1px;
+}
+.cote-h::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 4px;
+  border-left: 1px dashed #6b737b;
+}
+.cote-h > span {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  translate: 0 -50%;
+  white-space: nowrap;
 }
 
 /* Zone où l'objet est posé : hauteur fixe, objet calé sur la planche. */

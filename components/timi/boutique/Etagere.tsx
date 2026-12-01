@@ -9,6 +9,7 @@ import { MARQUE } from "@/lib/marque";
 import type { Univers } from "@/lib/schemas/produit";
 import { cn } from "@/lib/utils";
 import { fermerAvecSortie, mouvementReduit } from "./dialogue";
+import { CoteObjet } from "./Cotes";
 import { FicheProduit } from "./FicheProduit";
 import { ObjetVisuel } from "./ObjetVisuel";
 import type { ProduitVue } from "./types";
@@ -236,6 +237,11 @@ export function Etagere({
 
 const COLONNES = [2, 3, 4] as const;
 
+/**
+ * Le rayon : une planche par rangée, qui épouse ses objets. Chaque rangée
+ * prend min(nombre d'objets, colonnes du point de rupture) colonnes, et la
+ * dernière rangée incomplète est centrée sur sa propre planche, plus courte.
+ */
 function Rayon({
   produits,
   univers,
@@ -248,36 +254,28 @@ function Rayon({
   refRayon: React.RefObject<HTMLDivElement | null>;
 }) {
   const n = produits.length;
-  // Places libres pour finir la dernière planche, selon le nombre de colonnes.
-  const libres = Object.fromEntries(COLONNES.map((c) => [c, (c - (n % c)) % c])) as Record<2 | 3 | 4, number>;
-  const maxLibres = Math.max(...Object.values(libres));
+  // Colonnes effectives par point de rupture ; un objet seul garde une demi-largeur.
+  const colonnes = Object.fromEntries(COLONNES.map((c) => [c, Math.min(n, c)])) as Record<2 | 3 | 4, number>;
+  const style = Object.fromEntries(
+    COLONNES.map((c) => [`--c${c}`, String(Math.max(colonnes[c], 2))])
+  ) as React.CSSProperties;
+  // Extrémités de planche : début et fin de chaque rangée, dernière rangée comprise.
   const attributs = (i: number) =>
     Object.fromEntries(
-      COLONNES.flatMap((c) => [
-        [`data-d${c}`, i % c === 0 ? "" : undefined],
-        [`data-f${c}`, i % c === c - 1 ? "" : undefined],
-      ])
+      COLONNES.flatMap((c) => {
+        const k = colonnes[c];
+        return [
+          [`data-d${c}`, i % k === 0 ? "" : undefined],
+          [`data-f${c}`, i % k === k - 1 || i === n - 1 ? "" : undefined],
+        ];
+      })
     );
 
   return (
-    <div ref={refRayon} className="rayon mb-14 sm:mb-20" data-testid="etagere">
+    <div ref={refRayon} className="rayon mb-14 sm:mb-20" style={style} data-testid="etagere">
       {produits.map((p, i) => (
         <div key={p.slug} className="case" {...attributs(i)}>
           <ObjetSurPlanche produit={p} univers={univers} onPrendre={onPrendre} prioritaire={i < 4} />
-        </div>
-      ))}
-      {Array.from({ length: maxLibres }, (_, j) => (
-        <div
-          key={`libre-${j}`}
-          aria-hidden="true"
-          className="case"
-          {...attributs(n + j)}
-          data-v2={j < libres[2] ? "1" : "0"}
-          data-v3={j < libres[3] ? "1" : "0"}
-          data-v4={j < libres[4] ? "1" : "0"}
-        >
-          <div className="socle" />
-          <div className="planche" />
         </div>
       ))}
     </div>
@@ -298,7 +296,15 @@ function ObjetSurPlanche({
   const enfants = univers === "enfants";
   const couleur = p.materiaux[0]?.couleurs[0]?.hex;
   // L'objet garde sa taille relative ; sa boîte reste carrée (viewBox des aperçus).
-  const taille = `${Math.round(p.echelle * 92)}%`;
+  // Plancher d'affichage : une petite pièce reste lisible, sa cote dit sa vraie taille.
+  const taille = `max(${Math.round(p.echelle * 92)}%, 76px)`;
+  // Cote sur l'axe qui fixe la taille : toujours côté Auto & Moto, pour une petite pièce côté Enfants.
+  const cote =
+    p.cotes_mm && (!enfants || p.agrandi)
+      ? p.cotes_mm[2] >= p.cotes_mm[0]
+        ? ({ axe: "h", valeur: p.cotes_mm[2] } as const)
+        : ({ axe: "l", valeur: p.cotes_mm[0] } as const)
+      : null;
   return (
     <button
       type="button"
@@ -311,15 +317,18 @@ function ObjetSurPlanche({
       <span className="socle w-full px-3 sm:px-5">
         <span className="relative flex h-full w-full items-end justify-center">
           <span aria-hidden="true" className="ombre" style={{ width: `calc(${taille} * 0.8)` }} />
-          <span className="objet flex aspect-square items-end justify-center" style={{ height: taille }}>
-            <ObjetVisuel
-              slug={p.slug}
-              univers={univers}
-              image={p.image}
-              couleur={couleur}
-              prioritaire={prioritaire}
-              className="size-full"
-            />
+          <span className="relative flex aspect-square items-end justify-center" style={{ height: taille }}>
+            <span className="objet flex size-full items-end justify-center">
+              <ObjetVisuel
+                slug={p.slug}
+                univers={univers}
+                image={p.image}
+                couleur={couleur}
+                prioritaire={prioritaire}
+                className="size-full"
+              />
+            </span>
+            {cote && <CoteObjet slug={p.slug} axe={cote.axe} valeur={cote.valeur} />}
           </span>
         </span>
       </span>

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Rotate3d } from "lucide-react";
 import { useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
+import { CotesDessin } from "./Cotes";
 import { ObjetVisuel } from "./ObjetVisuel";
 import { useSilhouette } from "./Silhouettes";
 import type { ProduitVue } from "./types";
@@ -46,15 +47,17 @@ export function VisuelProduit({
           "relative isolate grid aspect-[5/4] w-full place-items-center overflow-hidden rounded-[28px] sm:aspect-square lg:aspect-[4/5]",
           enfants ? "bordure" : "grille border border-trait bg-nuit"
         )}
-        style={
-          enfants
+        style={{
+          // Boîte de l'objet carrée (66 % du plus petit côté), pour y poser les cotes.
+          containerType: "size",
+          ...(enfants
             ? { backgroundColor: `color-mix(in srgb, ${couleur} 20%, #fffdf6)`, transition: "background-color 320ms ease-out" }
-            : undefined
-        }
+            : {}),
+        }}
       >
         <div
           className={cn(
-            "relative flex h-[66%] w-[66%] items-end justify-center transition-opacity duration-300",
+            "relative flex size-[66cqmin] items-end justify-center transition-opacity duration-300",
             pret3D && "opacity-0"
           )}
         >
@@ -77,6 +80,9 @@ export function VisuelProduit({
             className="relative size-full"
             style={nomTransition ? { viewTransitionName: nomTransition } : undefined}
           />
+          {!enfants && produit.cotes_mm && (
+            <CotesDessin slug={produit.slug} largeur={produit.cotes_mm[0]} hauteur={produit.cotes_mm[2]} />
+          )}
         </div>
 
         {avec3D && actif3D && (

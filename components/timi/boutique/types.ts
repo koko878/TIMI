@@ -25,6 +25,8 @@ export interface ProduitVue {
   filtres: string[];
   /** « 220 × 70 × 35 mm », ou null si les cotes ne sont pas connues. */
   dimensions: string | null;
+  /** Cotes réelles [longueur, largeur, hauteur] en mm, ou null si inconnues. */
+  cotes_mm: [number, number, number] | null;
   age_min_ans: number | null;
   /** Véhicules compatibles détaillés (Auto & Moto). */
   vehicules: string[];
@@ -35,6 +37,8 @@ export interface ProduitVue {
   glb: string | null;
   /** Taille relative sur l'étagère (0,4 à 1), d'après dimensions_mm. */
   echelle: number;
+  /** Vrai quand l'objet est affiché plus grand que son échelle réelle (petite pièce). */
+  agrandi: boolean;
   personnalisable: boolean;
 }
 
@@ -44,6 +48,8 @@ export interface Silhouette {
   chemins: string[];
   trait: string;
   epaisseur: number;
+  /** Boîte englobante du dessin, en unités du viewBox : [x0, y0, x1, y1]. */
+  boite: [number, number, number, number];
 }
 
 export type Silhouettes = Record<string, Silhouette>;

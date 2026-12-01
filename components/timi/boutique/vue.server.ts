@@ -56,12 +56,14 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
         : types.map((t) => LIBELLE_VEHICULE[t] ?? t).join(" · "),
     filtres: p.univers === "enfants" ? [p.categorie] : types,
     dimensions: l > 0 && w > 0 && h > 0 ? formatDimensions(p.dimensions_mm) : null,
+    cotes_mm: l > 0 && w > 0 && h > 0 ? [l, w, h] : null,
     age_min_ans: p.age_min_ans ?? null,
     vehicules: p.compat_vehicules.filter((v) => v.marque || v.modele || v.annee_min || v.annee_max).map(libelleVehicule),
     materiaux,
     image: p.medias.rendus[0] ?? "apercu.svg",
     glb: p.medias.glb ? mediaProduit(p.slug, p.medias.glb) : null,
     echelle: taille > 0 && reference > 0 ? Math.max(ECHELLE_MIN, Math.min(1, taille / reference)) : 1,
+    agrandi: taille > 0 && reference > 0 && taille / reference < ECHELLE_MIN,
     personnalisable: p.personnalisable,
   };
 }
@@ -112,7 +114,17 @@ function analyserSvg(svg: string): Silhouette | null {
     trait = /stroke="([^"]+)"/.exec(attrs)?.[1] ?? trait;
     epaisseur = Number(/stroke-width="([^"]+)"/.exec(attrs)?.[1] ?? epaisseur);
   }
-  return chemins.length > 0 ? { viewBox, chemins, trait, epaisseur } : null;
+  if (chemins.length === 0) return null;
+  // Boîte englobante approchée : les aperçus n'utilisent que des commandes absolues (M, L, Q, Z).
+  const nombres = chemins.flatMap((d) => (d.match(/-?\d*\.?\d+/g) ?? []).map(Number));
+  const xs = nombres.filter((_, i) => i % 2 === 0);
+  const ys = nombres.filter((_, i) => i % 2 === 1);
+  const [vx, vy, vw, vh] = viewBox.split(/[\s,]+/).map(Number);
+  const boite: Silhouette["boite"] =
+    xs.length > 0 && ys.length > 0
+      ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+      : [vx, vy, vx + vw, vy + vh];
+  return { viewBox, chemins, trait, epaisseur, boite };
 }
 
 export type { Silhouette };

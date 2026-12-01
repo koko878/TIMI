@@ -56,7 +56,11 @@ export function PageCommande() {
 
   const [v, setV] = useState<Valeurs>({ nom: "", telephone: "", ville: "", adresse: "", consentement: false });
   const [erreurs, setErreurs] = useState<Erreurs>({});
-  const [resumeVisible, setResumeVisible] = useState(false);
+  /**
+   * Résumé figé au dernier envoi : corriger un champ (blur) le coche sans le
+   * retirer, pour que le bouton d'envoi ne bouge pas sous le pointeur.
+   */
+  const [resumeErreurs, setResumeErreurs] = useState<{ champ: Champ; message: string }[]>([]);
   const [jeton, setJeton] = useState<string | null>(null);
   const [etat, setEtat] = useState<"saisie" | "envoi" | "envoye">("saisie");
 
@@ -69,6 +73,7 @@ export function PageCommande() {
     });
     if (res.success) {
       setErreurs({});
+      setResumeErreurs([]);
       return res.data;
     }
     const e: Erreurs = {};
@@ -78,7 +83,7 @@ export function PageCommande() {
       if (cle && !e[cle]) e[cle] = issue.message;
     }
     setErreurs(e);
-    setResumeVisible(true);
+    setResumeErreurs(CHAMPS.flatMap((c) => (e[c] ? [{ champ: c, message: e[c] }] : [])));
     // Le résumé reçoit le focus : il liste chaque erreur avec un lien vers son champ.
     requestAnimationFrame(() => resume.current?.focus());
     return null;
@@ -137,7 +142,7 @@ export function PageCommande() {
     window.open(lienWhatsApp(messageWhatsApp(d)), "_blank", "noopener,noreferrer");
   }
 
-  const listeErreurs = CHAMPS.filter((c) => erreurs[c]);
+  const restantes = resumeErreurs.filter((r) => erreurs[r.champ]).length;
 
   return (
     <CadreBoutique univers={univers} source="panier">
@@ -206,7 +211,7 @@ export function PageCommande() {
                 Vos coordonnées
               </h2>
 
-              {resumeVisible && listeErreurs.length > 0 && (
+              {resumeErreurs.length > 0 && (
                 <div
                   ref={resume}
                   tabIndex={-1}
@@ -216,18 +221,29 @@ export function PageCommande() {
                   data-testid="resume-erreurs"
                 >
                   <p id={`${id}-resume`} className="mb-2 font-bold">
-                    {listeErreurs.length > 1
-                      ? `${listeErreurs.length} champs sont à compléter :`
-                      : "Un champ est à compléter :"}
+                    {restantes > 1
+                      ? `${restantes} champs sont à compléter :`
+                      : restantes === 1
+                        ? "Un champ est à compléter :"
+                        : "Tout est complété."}
                   </p>
                   <ul className="list-disc space-y-1 pl-5">
-                    {listeErreurs.map((c) => (
-                      <li key={c}>
-                        <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
-                          {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
-                        </a>
-                      </li>
-                    ))}
+                    {resumeErreurs.map(({ champ: c, message }) =>
+                      erreurs[c] ? (
+                        <li key={c}>
+                          <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
+                            {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
+                          </a>
+                        </li>
+                      ) : (
+                        <li key={c} className="text-muted-foreground">
+                          <span className="line-through">
+                            {ETIQUETTES[c]} : {message.replace(/^(Nom|Ville|Adresse) : /, "")}
+                          </span>
+                          <span className="masque"> (corrigé)</span>
+                        </li>
+                      )
+                    )}
                   </ul>
                 </div>
               )}
