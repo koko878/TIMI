@@ -1,0 +1,273 @@
+// Edge Function Supabase (Deno) : enregistre une demande de commande du site.
+//
+// Flux : navigateur → POST /functions/v1/creer-commande { demande, turnstileToken }
+//   1. origine autorisée (ALLOWED_ORIGINS), POST JSON, corps ≤ 16 Ko ;
+//   2. jeton Turnstile vérifié auprès de Cloudflare (TURNSTILE_SECRET) ;
+//   3. validation de la demande (copie autonome du schéma de lib/commande.ts) ;
+//   4. insertion dans `commandes` avec la clé service_role, statut « recue ».
+// Le total reçu est stocké comme INDICATIF : l'Atelier recalcule toujours le
+// prix à partir du catalogue avant de confirmer (règle 8).
+//
+// Secrets de la fonction (supabase secrets set) : ALLOWED_ORIGINS, TURNSTILE_SECRET.
+// Fournis automatiquement par Supabase : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+
+import { z } from "npm:zod@4.6.7";
+
+const TAILLE_MAX_OCTETS = 16 * 1024;
+const QUANTITE_MAX = 9;
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+// ---------------------------------------------------------------------------
+// Schéma (à garder aligné sur lib/panier.ts et lib/commande.ts)
+// ---------------------------------------------------------------------------
+const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function uneLigne(v: string): string {
+  // deno-lint-ignore no-control-regex
+  return v.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function normaliserTelephone(brut: string): string | null {
+  let n = brut.trim().replace(/[\s  .\-()/]/g, "");
+  if (n.startsWith("+")) {
+    if (!n.startsWith("+212")) return null;
+    n = n.slice(4);
+  } else if (n.startsWith("00")) {
+    if (!n.startsWith("00212")) return null;
+    n = n.slice(5);
+  } else if (n.startsWith("212") && n.length >= 12) {
+    n = n.slice(3);
+  }
+  if (n.startsWith("0")) n = n.slice(1);
+  return /^[67]\d{8}$/.test(n) ? `+212${n}` : null;
+}
+
+function texte(min: number, max: number) {
+  return z.string().max(max * 2).transform(uneLigne).pipe(z.string().min(min).max(max));
+}
+
+const ligneSchema = z.object({
+  slug: z.string().max(60).regex(kebab),
+  univers: z.enum(["enfants", "auto-moto"]),
+  nom: texte(1, 80),
+  prix_unitaire_dh: z.number().int().nonnegative().max(100_000),
+  quantite: z.number().int().min(1).max(QUANTITE_MAX),
+  couleur: z.object({
+    slug: z.string().max(40).regex(kebab),
+    nom: texte(1, 40),
+    hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  }),
+  materiau: z.enum(["PLA", "PETG", "ASA", "TPU"]),
+  image: z.string().max(120).regex(/^[a-z0-9][a-z0-9._-]*\.[a-z0-9]+$/),
+});
+
+const demandeSchema = z.object({
+  articles: z.array(ligneSchema).min(1).max(50),
+  client: z.object({
+    nom: texte(2, 80),
+    telephone: z
+      .string()
+      .max(30)
+      .transform((v, ctx) => {
+        const n = normaliserTelephone(v);
+        if (!n) {
+          ctx.addIssue({ code: "custom", message: "téléphone" });
+          return z.NEVER;
+        }
+        return n;
+      }),
+    ville: texte(2, 60),
+    adresse: texte(5, 200),
+  }),
+  consentement: z.literal(true),
+  total_affiche_dh: z.number().int().nonnegative().max(1_000_000),
+});
+
+const corpsSchema = z.object({
+  demande: demandeSchema,
+  turnstileToken: z.string().min(1).max(2048),
+});
+
+// ---------------------------------------------------------------------------
+// Réponses
+// ---------------------------------------------------------------------------
+const MESSAGES = {
+  origine: "Origine non autorisée.",
+  methode: "Méthode non autorisée.",
+  format: "Le format de la demande n'est pas valide.",
+  taille: "La demande est trop volumineuse.",
+  turnstile: "La vérification anti-robot a échoué. Veuillez recharger la page et réessayer.",
+  invalide: "Certaines informations de la demande ne sont pas valides. Veuillez vérifier le formulaire.",
+  interne: "Votre demande n'a pas pu être enregistrée. Veuillez réessayer ou nous écrire sur WhatsApp.",
+} as const;
+
+function originesAutorisees(): Set<string> {
+  return new Set(
+    (Deno.env.get("ALLOWED_ORIGINS") ?? "")
+      .split(",")
+      .map((o) => o.trim().replace(/\/+$/, ""))
+      .filter(Boolean),
+  );
+}
+
+function entetesCors(origine: string): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": origine,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function json(statut: number, corps: unknown, cors: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(corps), {
+    status: statut,
+    headers: {
+      ...cors,
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+const erreur = (statut: number, cle: keyof typeof MESSAGES, cors?: Record<string, string>) =>
+  json(statut, { erreur: MESSAGES[cle] }, cors);
+
+// ---------------------------------------------------------------------------
+// Turnstile
+// ---------------------------------------------------------------------------
+async function verifierTurnstile(jeton: string, ip: string | null): Promise<boolean> {
+  const secret = Deno.env.get("TURNSTILE_SECRET");
+  if (!secret) {
+    console.error("creer-commande : TURNSTILE_SECRET absent, demande refusée");
+    return false;
+  }
+  const form = new FormData();
+  form.append("secret", secret);
+  form.append("response", jeton);
+  if (ip) form.append("remoteip", ip);
+  form.append("idempotency_key", crypto.randomUUID());
+  try {
+    const r = await fetch(SITEVERIFY, { method: "POST", body: form, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return false;
+    const resultat = (await r.json()) as { success?: unknown };
+    return resultat.success === true;
+  } catch {
+    console.error("creer-commande : siteverify injoignable");
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lecture du corps avec limite stricte (même sans Content-Length)
+// ---------------------------------------------------------------------------
+async function lireCorps(req: Request): Promise<string | null> {
+  const annonce = Number(req.headers.get("content-length") ?? "0");
+  if (annonce > TAILLE_MAX_OCTETS) return null;
+  if (!req.body) return "";
+  const lecteur = req.body.getReader();
+  const morceaux: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await lecteur.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > TAILLE_MAX_OCTETS) {
+      await lecteur.cancel();
+      return null;
+    }
+    morceaux.push(value);
+  }
+  const tout = new Uint8Array(total);
+  let pos = 0;
+  for (const m of morceaux) {
+    tout.set(m, pos);
+    pos += m.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(tout);
+}
+
+// ---------------------------------------------------------------------------
+// Handler
+// ---------------------------------------------------------------------------
+Deno.serve(async (req) => {
+  const origine = (req.headers.get("origin") ?? "").replace(/\/+$/, "");
+  if (!origine || !originesAutorisees().has(origine)) {
+    return erreur(403, "origine");
+  }
+  const cors = entetesCors(origine);
+
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (req.method !== "POST") return erreur(405, "methode", { ...cors, Allow: "POST, OPTIONS" });
+
+  const type = req.headers.get("content-type") ?? "";
+  if (!type.toLowerCase().startsWith("application/json")) return erreur(415, "format", cors);
+
+  let brut: string | null;
+  try {
+    brut = await lireCorps(req);
+  } catch {
+    return erreur(400, "format", cors);
+  }
+  if (brut === null) return erreur(413, "taille", cors);
+
+  let donnees: unknown;
+  try {
+    donnees = JSON.parse(brut);
+  } catch {
+    return erreur(400, "format", cors);
+  }
+
+  // Turnstile d'abord : on ne valide ni n'insère rien pour un robot.
+  const jeton =
+    donnees && typeof donnees === "object" && "turnstileToken" in donnees ? donnees.turnstileToken : null;
+  if (typeof jeton !== "string" || jeton.length === 0 || jeton.length > 2048) {
+    return erreur(403, "turnstile", cors);
+  }
+  const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  if (!(await verifierTurnstile(jeton, ip))) return erreur(403, "turnstile", cors);
+
+  const analyse = corpsSchema.safeParse(donnees);
+  if (!analyse.success) return erreur(422, "invalide", cors);
+  const { demande } = analyse.data;
+
+  const url = Deno.env.get("SUPABASE_URL");
+  const cle = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !cle) {
+    console.error("creer-commande : SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY absent");
+    return erreur(500, "interne", cors);
+  }
+
+  try {
+    const r = await fetch(`${url}/rest/v1/commandes?select=id`, {
+      method: "POST",
+      headers: {
+        apikey: cle,
+        Authorization: `Bearer ${cle}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({
+        articles: demande.articles,
+        client: demande.client,
+        total_affiche: demande.total_affiche_dh, // indicatif, jamais facturé tel quel
+        statut: "recue",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) {
+      // Statut seulement : pas de données personnelles dans les journaux.
+      console.error(`creer-commande : insertion refusée (HTTP ${r.status})`);
+      return erreur(500, "interne", cors);
+    }
+    const lignes = (await r.json()) as Array<{ id?: unknown }>;
+    const id = lignes?.[0]?.id;
+    if (typeof id !== "string") return erreur(500, "interne", cors);
+    return json(201, { id }, cors);
+  } catch {
+    console.error("creer-commande : base injoignable");
+    return erreur(500, "interne", cors);
+  }
+});
