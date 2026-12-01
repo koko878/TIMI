@@ -1,0 +1,530 @@
+/*
+ * Boutique TIMI : étagère, fiche, panier, demande, reçu.
+ * Styles hors utilitaires : planches, geste « prendre un objet », feuilles
+ * <dialog>, transitions de vue. Lit les variables sémantiques de
+ * app/globals.css (--background, --border, --ring…) remappées par data-univers.
+ */
+
+@layer components {
+  /* ---------- Boutons partagés (pilules des maquettes) ---------- */
+  .bouton-plein,
+  .bouton-contour,
+  .bouton-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      border-color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  .bouton-plein:active,
+  .bouton-contour:active,
+  .bouton-accent:active {
+    transform: scale(0.98);
+  }
+  .bouton-plein {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: var(--border-width) solid var(--primary);
+  }
+  .bouton-plein:hover {
+    background: color-mix(in srgb, var(--primary) 86%, var(--background));
+  }
+  .bouton-plein:disabled,
+  .bouton-plein[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: progress;
+  }
+  .bouton-contour {
+    border: var(--border-width) solid var(--input);
+    background: transparent;
+    color: var(--foreground);
+    font-size: 16px;
+  }
+  .bouton-contour:hover {
+    background: var(--muted);
+  }
+  /* Accent : rose côté Enfants, contour néon côté Auto & Moto (maquettes). */
+  .bouton-accent {
+    background: #ff5da2;
+    color: #141414;
+    border: 2px solid #141414;
+    font-size: 16px;
+  }
+  .bouton-accent:hover {
+    background: #ff74b0;
+  }
+  [data-univers="auto-moto"] .bouton-accent,
+  [data-univers="auto-moto"].bouton-accent {
+    background: transparent;
+    color: #c6ff3d;
+    border: 1px solid #c6ff3d;
+  }
+  [data-univers="auto-moto"] .bouton-accent:hover {
+    background: rgb(198 255 61 / 0.1);
+  }
+
+  .bouton-rond {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: var(--border-width) solid var(--input);
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background-color 160ms ease-out;
+  }
+  [data-univers="auto-moto"] .bouton-rond {
+    background: #0c0e11;
+  }
+  .bouton-rond:hover {
+    background: var(--muted);
+  }
+
+  /* ---------- Puces de filtre ---------- */
+  .puce {
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 2px solid #141414;
+    background: #ffffff;
+    color: #141414;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+  .puce:hover {
+    background: #f1e6c8;
+  }
+  .puce[aria-pressed="true"] {
+    background: #141414;
+    color: #ffffff;
+  }
+  [data-univers="auto-moto"] .puce {
+    border: 1px solid #3a4046;
+    background: #15181c;
+    color: #f2f2ee;
+  }
+  [data-univers="auto-moto"] .puce:hover {
+    border-color: #6b737b;
+  }
+  [data-univers="auto-moto"] .puce[aria-pressed="true"] {
+    border-color: #c6ff3d;
+    background: #c6ff3d;
+    color: #0c0e11;
+  }
+  .puce .compte {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  /* ---------- Champs du formulaire ---------- */
+  .champ {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: var(--border-width) solid var(--input);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 17px; /* ≥ 16 px : pas de zoom automatique sur iOS */
+    line-height: 1.4;
+    caret-color: var(--ring);
+    transition:
+      border-color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  [data-univers="auto-moto"] .champ {
+    background: #0c0e11;
+  }
+  .champ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  .champ:focus-visible {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent);
+  }
+  .champ[aria-invalid="true"] {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 1px var(--destructive);
+  }
+}
+
+/* ---------- Surfaces de la boutique : sélection et barres de défilement ---------- */
+[data-boutique] ::selection,
+[data-boutique]::selection {
+  background: #ffc93c;
+  color: #141414;
+}
+[data-univers="auto-moto"][data-boutique] ::selection,
+[data-univers="auto-moto"] [data-boutique] ::selection {
+  background: #c6ff3d;
+  color: #0c0e11;
+}
+[data-boutique] {
+  scrollbar-color: color-mix(in srgb, var(--foreground) 35%, transparent) transparent;
+}
+
+/* Cadre des pages /commande : l'univers est posé par le panier. */
+.cadre-boutique[data-univers="auto-moto"] {
+  background-image:
+    linear-gradient(rgb(198 255 61 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(198 255 61 / 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ---------- Étagère : planches continues, une cellule par objet ---------- */
+.rayon {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 44px;
+}
+@media (min-width: 768px) {
+  .rayon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+}
+@media (min-width: 1024px) {
+  .rayon {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 64px;
+  }
+}
+
+.planche {
+  position: relative;
+  height: 18px;
+  background: linear-gradient(#ffffff, #f1e6c8);
+  border-block: 2px solid #141414;
+  box-shadow: 0 18px 24px -14px rgb(0 0 0 / 0.35);
+}
+[data-univers="auto-moto"] .planche {
+  height: 16px;
+  background: linear-gradient(#4a5058, #22262b);
+  border-block: 0;
+  border-top: 1px solid #8a929b;
+  box-shadow: 0 18px 26px -14px rgb(198 255 61 / 0.18);
+}
+/* Extrémités de planche selon le nombre de colonnes (2 / 3 / 4). */
+@media (max-width: 767px) {
+  .case[data-d2] .planche {
+    border-left: 2px solid #141414;
+    border-radius: 6px 0 0 6px;
+    margin-left: 4px;
+  }
+  .case[data-f2] .planche {
+    border-right: 2px solid #141414;
+    border-radius: 0 6px 6px 0;
+    margin-right: 4px;
+  }
+  .case[data-v2="0"] {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .case[data-d3] .planche {
+    border-left: 2px solid #141414;
+    border-radius: 6px 0 0 6px;
+  }
+  .case[data-f3] .planche {
+    border-right: 2px solid #141414;
+    border-radius: 0 6px 6px 0;
+  }
+  .case[data-v3="0"] {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .case[data-d4] .planche {
+    border-left: 2px solid #141414;
+    border-radius: 6px 0 0 6px;
+  }
+  .case[data-f4] .planche {
+    border-right: 2px solid #141414;
+    border-radius: 0 6px 6px 0;
+  }
+  .case[data-v4="0"] {
+    display: none;
+  }
+}
+[data-univers="auto-moto"] .case .planche {
+  border-left: 0;
+  border-right: 0;
+}
+
+/* Zone où l'objet est posé : hauteur fixe, objet calé sur la planche. */
+.socle {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .socle {
+    height: 190px;
+  }
+}
+@media (min-width: 1024px) {
+  .socle {
+    height: 220px;
+  }
+}
+
+/* ---------- Signature : prendre un objet ---------- */
+.prendre {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.prendre .objet {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.prendre .ombre {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  height: 12px;
+  border-radius: 50%;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.28), transparent);
+  transform-origin: 50% 50%;
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-univers="auto-moto"] .prendre .ombre {
+  background: radial-gradient(closest-side, rgb(198 255 61 / 0.22), transparent);
+}
+.prendre .nom {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease-out;
+}
+@media (hover: hover) {
+  .prendre:hover .objet {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+  .prendre:hover .ombre {
+    transform: scaleX(1.3);
+    opacity: 0.6;
+    filter: blur(2px);
+  }
+  .prendre:hover .nom {
+    text-decoration-color: currentColor;
+  }
+}
+.prendre:focus-visible .objet,
+.prendre:active .objet {
+  transform: translateY(-14px) rotate(-3deg);
+}
+.prendre:focus-visible .ombre,
+.prendre:active .ombre {
+  transform: scaleX(1.3);
+  opacity: 0.6;
+  filter: blur(2px);
+}
+.prendre:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 20px;
+}
+
+/* ---------- Feuilles <dialog> : fiche et panier ---------- */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.feuille,
+dialog.tiroir {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog.feuille::backdrop,
+dialog.tiroir::backdrop {
+  background: rgb(20 20 20 / 0.45);
+}
+dialog.feuille[data-univers="auto-moto"]::backdrop,
+dialog.tiroir[data-univers="auto-moto"]::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+@media (min-width: 1024px) {
+  dialog.feuille {
+    left: auto;
+    width: min(1000px, 94vw);
+    border-left: var(--border-width) solid var(--border);
+    border-radius: 36px 0 0 36px;
+  }
+  dialog.feuille[data-univers="auto-moto"] {
+    border-left-color: #c6ff3d;
+  }
+}
+@media (min-width: 640px) {
+  dialog.tiroir {
+    left: auto;
+    width: min(460px, 100vw);
+    border-left: var(--border-width) solid var(--border);
+    border-radius: 32px 0 0 32px;
+  }
+}
+
+@keyframes feuille-monte {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes feuille-glisse {
+  from {
+    transform: translateX(56px);
+    opacity: 0;
+  }
+}
+@keyframes feuille-sort {
+  to {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+@keyframes feuille-sort-cote {
+  to {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes voile {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes voile-sort {
+  to {
+    opacity: 0;
+  }
+}
+
+dialog.feuille[open],
+dialog.tiroir[open] {
+  animation: feuille-monte 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+dialog.feuille[open]::backdrop,
+dialog.tiroir[open]::backdrop {
+  animation: voile 320ms ease-out;
+}
+@media (min-width: 1024px) {
+  dialog.feuille[open] {
+    animation-name: feuille-glisse;
+    animation-duration: 420ms;
+  }
+}
+@media (min-width: 640px) {
+  dialog.tiroir[open] {
+    animation-name: feuille-glisse;
+    animation-duration: 420ms;
+  }
+}
+/* Ouverture par transition de vue : la transition fait déjà le mouvement. */
+dialog.feuille[data-vt],
+dialog.feuille[data-vt]::backdrop {
+  animation: none;
+}
+dialog[data-sortie] {
+  animation: feuille-sort 180ms cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+dialog[data-sortie]::backdrop {
+  animation: voile-sort 180ms ease-in forwards !important;
+}
+@media (min-width: 1024px) {
+  dialog.feuille[data-sortie] {
+    animation-name: feuille-sort-cote !important;
+  }
+}
+@media (min-width: 640px) {
+  dialog.tiroir[data-sortie] {
+    animation-name: feuille-sort-cote !important;
+  }
+}
+
+/* Barre d'action collée en bas de la fiche, sur mobile. */
+.barre-action {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Compteur du panier : petit rebond quand il change. */
+@keyframes compteur {
+  from {
+    transform: scale(0.4);
+  }
+}
+.compteur {
+  animation: compteur 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Transition de vue : l'objet passe de la planche à la fiche ---------- */
+::view-transition-group(objet-pris) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(objet-pris),
+::view-transition-new(objet-pris) {
+  height: 100%;
+  object-fit: contain;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prendre .objet,
+  .prendre .ombre {
+    transition: none;
+  }
+  .prendre:hover .objet,
+  .prendre:focus-visible .objet,
+  .prendre:active .objet {
+    transform: none;
+  }
+}
