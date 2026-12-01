@@ -4,6 +4,10 @@ import { Bounds, Center, ContactShadows, OrbitControls, useGLTF } from "@react-t
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo } from "react";
 import { Color, Mesh, MeshStandardMaterial, type Material } from "three";
+import { asset } from "@/lib/chemins";
+
+/** Décodeur Draco auto-hébergé (public/draco/, copié depuis three) : aucun appel à un CDN tiers. */
+const DECODEUR_DRACO = asset("/draco/");
 
 /**
  * Visionneuse 3D d'un produit (GLB publié par l'Atelier).
@@ -62,7 +66,7 @@ export default function Visionneuse3D({
 }
 
 function Modele({ url, couleur, onPret }: { url: string; couleur?: string; onPret?: () => void }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(url, DECODEUR_DRACO);
   const clone = useMemo(() => scene.clone(true), [scene]);
 
   useEffect(() => {
