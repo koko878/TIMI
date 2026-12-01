@@ -142,12 +142,7 @@ test.describe("Parcours étagère Enfants", () => {
     expect(await ficheOuverte(page)).toBe(false);
   });
 
-  test("corriger le dernier champ en erreur puis cliquer Envoyer : le clic n'est pas perdu", async ({ page }, info) => {
-    // Bug connu (compte rendu quality) : au mousedown, le blur du champ corrigé revalide
-    // (PageCommande.tsx, validerChamp), le résumé des erreurs disparaît au-dessus du bouton,
-    // le bouton remonte d'environ 66 px avant le mouseup et le clic est perdu (desktop).
-    // Quand le bug sera corrigé, ce test passera et test.fail le signalera : retirer la ligne.
-    test.fail(info.project.name === "desktop", "premier clic perdu après correction (bug applicatif)");
+  test("corriger le dernier champ en erreur puis cliquer Envoyer : le clic n'est pas perdu", async ({ page }) => {
     await aller(page, "enfants/etagere/");
     await ouvrirFiche(page, "dragon-articule");
     await page.getByTestId("ajouter-panier").click();

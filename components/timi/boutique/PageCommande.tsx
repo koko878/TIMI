@@ -53,14 +53,12 @@ export function PageCommande() {
   const id = useId();
   const resume = useRef<HTMLDivElement>(null);
   const turnstile = useRef<TurnstileHandle>(null);
+  /** Vrai entre l'appui et le relâchement du pointeur sur un bouton du formulaire. */
+  const viseBouton = useRef(false);
 
   const [v, setV] = useState<Valeurs>({ nom: "", telephone: "", ville: "", adresse: "", consentement: false });
   const [erreurs, setErreurs] = useState<Erreurs>({});
-  /**
-   * Résumé figé au dernier envoi : corriger un champ (blur) le coche sans le
-   * retirer, pour que le bouton d'envoi ne bouge pas sous le pointeur.
-   */
-  const [resumeErreurs, setResumeErreurs] = useState<{ champ: Champ; message: string }[]>([]);
+  const [resumeVisible, setResumeVisible] = useState(false);
   const [jeton, setJeton] = useState<string | null>(null);
   const [etat, setEtat] = useState<"saisie" | "envoi" | "envoye">("saisie");
 
@@ -73,7 +71,6 @@ export function PageCommande() {
     });
     if (res.success) {
       setErreurs({});
-      setResumeErreurs([]);
       return res.data;
     }
     const e: Erreurs = {};
@@ -83,7 +80,7 @@ export function PageCommande() {
       if (cle && !e[cle]) e[cle] = issue.message;
     }
     setErreurs(e);
-    setResumeErreurs(CHAMPS.flatMap((c) => (e[c] ? [{ champ: c, message: e[c] }] : [])));
+    setResumeVisible(true);
     // Le résumé reçoit le focus : il liste chaque erreur avec un lien vers son champ.
     requestAnimationFrame(() => resume.current?.focus());
     return null;
@@ -95,6 +92,10 @@ export function PageCommande() {
    * qui apparaît au blur décalerait le bouton au moment où on le vise.
    */
   function validerChamp(champ: Exclude<Champ, "consentement">) {
+    // Le champ perd le focus parce qu'on appuie sur un bouton (« Envoyer ma demande ») :
+    // revalider maintenant retirerait le résumé et ferait remonter le bouton avant le
+    // relâchement, et le clic serait perdu. L'envoi revalide tout de toute façon.
+    if (viseBouton.current) return;
     if (!erreurs[champ]) return;
     const res = clientSchema.shape[champ].safeParse(v[champ]);
     setErreurs((e) => ({ ...e, [champ]: res.success ? undefined : res.error.issues[0]?.message }));
@@ -142,7 +143,7 @@ export function PageCommande() {
     window.open(lienWhatsApp(messageWhatsApp(d)), "_blank", "noopener,noreferrer");
   }
 
-  const restantes = resumeErreurs.filter((r) => erreurs[r.champ]).length;
+  const listeErreurs = CHAMPS.filter((c) => erreurs[c]);
 
   return (
     <CadreBoutique univers={univers} source="panier">
@@ -203,6 +204,18 @@ export function PageCommande() {
             <form
               noValidate
               onSubmit={envoyer}
+              onPointerDownCapture={(e) => {
+                if (!(e.target instanceof Element) || !e.target.closest("button")) return;
+                viseBouton.current = true;
+                const relacher = () => {
+                  // Après le clic (qui suit le relâchement), les blurs revalident à nouveau.
+                  window.setTimeout(() => (viseBouton.current = false), 0);
+                  window.removeEventListener("pointerup", relacher);
+                  window.removeEventListener("pointercancel", relacher);
+                };
+                window.addEventListener("pointerup", relacher);
+                window.addEventListener("pointercancel", relacher);
+              }}
               aria-labelledby={`${id}-coord`}
               className="order-2 flex flex-col gap-5 lg:order-1"
               data-testid="formulaire-commande"
@@ -211,7 +224,7 @@ export function PageCommande() {
                 Vos coordonnées
               </h2>
 
-              {resumeErreurs.length > 0 && (
+              {resumeVisible && listeErreurs.length > 0 && (
                 <div
                   ref={resume}
                   tabIndex={-1}
@@ -221,29 +234,18 @@ export function PageCommande() {
                   data-testid="resume-erreurs"
                 >
                   <p id={`${id}-resume`} className="mb-2 font-bold">
-                    {restantes > 1
-                      ? `${restantes} champs sont à compléter :`
-                      : restantes === 1
-                        ? "Un champ est à compléter :"
-                        : "Tout est complété."}
+                    {listeErreurs.length > 1
+                      ? `${listeErreurs.length} champs sont à compléter :`
+                      : "Un champ est à compléter :"}
                   </p>
                   <ul className="list-disc space-y-1 pl-5">
-                    {resumeErreurs.map(({ champ: c, message }) =>
-                      erreurs[c] ? (
-                        <li key={c}>
-                          <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
-                            {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
-                          </a>
-                        </li>
-                      ) : (
-                        <li key={c} className="text-muted-foreground">
-                          <span className="line-through">
-                            {ETIQUETTES[c]} : {message.replace(/^(Nom|Ville|Adresse) : /, "")}
-                          </span>
-                          <span className="masque"> (corrigé)</span>
-                        </li>
-                      )
-                    )}
+                    {listeErreurs.map((c) => (
+                      <li key={c}>
+                        <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
+                          {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               )}

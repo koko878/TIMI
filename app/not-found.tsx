@@ -20,7 +20,7 @@ export default function PageIntrouvable() {
           <div className="absolute inset-0" style={{ clipPath: `inset(${ARRET} -4% -8% -4%)` }}>
             <PrenomStrie id="introuvable" lettres={LINA} />
           </div>
-          <span className="absolute inset-x-[-4%] border-t-2 border-bleu" style={{ top: ARRET }} />
+          <span className="absolute right-[14%] left-[16%] border-t-2 border-bleu" style={{ top: ARRET }} />
         </div>
 
         <div className="flex flex-col items-start gap-5">
