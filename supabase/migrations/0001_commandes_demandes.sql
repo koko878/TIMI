@@ -3,6 +3,11 @@
 -- directement dans ces tables depuis le navigateur. L'insertion passe par l'Edge
 -- Function `creer-commande` (clé service_role, après vérification Turnstile).
 -- La lecture et le traitement se font depuis l'Atelier (outil local, service_role).
+--
+-- CONSERVATION (loi 09-08, CNDP) : durée à fixer avant la bêta (proposition :
+-- 12 mois après la livraison ou l'annulation pour `commandes`, 6 mois après la
+-- clôture pour `demandes`, photos supprimées dès la fin du traitement sauf
+-- accord). La purge reste à planifier (pg_cron ou tâche de l'Atelier).
 
 create extension if not exists pgcrypto;
 
@@ -19,11 +24,13 @@ create table if not exists public.commandes (
   total_affiche integer not null,
   statut        text not null default 'recue',
   notes         text,
+  -- Loi 09-08 : horodatage du consentement à être recontacté (posé par la fonction).
+  consentement_le timestamptz not null default now(),
 
   constraint commandes_articles_tableau check (
     jsonb_typeof(articles) = 'array'
     and jsonb_array_length(articles) between 1 and 50
-    and pg_column_size(articles) <= 32768
+    and octet_length(articles::text) <= 32768
   ),
   constraint commandes_client_objet check (
     jsonb_typeof(client) = 'object'
@@ -31,7 +38,7 @@ create table if not exists public.commandes (
     and coalesce(client->>'telephone', '') ~ '^\+212[67][0-9]{8}$'
     and char_length(coalesce(client->>'ville', '')) between 2 and 60
     and char_length(coalesce(client->>'adresse', '')) between 5 and 200
-    and pg_column_size(client) <= 4096
+    and octet_length(client::text) <= 4096
   ),
   constraint commandes_total check (total_affiche between 0 and 1000000),
   constraint commandes_statut check (
@@ -45,6 +52,8 @@ create index if not exists commandes_statut_idx on public.commandes (statut);
 
 comment on table public.commandes is
   'Demandes de commande du site (POC : sans paiement, confirmées par téléphone ou WhatsApp).';
+comment on column public.commandes.consentement_le is
+  'Date du consentement du client à être recontacté (loi 09-08).';
 comment on column public.commandes.total_affiche is
   'Total indicatif affiché au client, en DH. Non fiable : recalculé depuis le catalogue par l''Atelier.';
 
@@ -81,7 +90,7 @@ create table if not exists public.demandes (
   constraint demandes_description check (char_length(description) between 10 and 3000),
   constraint demandes_vehicule check (
     vehicule is null
-    or (jsonb_typeof(vehicule) = 'object' and pg_column_size(vehicule) <= 2048)
+    or (jsonb_typeof(vehicule) = 'object' and octet_length(vehicule::text) <= 2048)
   ),
   constraint demandes_vehicule_enfants check (univers = 'auto-moto' or vehicule is null),
   constraint demandes_cotes check (cotes is null or char_length(cotes) <= 1000),
@@ -110,7 +119,10 @@ alter table public.demandes  enable row level security;
 
 revoke all on table public.commandes from anon, authenticated;
 revoke all on table public.demandes  from anon, authenticated;
-revoke all on function public.chemins_photos_valides(text[]) from anon, authenticated;
+-- Par défaut, PostgreSQL accorde EXECUTE à PUBLIC sur toute nouvelle fonction.
+revoke execute on function public.chemins_photos_valides(text[]) from public, anon, authenticated;
+-- La contrainte demandes_photos l'appelle avec les droits de l'auteur de l'INSERT.
+grant execute on function public.chemins_photos_valides(text[]) to service_role;
 
 -- ---------------------------------------------------------------------------
 -- Stockage : bucket privé pour les photos des demandes sur-mesure.

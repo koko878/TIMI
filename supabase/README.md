@@ -46,17 +46,27 @@ Vérifications après coup (tableau de bord) :
 ## 3. Créer le widget Turnstile
 
 Sur le tableau de bord Cloudflare, *Turnstile* → *Add widget* :
-- Domaines : celui du site (par exemple `<compte>.github.io`) et `localhost` pour le
-  développement.
+- Domaines : **uniquement** celui du site publié (par exemple `<compte>.github.io`,
+  puis le domaine de production). Pas de `localhost` sur le widget de production.
 - Mode : *Managed*.
 - On obtient une **clé de site** (publique) et une **clé secrète**.
+- Le formulaire de commande déclare l'action `commande` (`data-action`) : la
+  fonction refuse un jeton portant une autre action.
+
+**Développement local** : ne pas réutiliser la configuration de production. Utiliser
+un projet Supabase de développement (ou `supabase start` en local) avec son propre
+widget Turnstile pour `localhost`, ou les clés de test de Cloudflare (la clé secrète
+de test « toujours valide » renvoie le hostname `example.com` : le mettre dans
+`TURNSTILE_HOSTNAMES` de ce seul environnement). Le plus simple reste de laisser
+`NEXT_PUBLIC_SUPABASE_URL` vide en local : le site passe en mode démo.
 
 ## 4. Déployer la fonction
 
 ```bash
 supabase secrets set \
   TURNSTILE_SECRET=<clé secrète Turnstile> \
-  ALLOWED_ORIGINS="https://<compte>.github.io,http://localhost:3000"
+  TURNSTILE_HOSTNAMES="<compte>.github.io" \
+  ALLOWED_ORIGINS="https://<compte>.github.io"
 
 supabase functions deploy creer-commande
 ```
@@ -65,19 +75,26 @@ supabase functions deploy creer-commande
   séparées par des virgules. Pour GitHub Pages, l'origine est
   `https://<compte>.github.io`, même si le site est servi sous `/TIMI`.
   Ajouter le domaine de production le moment venu.
+- `TURNSTILE_HOSTNAMES` : noms d'hôte (sans schéma) sur lesquels le widget a pu
+  être résolu, séparés par des virgules. La fonction compare le `hostname` renvoyé
+  par Cloudflare à cette liste. **Vide = toutes les demandes refusées.**
+- `TURNSTILE_SECRET` absent = toutes les demandes refusées.
 - `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis automatiquement aux
   Edge Functions : ne pas les définir.
-- La vérification du JWT de Supabase reste active (par défaut) : le site envoie la
-  clé `anon` en `Authorization: Bearer`. Si le projet utilise les nouvelles clés
-  « publishable » (non JWT), déployer avec `--no-verify-jwt` : la fonction reste
-  protégée par l'origine, Turnstile et la validation.
-- Sans `TURNSTILE_SECRET`, la fonction refuse toutes les demandes.
+- **Vérification du JWT** : elle reste active (comportement par défaut, pas de
+  `verify_jwt = false` dans `config.toml`). Le site envoie la clé `anon` (un JWT) en
+  `apikey` et en `Authorization: Bearer`. Cas des nouvelles clés « publishable »
+  (`sb_publishable_…`) : elles ne sont pas des JWT et la passerelle les refuse
+  quand la vérification est active. Tant que le projet expose encore la clé `anon`
+  historique, utiliser celle-ci dans `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Désactiver
+  la vérification (`--no-verify-jwt`) seulement si la clé historique disparaît :
+  la fonction reste alors protégée par l'origine, Turnstile et la validation.
 
 Test rapide (doit répondre 403, jeton invalide) :
 
 ```bash
 curl -i -X POST "https://<ref>.supabase.co/functions/v1/creer-commande" \
-  -H "Origin: http://localhost:3000" -H "Content-Type: application/json" \
+  -H "Origin: https://<compte>.github.io" -H "Content-Type: application/json" \
   -H "apikey: <anon>" -H "Authorization: Bearer <anon>" \
   -d '{"demande":{},"turnstileToken":"x"}'
 ```
@@ -91,6 +108,7 @@ curl -i -X POST "https://<ref>.supabase.co/functions/v1/creer-commande" \
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | idem | Oui |
 | `TURNSTILE_SECRET` | `supabase secrets set` (secret de la fonction) | **Non** |
 | `ALLOWED_ORIGINS` | `supabase secrets set` | Non sensible, mais côté fonction |
+| `TURNSTILE_HOSTNAMES` | `supabase secrets set` | Non sensible, mais côté fonction |
 | `SUPABASE_SERVICE_ROLE_KEY` | Fourni à la fonction par Supabase ; pour l'Atelier, dans `atelier/.env` (local, ignoré par git) | **Non, jamais dans le site ni dans GitHub** |
 
 Toute variable `NEXT_PUBLIC_*` est copiée dans le JavaScript publié : n'y mettre
@@ -98,6 +116,9 @@ que les trois valeurs publiques ci-dessus.
 
 ## Règles à respecter
 
+- Conservation des données (loi 09-08) : durée à fixer avant la bêta et purge à
+  planifier (voir l'en-tête de la migration). `commandes.consentement_le` horodate
+  le consentement.
 - Le total stocké (`total_affiche`) est **indicatif**. L'Atelier recalcule le prix
   à partir du catalogue avant de confirmer une commande (CLAUDE.md, règle 8).
 - Le schéma de validation de la fonction est une **copie** de celui de

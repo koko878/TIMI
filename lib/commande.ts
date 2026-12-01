@@ -19,7 +19,11 @@ export const CLE_DERNIERE_DEMANDE = "timi:derniere-demande";
 
 /** Supprime les caractères de contrôle et réduit les espaces (une seule ligne). */
 function uneLigne(v: string): string {
-  return v.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+  return v
+    .replace(/[​-‏‪-‮⁦-⁩﻿]/g, "") // bidi et largeur nulle
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /**

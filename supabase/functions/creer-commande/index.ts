@@ -2,13 +2,15 @@
 //
 // Flux : navigateur → POST /functions/v1/creer-commande { demande, turnstileToken }
 //   1. origine autorisée (ALLOWED_ORIGINS), POST JSON, corps ≤ 16 Ko ;
-//   2. jeton Turnstile vérifié auprès de Cloudflare (TURNSTILE_SECRET) ;
+//   2. jeton Turnstile vérifié auprès de Cloudflare (TURNSTILE_SECRET), avec
+//      contrôle du hostname (TURNSTILE_HOSTNAMES) et de l'action « commande » ;
 //   3. validation de la demande (copie autonome du schéma de lib/commande.ts) ;
 //   4. insertion dans `commandes` avec la clé service_role, statut « recue ».
 // Le total reçu est stocké comme INDICATIF : l'Atelier recalcule toujours le
 // prix à partir du catalogue avant de confirmer (règle 8).
 //
-// Secrets de la fonction (supabase secrets set) : ALLOWED_ORIGINS, TURNSTILE_SECRET.
+// Secrets de la fonction (supabase secrets set) : ALLOWED_ORIGINS, TURNSTILE_SECRET,
+// TURNSTILE_HOSTNAMES.
 // Fournis automatiquement par Supabase : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 import { z } from "npm:zod@4.6.7";
@@ -16,6 +18,8 @@ import { z } from "npm:zod@4.6.7";
 const TAILLE_MAX_OCTETS = 16 * 1024;
 const QUANTITE_MAX = 9;
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+/** Action déclarée par le widget du formulaire de commande (data-action). */
+const ACTION_TURNSTILE = "commande";
 
 // ---------------------------------------------------------------------------
 // Schéma (à garder aligné sur lib/panier.ts et lib/commande.ts)
@@ -24,7 +28,11 @@ const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function uneLigne(v: string): string {
   // deno-lint-ignore no-control-regex
-  return v.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+  return v
+    .replace(/[​-‏‪-‮⁦-⁩﻿]/g, "") // bidi et largeur nulle
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function normaliserTelephone(brut: string): string | null {
@@ -101,13 +109,18 @@ const MESSAGES = {
   interne: "Votre demande n'a pas pu être enregistrée. Veuillez réessayer ou nous écrire sur WhatsApp.",
 } as const;
 
-function originesAutorisees(): Set<string> {
+/** Variable d'environnement « a,b,c » → ensemble de valeurs non vides. */
+function listeEnv(nom: string, normaliser: (v: string) => string = (v) => v): Set<string> {
   return new Set(
-    (Deno.env.get("ALLOWED_ORIGINS") ?? "")
+    (Deno.env.get(nom) ?? "")
       .split(",")
-      .map((o) => o.trim().replace(/\/+$/, ""))
+      .map((v) => normaliser(v.trim()))
       .filter(Boolean),
   );
+}
+
+function originesAutorisees(): Set<string> {
+  return listeEnv("ALLOWED_ORIGINS", (o) => o.replace(/\/+$/, ""));
 }
 
 function entetesCors(origine: string): Record<string, string> {
@@ -144,16 +157,25 @@ async function verifierTurnstile(jeton: string, ip: string | null): Promise<bool
     console.error("creer-commande : TURNSTILE_SECRET absent, demande refusée");
     return false;
   }
+  const hotes = listeEnv("TURNSTILE_HOSTNAMES", (h) => h.toLowerCase());
+  if (hotes.size === 0) {
+    console.error("creer-commande : TURNSTILE_HOSTNAMES vide, demande refusée");
+    return false;
+  }
   const form = new FormData();
   form.append("secret", secret);
   form.append("response", jeton);
   if (ip) form.append("remoteip", ip);
-  form.append("idempotency_key", crypto.randomUUID());
   try {
     const r = await fetch(SITEVERIFY, { method: "POST", body: form, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return false;
-    const resultat = (await r.json()) as { success?: unknown };
-    return resultat.success === true;
+    const resultat = (await r.json()) as { success?: unknown; hostname?: unknown; action?: unknown };
+    if (resultat.success !== true) return false;
+    // Le jeton doit venir d'un widget servi sur un de nos domaines…
+    if (typeof resultat.hostname !== "string" || !hotes.has(resultat.hostname.toLowerCase())) return false;
+    // … et, si le widget déclare une action, ce doit être celle de la commande.
+    if (resultat.action !== undefined && resultat.action !== "" && resultat.action !== ACTION_TURNSTILE) return false;
+    return true;
   } catch {
     console.error("creer-commande : siteverify injoignable");
     return false;
@@ -226,7 +248,8 @@ Deno.serve(async (req) => {
   if (typeof jeton !== "string" || jeton.length === 0 || jeton.length > 2048) {
     return erreur(403, "turnstile", cors);
   }
-  const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  // Seulement l'IP posée par Cloudflare ; x-forwarded-for est falsifiable par le client.
+  const ip = req.headers.get("cf-connecting-ip");
   if (!(await verifierTurnstile(jeton, ip))) return erreur(403, "turnstile", cors);
 
   const analyse = corpsSchema.safeParse(donnees);
@@ -254,6 +277,7 @@ Deno.serve(async (req) => {
         client: demande.client,
         total_affiche: demande.total_affiche_dh, // indicatif, jamais facturé tel quel
         statut: "recue",
+        consentement_le: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(8000),
     });
