@@ -2,12 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { Rotate3d } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
+import { peutLancerLa3D } from "@/lib/webgl";
 import { CotesDessin } from "./Cotes";
 import { ObjetVisuel } from "./ObjetVisuel";
 import { useSilhouette } from "./Silhouettes";
 import type { ProduitVue } from "./types";
+
+const sansAbonnement = () => () => {};
 
 /** Chunk 3D séparé, jamais rendu côté serveur, demandé seulement si le produit a un GLB. */
 const Visionneuse3D = dynamic(() => import("../Visionneuse3D"), { ssr: false, loading: () => null });
@@ -34,7 +37,10 @@ export function VisuelProduit({
 }) {
   const enfants = produit.univers === "enfants";
   const silhouette = useSilhouette(produit.slug);
-  const [actif3D, setActif3D] = useState(chargement === "ouverture");
+  const [demande3D, setActif3D] = useState(false);
+  // À l'ouverture de la fiche, la 3D ne se lance seule que si l'appareil a un vrai rendu WebGL.
+  const capable3D = useSyncExternalStore(sansAbonnement, peutLancerLa3D, () => false);
+  const actif3D = demande3D || (chargement === "ouverture" && capable3D);
   const [pret3D, setPret3D] = useState(false);
   const surPret = useCallback(() => setPret3D(true), []);
   const avec3D = produit.glb !== null;
