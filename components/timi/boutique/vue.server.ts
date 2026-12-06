@@ -98,7 +98,15 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
     personnalisable: p.personnalisable,
     visuel: visuel(p),
     couleurApercu: couleurApercu(p),
-    options: p.options.map((o) => ({ label: o.label, supplement_dh: o.type === "texte" ? o.supplement_dh : 0 })),
+    options: p.options.map((o) =>
+      o.type === "texte"
+        ? { label: o.label, supplement_dh: o.supplement_dh, valeurs: [] }
+        : {
+            label: o.label,
+            supplement_dh: 0,
+            valeurs: o.valeurs.map((v) => ({ label: v.label, supplement_dh: v.supplement_dh })),
+          },
+    ),
   };
 }
 

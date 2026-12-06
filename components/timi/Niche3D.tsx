@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { POSES } from "@/lib/poses3d";
 import { peutLancerLa3D } from "@/lib/webgl";
 import type { Humeur } from "./Scene3D";
 import { useMouvementReduit } from "./useMouvementReduit";
@@ -14,6 +15,7 @@ type PropsScene = {
   reduit: boolean;
   actif: boolean;
   onPret: (glb: string) => void;
+  pose?: number;
 };
 
 /** Durées de la signature (ms). */
@@ -23,22 +25,11 @@ const DUREE_RELEVE = 2200;
 /** Nombre de couches visibles de la révélation. */
 const COUCHES = 56;
 
-/**
- * Pose de présentation (rotation du plateau, en radians) des objets dont la
- * silhouette ne se lit que sous un angle. Fusée : de face, hublot devant, les
- * deux ailerons avant écartés comme des jambes et le troisième caché derrière ;
- * de trois quarts, un aileron se présente de face et la fusée devient une
- * bouteille. Lune : le croissant presque de face (de profil, ce n'est qu'une
- * tranche). Les autres objets gardent le trois-quarts du plateau.
+/*
+ * Scene3D remet l'objet dans sa `pose` à chaque changement de GLB ; un objet
+ * posé reste tenu dans sa pose (plateau immobile), les autres tournent
+ * lentement à partir du trois-quarts.
  */
-const POSES: Record<string, number> = { "fusee-tirelire": 0, "veilleuse-lune": -0.3 };
-/**
- * Plateau de Scene3D : il part de -0,55 rad et tourne de 0,22 rad/s quand
- * `reduit` est faux. La niche s'en sert pour amener le premier objet à sa pose
- * pendant qu'il se relève, puis tient le plateau immobile tant qu'il reste.
- */
-const PLATEAU_DEPART = -0.55;
-const PLATEAU_VITESSE = 0.22;
 
 const sortie = (p: number) => 1 - Math.pow(1 - p, 2.2);
 const couche = (q: number) => (q >= 1 ? 1 : Math.floor(q * COUCHES) / COUCHES);
@@ -100,15 +91,6 @@ export function Niche3D({
   const [phase, setPhase] = useState<"imprime" | "efface" | "repos">("imprime");
   const [releveEnCours, setReleveEnCours] = useState(false);
   const [attente, setAttente] = useState(false);
-  /**
-   * Plateau : « attend » (immobile jusqu'au relevé du premier objet posé),
-   * « tourne » (vers la pose), « tenu » (à la pose), « libre » (rotation lente).
-   */
-  const [plateau, setPlateau] = useState<"attend" | "tourne" | "tenu" | "libre">(() =>
-    objet.slug in POSES ? "attend" : "libre",
-  );
-  const plateauRef = useRef(plateau);
-  const minuteurPlateau = useRef<number | undefined>(undefined);
   const phaseRef = useRef(phase);
   const afficheRef = useRef(affiche);
   const initialRef = useRef(initial);
@@ -116,9 +98,7 @@ export function Niche3D({
     phaseRef.current = phase;
     afficheRef.current = affiche;
     initialRef.current = initial;
-    plateauRef.current = plateau;
   });
-  useEffect(() => () => window.clearTimeout(minuteurPlateau.current), []);
 
   const champ = useRef<HTMLDivElement>(null);
   /** Hauteur imprimée (0 à 1), lue par la scène 3D à chaque image. */
@@ -169,9 +149,6 @@ export function Niche3D({
     if (objet.slug === affiche.slug) return;
     const changer = () => {
     setInitial(false);
-    // Un autre objet : le plateau reprend sa rotation lente.
-    window.clearTimeout(minuteurPlateau.current);
-    setPlateau("libre");
     setAttente(false);
     setReleveEnCours(false);
     const suivant = objet;
@@ -271,13 +248,6 @@ export function Niche3D({
     setAttente(false);
     setInitial(false);
     setReleveEnCours(true);
-    // Premier objet posé : le plateau tourne pendant le relevé jusqu'à sa pose, puis se tient.
-    const pose = POSES[afficheRef.current.slug];
-    if (plateauRef.current === "attend" && pose !== undefined) {
-      setPlateau("tourne");
-      const ms = (Math.max(0, pose - PLATEAU_DEPART) / PLATEAU_VITESSE) * 1000;
-      minuteurPlateau.current = window.setTimeout(() => setPlateau((p) => (p === "tourne" ? "tenu" : p)), ms);
-    }
     jouer(
       DUREE_RELEVE,
       (p) => poser(1, sortie(p), sortie(p)),
@@ -369,7 +339,8 @@ export function Niche3D({
                 glb={affiche.glb}
                 humeur={humeur}
                 progres={progres}
-                reduit={reduit || plateau === "attend" || plateau === "tenu"}
+                reduit={reduit || affiche.slug in POSES}
+                pose={POSES[affiche.slug]}
                 actif={visible}
                 onPret={surPret}
               />

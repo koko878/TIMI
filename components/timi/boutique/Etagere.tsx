@@ -177,7 +177,10 @@ export function Etagere({
       </div>
 
       {nombre > 0 ? (
-        <MurAlveoles produits={visibles} univers={univers} onPrendre={prendre} refMur={mur} />
+        <section className="mur-bande" data-univers={univers} aria-label={enfants ? "Les objets" : "Les pièces"}>
+          <p className="mur-mention">Aperçus 3D, rendus finaux à venir</p>
+          <MurAlveoles produits={visibles} onPrendre={prendre} refMur={mur} />
+        </section>
       ) : (
         <EtatVide univers={univers} filtre={filtreActif?.label ?? ""} onToutVoir={() => setFiltre(null)} />
       )}
@@ -232,36 +235,36 @@ export function Etagere({
 /** Objets déjà imprimés pendant la visite : un filtre qui les fait revenir ne rejoue pas l'impression. */
 const IMPRIMES = new Set<string>();
 
-/** Émaux des alvéoles, en alternance : jamais deux voisines identiques. */
-const EMAUX = { enfants: ["cobalt", "zellige"], "auto-moto": ["nuit", "petrole"] } as const;
-
 /**
- * Le mur d'alvéoles : khatam et carrés tournés en alternance, posés en
- * quinconce ; sur grand écran, le premier objet occupe une grande alvéole.
- * Chaque objet s'imprime en strates à son arrivée, une seule fois.
+ * Le mur d'alvéoles : une frise sur la bande d'émail, khatam et carrés tournés
+ * en alternance ; sur grand écran, une rangée compte autant de colonnes que
+ * d'objets (quatre au plus), sans vide. Chaque objet s'imprime en strates à
+ * son arrivée, une seule fois.
  */
 function MurAlveoles({
   produits,
-  univers,
   onPrendre,
   refMur,
 }: {
   produits: ProduitVue[];
-  univers: Univers;
   onPrendre: (slug: string) => void;
   refMur: React.RefObject<HTMLUListElement | null>;
 }) {
-  const emaux = EMAUX[univers];
+  const colonnes = Math.min(produits.length, 4);
   return (
-    <ul ref={refMur} className="mur" data-n={Math.min(produits.length, 3)} data-testid="etagere">
+    <ul
+      ref={refMur}
+      className="mur"
+      data-n={colonnes}
+      style={{ "--colonnes": colonnes } as React.CSSProperties}
+      data-testid="etagere"
+    >
       {produits.map((p, i) => (
         <Alveole
           key={p.slug}
           produit={p}
           i={i}
-          phare={i === 0 && produits.length > 1}
           forme={i % 2 === 0 ? "khatam" : "losange"}
-          email={emaux[i % 2]}
           onPrendre={onPrendre}
         />
       ))}
@@ -272,16 +275,12 @@ function MurAlveoles({
 function Alveole({
   produit: p,
   i,
-  phare,
   forme,
-  email,
   onPrendre,
 }: {
   produit: ProduitVue;
   i: number;
-  phare: boolean;
   forme: "khatam" | "losange";
-  email: string;
   onPrendre: (slug: string) => void;
 }) {
   const ref = useRef<HTMLLIElement>(null);
@@ -320,8 +319,6 @@ function Alveole({
       ref={ref}
       className="alveole-mur"
       data-forme={forme}
-      data-email={email}
-      data-phare={phare || undefined}
       style={{ "--i": i } as React.CSSProperties}
     >
       <button
@@ -338,7 +335,7 @@ function Alveole({
           <img
             src={p.visuel.src}
             srcSet={p.visuel.srcSet ?? undefined}
-            sizes={phare ? "(max-width: 1079px) 45vw, 560px" : "(max-width: 1079px) 45vw, 300px"}
+            sizes="(max-width: 699px) 45vw, (max-width: 1079px) 30vw, 420px"
             alt=""
             loading={i < 4 ? "eager" : "lazy"}
             fetchPriority={i < 2 ? "high" : undefined}

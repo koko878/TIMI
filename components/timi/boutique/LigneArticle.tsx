@@ -62,3 +62,12 @@ export function LigneArticle({
     </li>
   );
 }
+
+/** Vrai si la vignette est un aperçu procédural (apercu.webp, apercu.svg), pas un rendu final. */
+const estApercu = (l: LignePanier) => /^apercu[.-]/.test(l.image);
+
+/** Mention discrète sous une liste de vignettes, tant qu'elles sont des aperçus. */
+export function MentionApercus({ lignes }: { lignes: LignePanier[] }) {
+  if (!lignes.some(estApercu)) return null;
+  return <p className="mention-apercus">Vignettes : aperçus 3D, rendus finaux à venir.</p>;
+}

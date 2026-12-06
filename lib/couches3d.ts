@@ -3,8 +3,10 @@ import type { Material, WebGLProgramParametersWithUniforms } from "three";
 /**
  * Lignes de couches d'impression sur un matériau three.js (sans React).
  *
- * Même patch que `pla()` dans atelier/apercus/objets3d.js : des sillons horizontaux en Y monde,
+ * D'après `pla()` dans atelier/apercus/objets3d.js : des sillons horizontaux en Y monde,
  * un pas par couche, et un plan de coupe horizontal pour révéler l'objet couche par couche.
+ * À l'écran, le profil est sinusoïdal et s'efface sous ~3 px (anti-moiré) ; le banc de
+ * l'Atelier, qui rend à 2400 px puis réduit, garde son profil en créneau.
  * Le GLB n'embarque pas ce shader : le visualiseur l'applique au chargement.
  */
 
@@ -14,6 +16,19 @@ export const HAUTEUR_COUCHE_M = 0.0002;
 /** Pas en mètres pour un facteur d'échelle d'affichage (1 = échelle réelle). */
 export function pasPourAffichage(facteur = 1): number {
   return HAUTEUR_COUCHE_M * facteur;
+}
+
+/** Pas apparent minimal d'une strie, en pixels CSS : en dessous, les stries forment un moiré. */
+export const PAS_ECRAN_MIN_PX = 4;
+
+/**
+ * Pas des stries pour un objet affiché à l'écran : `voulu` (en unités monde, l'exagération
+ * choisie pour l'objet), relevé si besoin pour qu'une strie mesure au moins `minPx` pixels
+ * à l'échelle d'affichage (`pxParUnite` : pixels CSS par unité monde, au centre de l'objet).
+ */
+export function pasPourEcran(voulu: number, pxParUnite: number, minPx = PAS_ECRAN_MIN_PX): number {
+  if (!(pxParUnite > 0) || !Number.isFinite(pxParUnite)) return voulu;
+  return Math.max(voulu, minPx / pxParUnite);
 }
 
 export type OptionsCouches = {
@@ -72,10 +87,13 @@ export function appliquerCouches(material: Material, opts: OptionsCouches = {}):
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
         float ph = vMonde.y / uPas;
-        float f = fract(ph);
-        float sillon = smoothstep(0.0, 0.18, f) * smoothstep(1.0, 0.82, f);
-        normal = normalize(normal + vec3(0.0, (f - 0.5) * uForce * 2.2, 0.0));
-        diffuseColor.rgb *= mix(0.80, 1.0, sillon);`,
+        // Profil sinusoïdal (et non en créneau) : sans arêtes vives, une strie un peu
+        // penchée ne se crénelle pas en pointillés à l'écran.
+        float onde = 0.5 + 0.5 * cos(6.2831853 * ph);
+        // Anti-moiré : une strie de moins de ~3 px à l'écran (pente rasante, objet lointain) s'efface.
+        float net = 1.0 - smoothstep(0.3, 0.45, fwidth(ph));
+        normal = normalize(normal + vec3(0.0, sin(6.2831853 * ph) * uForce * 0.7 * net, 0.0));
+        diffuseColor.rgb *= mix(1.0, mix(0.84, 1.0, onde), net);`,
       );
   };
   const cle = material.customProgramCacheKey.bind(material);

@@ -303,33 +303,89 @@ dialog.tiroir[data-univers="auto-moto"] {
 
 /* ------------------------------------------------------------ Le mur d'alvéoles */
 
+/*
+ * Une bande d'émail pleine largeur possède la région du mur (cobalt pour Enfants,
+ * bleu nuit pour Auto & Moto) ; les alvéoles y sont creusées en frise, khatam et
+ * carrés tournés en alternance, reliées par de petits losanges.
+ */
+.mur-bande {
+  --bande: var(--color-cobalt);
+  --bande-texte: var(--color-cobalt-texte);
+  --bande-fort: var(--color-email);
+  --bande-filet: rgb(245 241 232 / 0.4);
+  --alveole-fond: var(--color-cobalt-profond);
+  --alveole-haut: color-mix(in srgb, var(--color-cobalt-profond) 70%, var(--color-nuit-profonde));
+  --alveole-bas: color-mix(in srgb, var(--color-cobalt-profond) 55%, var(--color-cobalt));
+  --alveole-lueur: rgb(255 255 255 / 0.16);
+  --alveole-strie: rgb(255 255 255 / 0.07);
+  --mur-gap-x: 14px;
+  margin: 0 calc(-1 * var(--gouttiere));
+  padding: 20px var(--gouttiere) clamp(44px, 6vw, 80px);
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 6px),
+    var(--bande);
+  color: var(--bande-fort);
+}
+.mur-bande[data-univers="auto-moto"] {
+  --bande: var(--color-nuit-claire);
+  --bande-texte: var(--color-metal);
+  --bande-fort: var(--color-givre);
+  --bande-filet: rgb(230 236 241 / 0.4);
+  --alveole-fond: var(--color-nuit-profonde);
+  --alveole-haut: var(--color-nuit-profonde);
+  --alveole-bas: var(--color-nuit);
+  --alveole-lueur: rgb(220 230 240 / 0.2);
+  --alveole-strie: rgb(174 181 187 / 0.1);
+}
+.mur-mention {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--bande-texte);
+}
+
 .mur {
   --khatam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z'/%3E%3C/svg%3E");
   --losange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.5 38.5 20 20 38.5 1.5 20Z'/%3E%3C/svg%3E");
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 30px 12px;
+  gap: 30px var(--mur-gap-x);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* En quinconce : une alvéole sur deux descend d'une demi-hauteur de strate. */
-.alveole-mur:nth-child(even) {
-  margin-top: 56px;
-}
 .mur[data-n="1"] {
-  grid-template-columns: minmax(0, 360px);
+  grid-template-columns: minmax(0, 340px);
   justify-content: center;
 }
-.mur[data-n="1"] .alveole-mur {
-  margin-top: 0;
+.alveole-mur {
+  position: relative;
+  container-type: inline-size;
 }
 .alveole-mur[data-forme="khatam"] {
   --forme: var(--khatam);
 }
 .alveole-mur[data-forme="losange"] {
   --forme: var(--losange);
+}
+/* Losange de liaison, à mi-chemin entre deux alvéoles d'une même rangée. */
+.alveole-mur::after {
+  content: "";
+  position: absolute;
+  top: 50cqw;
+  right: calc(var(--mur-gap-x) / -2);
+  width: clamp(10px, 4cqw, 18px);
+  aspect-ratio: 1;
+  border: 1px solid var(--bande-filet);
+  translate: 50% -50%;
+  rotate: 45deg;
+  pointer-events: none;
+  display: none;
+}
+@media (max-width: 699px) {
+  .alveole-mur:not(:nth-child(2n)):not(:last-child)::after {
+    display: block;
+  }
 }
 
 .alveole-bouton {
@@ -349,14 +405,14 @@ dialog.tiroir[data-univers="auto-moto"] {
   touch-action: manipulation;
 }
 .alveole-bouton:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--bande-fort);
   outline-offset: 6px;
 }
 
 .alveole-forme {
   position: relative;
   display: block;
-  width: min(100%, 340px);
+  width: 100%;
   aspect-ratio: 1;
   container-type: inline-size;
 }
@@ -368,42 +424,15 @@ dialog.tiroir[data-univers="auto-moto"] {
   -webkit-mask: var(--forme) center / contain no-repeat;
   mask: var(--forme) center / contain no-repeat;
 }
-/* Le fond de l'alvéole, puis ses strates d'émail (qui se remplissent à l'arrivée). */
-.alveole-mur[data-email="cobalt"] .alveole-forme::before {
-  background: var(--color-cobalt-profond);
+/* Le creux de l'alvéole, puis ses strates d'émail (qui se remplissent à l'arrivée). */
+.alveole-forme::before {
+  background: var(--alveole-fond);
 }
-.alveole-mur[data-email="cobalt"] .alveole-strates {
+.alveole-strates {
   background:
-    radial-gradient(60% 40% at 50% 80%, rgb(255 255 255 / 0.16), transparent 70%),
-    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 5px),
-    linear-gradient(to bottom, var(--color-cobalt-profond), var(--color-cobalt));
-}
-.alveole-mur[data-email="zellige"] .alveole-forme::before {
-  background: var(--color-zellige-profond);
-}
-.alveole-mur[data-email="zellige"] .alveole-strates {
-  background:
-    radial-gradient(60% 40% at 50% 80%, rgb(255 240 210 / 0.18), transparent 70%),
-    repeating-linear-gradient(to bottom, rgb(245 241 232 / 0.08) 0 1px, transparent 1px 5px),
-    linear-gradient(to bottom, var(--color-zellige-profond), var(--color-zellige));
-}
-.alveole-mur[data-email="nuit"] .alveole-forme::before {
-  background: var(--color-nuit-profonde);
-}
-.alveole-mur[data-email="nuit"] .alveole-strates {
-  background:
-    radial-gradient(60% 40% at 50% 80%, rgb(220 230 240 / 0.2), transparent 70%),
-    repeating-linear-gradient(to bottom, rgb(174 181 187 / 0.1) 0 1px, transparent 1px 5px),
-    linear-gradient(to bottom, var(--color-nuit), var(--color-nuit-claire));
-}
-.alveole-mur[data-email="petrole"] .alveole-forme::before {
-  background: var(--color-petrole-profond);
-}
-.alveole-mur[data-email="petrole"] .alveole-strates {
-  background:
-    radial-gradient(60% 40% at 50% 80%, rgb(220 236 240 / 0.2), transparent 70%),
-    repeating-linear-gradient(to bottom, rgb(174 200 205 / 0.1) 0 1px, transparent 1px 5px),
-    linear-gradient(to bottom, var(--color-petrole-profond), var(--color-petrole));
+    radial-gradient(60% 40% at 50% 80%, var(--alveole-lueur), transparent 70%),
+    repeating-linear-gradient(to bottom, var(--alveole-strie) 0 1px, transparent 1px 5px),
+    linear-gradient(to bottom, var(--alveole-haut), var(--alveole-bas));
 }
 
 .alveole-objet {
@@ -468,25 +497,23 @@ dialog.tiroir[data-univers="auto-moto"] {
   justify-content: center;
   gap: 0 10px;
   font-size: 14px;
-  color: var(--muted-foreground);
+  color: var(--bande-texte);
 }
 .alveole-infos b {
   font-weight: 650;
-  color: var(--foreground);
+  color: var(--bande-fort);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 @media (min-width: 700px) {
+  .mur-bande {
+    --mur-gap-x: 28px;
+    padding-top: 28px;
+  }
   .mur {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 44px 28px;
-  }
-  .alveole-mur:nth-child(even) {
-    margin-top: 0;
-  }
-  .alveole-mur:nth-child(3n + 2) {
-    margin-top: 72px;
+    row-gap: 44px;
   }
   .alveole-titre {
     font-size: 19px;
@@ -495,40 +522,26 @@ dialog.tiroir[data-univers="auto-moto"] {
     font-size: 15px;
   }
 }
-/* Grand écran : le premier objet prend une grande alvéole, les autres s'empilent à côté. */
+@media (min-width: 700px) and (max-width: 1079px) {
+  .alveole-mur:not(:nth-child(3n)):not(:last-child)::after {
+    display: block;
+  }
+}
+/* Grand écran : la frise s'adapte au nombre d'objets (une à quatre alvéoles par rangée), sans vide. */
 @media (min-width: 1080px) {
+  .mur-bande {
+    --mur-gap-x: 40px;
+    padding-top: 32px;
+  }
   .mur {
-    gap: 40px 40px;
-    grid-auto-flow: dense;
+    grid-template-columns: repeat(var(--colonnes, 4), minmax(0, 420px));
+    justify-content: center;
+    row-gap: 56px;
   }
-  .alveole-mur:nth-child(3n + 2) {
-    margin-top: 0;
-  }
-  .alveole-mur[data-phare] {
-    grid-column: span 2;
-    grid-row: span 2;
-    align-self: center;
-  }
-  .alveole-mur[data-phare] .alveole-forme {
-    width: min(100%, 600px);
-  }
-  .alveole-mur[data-phare] .alveole-objet {
-    inset: 14% 14% 12%;
-    width: 72%;
-    height: 74%;
-  }
-  .alveole-mur[data-phare] .alveole-buse {
-    bottom: 12%;
-  }
-  .alveole-mur[data-phare] .alveole-titre {
-    font-size: 28px;
-    letter-spacing: -0.02em;
-  }
-  .alveole-mur[data-phare] .alveole-infos {
-    font-size: 16px;
-  }
-  .alveole-mur:not([data-phare]) .alveole-forme {
-    width: min(100%, 300px);
+  .mur[data-n="2"] .alveole-mur:not(:nth-child(2n)):not(:last-child)::after,
+  .mur[data-n="3"] .alveole-mur:not(:nth-child(3n)):not(:last-child)::after,
+  .mur[data-n="4"] .alveole-mur:not(:nth-child(4n)):not(:last-child)::after {
+    display: block;
   }
 }
 
@@ -1046,6 +1059,15 @@ dialog[data-sortie]::backdrop {
   justify-content: space-between;
   gap: 16px;
 }
+/* Option à choix : ses valeurs en retrait, chacune avec son supplément. */
+.fiche-options li.fiche-option-choix {
+  display: grid;
+  justify-content: stretch;
+  gap: 4px;
+}
+.fiche-option-choix ul {
+  padding-left: 16px;
+}
 
 /* Barre d'action collée en bas sur mobile ; posée dans la colonne sur grand écran. */
 .barre-action {
@@ -1430,6 +1452,15 @@ dialog[data-sortie]::backdrop {
 .tiroir-pied .bouton-plein {
   margin-top: 16px;
 }
+.tiroir-pied .mention-apercus {
+  margin: 0 0 12px;
+}
+.mention-apercus {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
 .tiroir-note {
   margin: 12px 0 0;
   font-size: 14px;
@@ -1751,29 +1782,30 @@ dialog[data-sortie]::backdrop {
   flex-direction: column;
   align-items: flex-start;
 }
+/* Note d'état, sous le titre : jamais de pastille au-dessus du H1. */
 .recu-etat {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--email-fort) 11%, var(--card));
-  color: var(--email-fort);
+  margin: 14px 0 0;
   font-weight: 600;
   font-size: 15px;
+  color: var(--email-fort);
 }
 .recu-etat[data-demo] {
-  background: color-mix(in srgb, var(--color-safran) 26%, var(--card));
-  color: var(--color-encre);
+  color: var(--foreground);
+}
+.recu-etat[data-demo] svg {
+  color: var(--color-safran-fonce);
 }
 .recu-titre {
-  margin: 16px 0 0;
+  margin: 0;
   font-family: var(--font-titre);
   font-weight: 650;
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   line-height: 1;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .recu-references {
   display: flex;
@@ -1827,28 +1859,33 @@ dialog[data-sortie]::backdrop {
   border: 1px solid var(--border);
   border-radius: 2px;
 }
-.suivi li[data-etat="fait"] .suivi-couche {
+.suivi li[data-etat="fait"] .suivi-couche,
+.suivi li[data-etat="pret"] .suivi-couche {
   border-color: var(--email-fort);
   background:
     repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 3px),
     var(--email-fort);
 }
-.suivi li[data-etat="saute"] .suivi-couche {
-  border-style: dashed;
-  opacity: 0.6;
+/* En cours : la couche se dépose, à moitié posée, la buse safran à son front. */
+.suivi li[data-etat="en-cours"] .suivi-couche {
+  border-color: var(--email-fort);
+  background: linear-gradient(
+    to right,
+    var(--email-fort) 0 50%,
+    var(--color-safran) 50% calc(50% + 3px),
+    transparent calc(50% + 3px)
+  );
 }
 .suivi-texte {
   font-size: 14.5px;
   line-height: 1.3;
   color: var(--muted-foreground);
 }
-.suivi li[data-etat="fait"] .suivi-nom {
+.suivi li[data-etat="fait"] .suivi-nom,
+.suivi li[data-etat="pret"] .suivi-nom,
+.suivi li[data-etat="en-cours"] .suivi-nom {
   font-weight: 650;
   color: var(--foreground);
-}
-.suivi li[data-etat="saute"] .suivi-nom {
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
 }
 .suivi-note {
   display: block;

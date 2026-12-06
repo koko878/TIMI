@@ -10,7 +10,7 @@ import { universSchema } from "@/lib/schemas/produit";
 import { Khatam } from "../Khatam";
 import { universDesLignes } from "../panier/FournisseurPanier";
 import { CadreBoutique } from "./CadreBoutique";
-import { LigneArticle } from "./LigneArticle";
+import { LigneArticle, MentionApercus } from "./LigneArticle";
 import type { DemandeEnregistree } from "./PageCommande";
 
 const sansAbonnement = () => () => {};
@@ -85,17 +85,23 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
   const retour = u && universSchema.safeParse(u).success ? `/${u}/etagere/` : "/";
   const whatsapp = lienWhatsApp(messageWhatsApp(demande));
 
-  const etapes: { nom: string; etat: "fait" | "saute" | "a-venir"; note?: string }[] = [
-    { nom: "Demande reçue", etat: demo ? "a-venir" : "fait", note: demo ? "à envoyer par WhatsApp" : undefined },
-    { nom: "Design 3D", etat: "saute", note: "déjà prêt" },
-    { nom: "Votre validation", etat: "saute", note: "déjà prête" },
+  // Étagère : le design et sa validation sont déjà faits (« déjà prêt »), donc pleins.
+  // En démonstration, l'étape 1 est en cours : la demande reste à envoyer par WhatsApp.
+  const etapes: { nom: string; etat: "fait" | "pret" | "en-cours" | "a-venir"; note?: string }[] = [
+    { nom: "Demande reçue", etat: demo ? "en-cours" : "fait", note: demo ? "à envoyer par WhatsApp" : undefined },
+    { nom: "Design 3D", etat: "pret", note: "déjà prêt" },
+    { nom: "Votre validation", etat: "pret", note: "déjà prête" },
     { nom: "Impression", etat: "a-venir", note: "après l'appel" },
     { nom: "Livraison", etat: "a-venir" },
   ];
+  const enonce = { fait: " : terminé", pret: " : déjà fait pour un produit de l'étagère", "en-cours": " : en cours", "a-venir": " : à venir" };
 
   return (
     <article className="recu email-blanc" aria-labelledby="titre-recu" data-testid="recu">
       <div className="recu-tete">
+        <h1 id="titre-recu" className="recu-titre">
+          {demo ? "Votre demande est prête." : "Merci, votre demande est bien arrivée."}
+        </h1>
         <p className="recu-etat" data-demo={demo || undefined}>
           {demo ? (
             <Info aria-hidden="true" className="size-[18px]" strokeWidth={2} />
@@ -104,9 +110,6 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
           )}
           {demo ? "Démonstration : demande non transmise" : "Demande reçue"}
         </p>
-        <h1 id="titre-recu" className="recu-titre">
-          {demo ? "Votre demande est prête." : "Merci, votre demande est bien arrivée."}
-        </h1>
         <ul className="recu-references">
           {!demo && <li>Demande n° {envoi.id.slice(0, 8).toUpperCase()}</li>}
           <li>{dateLongue.format(new Date(e.le))}</li>
@@ -140,14 +143,12 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
         </h2>
         <ol className="suivi" data-email={enfants ? "zellige" : "nuit"}>
           {etapes.map((s, i) => (
-            <li key={s.nom} aria-current={i === 0 && !demo ? "step" : undefined} data-etat={s.etat}>
+            <li key={s.nom} aria-current={i === 0 ? "step" : undefined} data-etat={s.etat}>
               <span aria-hidden="true" className="suivi-couche" />
               <span className="suivi-texte">
                 <span className="suivi-nom">{s.nom}</span>
                 {s.note && <span className="suivi-note">{s.note}</span>}
-                <span className="masque">
-                  {s.etat === "fait" ? " : terminé" : s.etat === "saute" ? " : sans objet pour un produit de l'étagère" : " : à venir"}
-                </span>
+                <span className="masque">{enonce[s.etat]}</span>
               </span>
             </li>
           ))}
@@ -163,6 +164,7 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
             <LigneArticle key={`${l.slug}|${l.couleur.slug}|${l.materiau}`} ligne={l} />
           ))}
         </ul>
+        <MentionApercus lignes={demande.articles} />
       </section>
 
       <dl className="recu-coordonnees">

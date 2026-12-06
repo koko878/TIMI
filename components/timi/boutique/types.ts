@@ -37,8 +37,11 @@ export interface ProduitVue {
   visuel: { src: string; srcSet: string | null; rendu: boolean };
   /** Couleur de filament dans laquelle l'aperçu WebP a été rendu (slug). */
   couleurApercu: string;
-  /** Options de personnalisation (prénom gravé…), demandées sur WhatsApp. */
-  options: { label: string; supplement_dh: number }[];
+  /**
+   * Options de personnalisation (prénom gravé…), demandées sur WhatsApp. Une option à
+   * choix (« Lumière ») liste ses valeurs, chacune avec son supplément.
+   */
+  options: { label: string; supplement_dh: number; valeurs: { label: string; supplement_dh: number }[] }[];
   /** URL du GLB (basePath compris), ou null : la visionneuse 3D n'est alors jamais chargée. */
   glb: string | null;
   /** Taille relative sur l'étagère (0,4 à 1), d'après dimensions_mm. */

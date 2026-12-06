@@ -19,7 +19,7 @@ import {
 import { formatPrix } from "@/lib/format";
 import { universDesLignes, usePanier } from "../panier/FournisseurPanier";
 import { CadreBoutique } from "./CadreBoutique";
-import { LigneArticle } from "./LigneArticle";
+import { LigneArticle, MentionApercus } from "./LigneArticle";
 
 /** Ce que /commande/confirmation/ relit dans sessionStorage. */
 export interface DemandeEnregistree {
@@ -181,6 +181,7 @@ export function PageCommande() {
                   />
                 ))}
               </ul>
+              <MentionApercus lignes={lignes} />
               <dl className="totaux totaux-filet">
                 <dt>Sous-total</dt>
                 <dd>{formatPrix(totaux.sous_total)}</dd>

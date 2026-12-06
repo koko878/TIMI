@@ -65,6 +65,8 @@ test.describe("Parcours étagère Enfants", () => {
     // Couleur puis ajout au panier.
     await ouvrirFiche(page, "dragon-articule");
     await expect(page.getByTestId("prix-fiche")).toHaveText(prix(99));
+    // Continuité : la fiche s'ouvre sur la couleur de l'aperçu de l'alvéole (le dragon vert).
+    await expect(page.getByTestId("couleur-choisie")).toHaveText("Vert");
     await page.getByTestId("couleur-rose-bonbon").click();
     await expect(page.getByTestId("couleur-choisie")).toHaveText("Rose bonbon");
     await page.getByTestId("ajouter-panier").click();

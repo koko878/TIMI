@@ -187,12 +187,28 @@ export function FicheProduit({
           <div className="fiche-options">
             <p className="fiche-options-titre">Sur demande</p>
             <ul>
-              {produit.options.map((o) => (
-                <li key={o.label}>
-                  <span>{o.label}</span>
-                  {o.supplement_dh > 0 && <span className="tabular-nums">+ {formatPrix(o.supplement_dh)}</span>}
-                </li>
-              ))}
+              {produit.options.map((o) =>
+                o.valeurs.length > 0 ? (
+                  <li key={o.label} className="fiche-option-choix">
+                    <span>{o.label}, au choix :</span>
+                    <ul>
+                      {o.valeurs.map((v) => (
+                        <li key={v.label}>
+                          <span>{v.label}</span>
+                          <span className="tabular-nums">
+                            {v.supplement_dh > 0 ? `+ ${formatPrix(v.supplement_dh)}` : "sans supplément"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li key={o.label}>
+                    <span>{o.label}</span>
+                    {o.supplement_dh > 0 && <span className="tabular-nums">+ {formatPrix(o.supplement_dh)}</span>}
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         )}

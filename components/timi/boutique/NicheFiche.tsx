@@ -12,8 +12,9 @@ import {
   type RefObject,
 } from "react";
 import { cn } from "@/lib/utils";
+import { POSES } from "@/lib/poses3d";
 import { peutLancerLa3D } from "@/lib/webgl";
-import type { Humeur } from "../Scene3D";
+import type { Cadrage, Humeur } from "../Scene3D";
 import { useMouvementReduit } from "../useMouvementReduit";
 import type { ProduitVue } from "./types";
 
@@ -25,6 +26,8 @@ type PropsScene = {
   actif: boolean;
   onPret: (glb: string) => void;
   couleur?: string;
+  cadrage?: Cadrage;
+  pose?: number;
 };
 
 /** Impression de l'image fixe au chargement de la page produit (CSS, .niche-scene[data-initial]). */
@@ -234,6 +237,8 @@ export function NicheFiche({
                   actif={visible}
                   onPret={surPret}
                   couleur={couleur}
+                  cadrage="fiche"
+                  pose={POSES[produit.slug]}
                 />
               )}
               <span className="niche-buse" aria-hidden="true" />

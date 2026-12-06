@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { formatPrix } from "@/lib/format";
 import type { Univers } from "@/lib/schemas/produit";
 import { Khatam } from "../Khatam";
-import { LigneArticle } from "../boutique/LigneArticle";
+import { LigneArticle, MentionApercus } from "../boutique/LigneArticle";
 import { fermerAvecSortie } from "../boutique/dialogue";
 import "../boutique/boutique.css";
 import { usePanier } from "./FournisseurPanier";
@@ -87,6 +87,7 @@ export function TiroirPanier({ ouvert, univers }: { ouvert: boolean; univers?: U
               ))}
             </ul>
             <footer className="tiroir-pied">
+              <MentionApercus lignes={lignes} />
               <dl className="totaux">
                 <dt>Sous-total</dt>
                 <dd>{formatPrix(totaux.sous_total)}</dd>
