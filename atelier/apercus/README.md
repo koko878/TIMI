@@ -39,6 +39,11 @@ chaque `content/products/<slug>.json` :
   n'est pas exporté. Cible < 300 Ko.
 - `apercu.webp` (1200 px) et `apercu-600.webp` (600 px), fond transparent, ombre de contact,
   trois-quarts face en légère plongée. Cibles < 120 Ko et < 45 Ko.
+- `apercu-<couleur>-600.webp` : la vignette du panier, de la demande et du reçu, dans chaque
+  couleur proposée par le produit (même cadrage, cible < 36 Ko), listée dans `medias.vignettes`
+  (slug de couleur → fichier). Sans vignette dans la couleur choisie, le site montre une pastille
+  du filament, jamais l'objet d'une autre couleur. `npm run apercus -- --vignettes` ne refait
+  qu'elles.
 - `medias.rendus = ["apercu.webp", "apercu-600.webp"]`, `medias.glb = "modele.glb"`.
   L'ancien `apercu.svg` reste sur le disque mais sort de la liste.
 

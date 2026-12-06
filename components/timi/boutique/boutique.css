@@ -41,7 +41,9 @@ dialog.tiroir[data-univers="auto-moto"] {
   background:
     radial-gradient(90% 60% at 80% 0%, rgb(255 255 255 / 0.35), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .24 0 0 0 0 .28 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: cover, 220px 220px;
+  /* la lumière froide tombe du haut du mur, sur la hauteur d'un écran (comme vitrine.css) */
+  background-size: 100% 100lvh, 220px 220px;
+  background-repeat: no-repeat, repeat;
 }
 
 /* ------------------------------------------------------------ Page */
@@ -1292,6 +1294,17 @@ dialog[data-sortie]::backdrop {
   object-fit: contain;
   filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.3));
 }
+/* Sans vignette dans la couleur choisie : une pastille du filament, striée de ses couches. */
+.vignette-pastille {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 4px);
+  box-shadow:
+    0 0 0 2px rgb(245 241 232 / 0.9),
+    0 6px 10px -4px rgb(8 20 50 / 0.5);
+}
 .ligne-corps {
   display: flex;
   flex: 1;
@@ -1859,12 +1872,10 @@ dialog[data-sortie]::backdrop {
   border: 1px solid var(--border);
   border-radius: 2px;
 }
-.suivi li[data-etat="fait"] .suivi-couche,
-.suivi li[data-etat="pret"] .suivi-couche {
-  border-color: var(--email-fort);
-  background:
-    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 3px),
-    var(--email-fort);
+/* Sautée (étagère : ni design ni validation) : une couche en pointillés, qu'on n'imprime pas. */
+.suivi li[data-etat="sans-objet"] .suivi-couche {
+  border: 1px dashed var(--border);
+  background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 6px);
 }
 /* En cours : la couche se dépose, à moitié posée, la buse safran à son front. */
 .suivi li[data-etat="en-cours"] .suivi-couche {
@@ -1881,8 +1892,6 @@ dialog[data-sortie]::backdrop {
   line-height: 1.3;
   color: var(--muted-foreground);
 }
-.suivi li[data-etat="fait"] .suivi-nom,
-.suivi li[data-etat="pret"] .suivi-nom,
 .suivi li[data-etat="en-cours"] .suivi-nom {
   font-weight: 650;
   color: var(--foreground);

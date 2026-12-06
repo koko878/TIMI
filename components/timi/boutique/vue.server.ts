@@ -97,6 +97,7 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
     agrandi: taille > 0 && reference > 0 && taille / reference < ECHELLE_MIN,
     personnalisable: p.personnalisable,
     visuel: visuel(p),
+    vignettes: p.medias.vignettes,
     couleurApercu: couleurApercu(p),
     options: p.options.map((o) =>
       o.type === "texte"

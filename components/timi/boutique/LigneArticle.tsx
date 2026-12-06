@@ -1,12 +1,55 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
+import { useState } from "react";
+import { mediaProduit } from "@/lib/chemins";
 import { formatPrix } from "@/lib/format";
 import { cleLigne, type LignePanier } from "@/lib/panier";
 import { cn } from "@/lib/utils";
-import { ObjetVisuel } from "./ObjetVisuel";
 import { Quantite } from "./Quantite";
 import "./boutique.css";
+
+/**
+ * Vrai si l'image de la ligne montre l'objet dans la couleur choisie : la vignette de
+ * cette couleur (« apercu-rose-bonbon-600.webp », medias.vignettes). Une autre image
+ * (l'aperçu dans la couleur par défaut, un ancien panier) montrerait une autre couleur.
+ */
+function imageEnCouleur(l: LignePanier): boolean {
+  return l.image.endsWith(`-${l.couleur.slug}-600.webp`) || l.image.endsWith(`-${l.couleur.slug}.webp`);
+}
+
+/**
+ * La vignette de la ligne (règle 2 : l'objet a toujours la bonne couleur) : l'objet
+ * dans le filament choisi, sinon une pastille de ce filament, jamais l'objet d'une
+ * autre couleur. Le nom de la couleur est écrit à côté, dans les détails de la ligne.
+ */
+function Vignette({ ligne }: { ligne: LignePanier }) {
+  const [echec, setEchec] = useState(false);
+  const enfants = ligne.univers === "enfants";
+  const image = imageEnCouleur(ligne) && !echec;
+  return (
+    <span
+      className="vignette-alveole"
+      data-email={enfants ? "cobalt" : "nuit"}
+      data-vignette={image ? "objet" : "pastille"}
+      aria-hidden="true"
+    >
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element -- export statique, vignette déjà dimensionnée
+        <img
+          src={mediaProduit(ligne.slug, ligne.image)}
+          alt=""
+          decoding="async"
+          loading="lazy"
+          onError={() => setEchec(true)}
+          className="vignette-objet"
+        />
+      ) : (
+        <span className="vignette-pastille" style={{ backgroundColor: ligne.couleur.hex }} />
+      )}
+    </span>
+  );
+}
 
 /** Une ligne d'articles (tiroir, demande, reçu), modifiable ou non. */
 export function LigneArticle({
@@ -21,19 +64,9 @@ export function LigneArticle({
   className?: string;
 }) {
   const cle = cleLigne(ligne);
-  const enfants = ligne.univers === "enfants";
   return (
     <li className={cn("ligne-article", className)} data-testid="ligne-panier" data-cle={cle}>
-      <span className="vignette-alveole" data-email={enfants ? "cobalt" : "nuit"} aria-hidden="true">
-        <ObjetVisuel
-          slug={ligne.slug}
-          univers={ligne.univers}
-          image={ligne.image}
-          couleur={ligne.couleur.hex}
-          petit
-          className="vignette-objet"
-        />
-      </span>
+      <Vignette ligne={ligne} />
       <div className="ligne-corps">
         <div className="ligne-tete">
           <span className="ligne-nom">{ligne.nom}</span>
@@ -63,8 +96,8 @@ export function LigneArticle({
   );
 }
 
-/** Vrai si la vignette est un aperçu procédural (apercu.webp, apercu.svg), pas un rendu final. */
-const estApercu = (l: LignePanier) => /^apercu[.-]/.test(l.image);
+/** Vrai si la vignette affichée est un aperçu procédural (apercu-<couleur>-600.webp), pas un rendu final. */
+const estApercu = (l: LignePanier) => /^apercu[.-]/.test(l.image) && imageEnCouleur(l);
 
 /** Mention discrète sous une liste de vignettes, tant qu'elles sont des aperçus. */
 export function MentionApercus({ lignes }: { lignes: LignePanier[] }) {

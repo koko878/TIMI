@@ -38,7 +38,14 @@
       "apercu-600.webp"
     ],
     "glb": "modele.glb",
-    "photos": []
+    "photos": [],
+    "vignettes": {
+      "rose-bonbon": "apercu-rose-bonbon-600.webp",
+      "bleu": "apercu-bleu-600.webp",
+      "vert": "apercu-vert-600.webp",
+      "orange": "apercu-orange-600.webp",
+      "lilas": "apercu-lilas-600.webp"
+    }
   },
   "compat_vehicules": [],
   "options": [

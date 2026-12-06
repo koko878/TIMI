@@ -12,7 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { cn } from "@/lib/utils";
-import { POSES } from "@/lib/poses3d";
+import { poseFiche } from "@/lib/poses3d";
 import { peutLancerLa3D } from "@/lib/webgl";
 import type { Cadrage, Humeur } from "../Scene3D";
 import { useMouvementReduit } from "../useMouvementReduit";
@@ -58,6 +58,8 @@ function peut3D(): boolean {
  *    importée en différé ; sinon, le bouton « Faire tourner en 3D » la lance.
  *    Le vrai modèle prend alors la place de l'image, une fois, couche par couche.
  * 3. La couleur choisie recolore le modèle (mailles imprimées seulement).
+ * 4. Le modèle repose dans la pose de son alvéole et oscille doucement autour
+ *    (immobile avec prefers-reduced-motion) ; on peut le faire glisser.
  */
 export function NicheFiche({
   produit,
@@ -238,7 +240,7 @@ export function NicheFiche({
                   onPret={surPret}
                   couleur={couleur}
                   cadrage="fiche"
-                  pose={POSES[produit.slug]}
+                  pose={poseFiche(produit.slug)}
                 />
               )}
               <span className="niche-buse" aria-hidden="true" />

@@ -6,6 +6,7 @@ import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import {
   ACESFilmicToneMapping,
   Box3,
+  CanvasTexture,
   Color,
   Group,
   Mesh,
@@ -22,6 +23,7 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { asset } from "@/lib/chemins";
 import { appliquerCouches, definirCoupe, pasPourEcran, SANS_COUPE } from "@/lib/couches3d";
+import { OSCILLATION_FICHE } from "@/lib/poses3d";
 
 /** Décodeur Draco auto-hébergé (public/draco/) : aucun appel à un CDN tiers. */
 const DECODEUR_DRACO = asset("/draco/");
@@ -31,14 +33,19 @@ export type Humeur = "zellige" | "nuit";
 /**
  * Cadrage de la scène :
  * - « vitrine » (Niche3D) : l'objet remplit la niche à hauteur fixe, caméra presque frontale ;
- * - « fiche » (NicheFiche) : cadré sur le volume balayé par l'objet qui tourne (le cylindre
- *   qui contient sa sphère englobante au tour), caméra de trois-quarts plongeante, l'objet
- *   posé sur le sol de la niche, juste au-dessus du seuil.
+ * - « fiche » (NicheFiche) : l'objet oscille d'environ ±35° autour de sa pose de repos
+ *   (celle de son alvéole), et la caméra cadre sa boîte sur ce seul balayage, de
+ *   trois-quarts plongeante : il occupe environ 60 % de la largeur de la niche, posé
+ *   sur le seuil avec une ombre de contact.
  */
 export type Cadrage = "vitrine" | "fiche";
 
-/** Encombrement de l'objet posé, en unités monde : rayon balayé au tour et hauteur. */
-type Gabarit = { r: number; h: number };
+/**
+ * L'objet posé (centré en x/z, sur y = 0), en unités monde : demi-largeurs et hauteur de
+ * sa boîte, et un échantillon de ses sommets (cadrage au plus juste d'un objet allongé,
+ * dont la boîte tournée déborderait largement de la forme).
+ */
+type Gabarit = { dx: number; dz: number; h: number; points: Vector3[] };
 
 /**
  * Réglages de la caméra, stables d'un rendu à l'autre : un nouvel objet à chaque
@@ -115,11 +122,17 @@ export default function Scene3D({
       <Environnement humeur={humeur} />
       <Lumieres humeur={humeur} />
       {cadrage === "fiche" ? (
-        <CadrageFiche gabarit={gabarit} elevation={elevation} />
+        <CadrageFiche gabarit={gabarit} elevation={elevation} pose={pose ?? POSE_DEFAUT} />
       ) : (
         <CadrageVitrine elevation={elevation} />
       )}
-      <Plateau reduit={reduit} pose={pose ?? POSE_DEFAUT} cle={glb}>
+      <Plateau
+        reduit={reduit}
+        pose={pose ?? POSE_DEFAUT}
+        cle={glb}
+        amplitude={cadrage === "fiche" ? OSCILLATION_FICHE : undefined}
+      >
+        {cadrage === "fiche" && gabarit && <OmbreContact gabarit={gabarit} humeur={humeur} />}
         <Suspense fallback={null}>
           {glb && (
             <Modele
@@ -226,58 +239,63 @@ function CadrageVitrine({ elevation }: { elevation?: number }) {
   return null;
 }
 
-/** Part de la hauteur du champ que l'objet occupe au plus (fiche). */
-const REMPLISSAGE_H = 0.8;
-/** Demi-largeur du champ (coordonnées normalisées) que l'objet balaie au plus en tournant. */
-const REMPLISSAGE_L = 0.92;
-/** Bas du volume balayé dans le champ (coordonnées normalisées, -1 = bas du canvas, juste au-dessus du seuil). */
-const SOL = -0.97;
+/** Part de la hauteur du champ que l'objet occupe au plus, sur tout son balayage (fiche). */
+const REMPLISSAGE_H = 0.74;
+/** Demi-largeur du champ (coordonnées normalisées) occupée dans la pose de repos : 60 % de la niche. */
+const LARGEUR_REPOS = 0.6;
+/** Demi-largeur du champ que l'objet ne dépasse jamais en oscillant (ni coupé, ni collé aux piédroits). */
+const LARGEUR_MAX = 0.82;
+/** Bas de l'objet au repos (coordonnées normalisées, -1 = bas du canvas, le seuil) : la place de l'ombre de contact. */
+const SOL = -0.86;
+/** Plus bas que l'objet descend en oscillant (une pointe qui avance vers le visiteur). */
+const SOL_MIN = -0.98;
 
 /**
  * Fiche : élévation de la caméra selon la forme de l'objet. Un objet plat (dragon,
  * clips) se regarde de plus haut, comme sur l'aperçu de l'étagère ; un objet haut
  * (fusée, lampe) de trois-quarts à peine plongeant.
  */
-function elevationPour({ r, h }: Gabarit): number {
-  const plat = Math.min(1, Math.max(0, 1 - h / (2 * r)));
+function elevationPour({ dx, dz, h }: Gabarit): number {
+  const plat = Math.min(1, Math.max(0, 1 - h / (2 * Math.hypot(dx, dz))));
   return 0.4 + 0.26 * plat;
 }
 
-/** Points du volume balayé par l'objet en tournant : deux cercles de rayon r, au sol et à h. */
-function pointsBalayes({ r, h }: Gabarit): Vector3[] {
-  const pts: Vector3[] = [];
-  for (let k = 0; k < 32; k++) {
-    const a = (k / 32) * Math.PI * 2;
-    pts.push(new Vector3(r * Math.cos(a), 0, r * Math.sin(a)), new Vector3(r * Math.cos(a), h, r * Math.sin(a)));
-  }
-  return pts;
+/** Les sommets échantillonnés de l'objet, tournés de `angle` (rotation Y du plateau). */
+function tourner(points: Vector3[], angle: number): Vector3[] {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  return points.map((p) => new Vector3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c));
 }
 
 /** Projette les points et rend leur boîte en coordonnées normalisées. */
 function boiteEcran(camera: PerspectiveCamera, pts: Vector3[]) {
-  let x = 0;
+  let x0 = Infinity;
+  let x1 = -Infinity;
   let y0 = Infinity;
   let y1 = -Infinity;
   const v = new Vector3();
   for (const p of pts) {
     v.copy(p).project(camera);
-    x = Math.max(x, Math.abs(v.x));
+    x0 = Math.min(x0, v.x);
+    x1 = Math.max(x1, v.x);
     y0 = Math.min(y0, v.y);
     y1 = Math.max(y1, v.y);
   }
-  return { x, y0, y1 };
+  return { x0, x1, y0, y1 };
 }
 
 /**
- * Fiche : cadre la caméra sur le volume balayé par l'objet (rotation-invariant, donc
- * jamais coupé quand il tourne), de trois-quarts plongeant, puis descend l'objet pour
- * qu'il repose sur le sol de la niche, juste au-dessus du seuil.
+ * Fiche : cadre la caméra sur l'objet dans sa pose de repos (environ 60 % de la largeur
+ * de la niche, centré), de trois-quarts plongeant, posé sur le sol juste au-dessus du
+ * seuil ; puis vérifie que l'oscillation (±35°) ne le fait jamais sortir du champ.
  */
-function CadrageFiche({ gabarit, elevation }: { gabarit: Gabarit | null; elevation?: number }) {
+function CadrageFiche({ gabarit, elevation, pose }: { gabarit: Gabarit | null; elevation?: number; pose: number }) {
   const { camera, size } = useThree();
   useLayoutEffect(() => {
     if (!gabarit || !(camera instanceof PerspectiveCamera)) return;
-    const pts = pointsBalayes(gabarit);
+    const repos = tourner(gabarit.points, pose);
+    const balayage: Vector3[] = [];
+    for (let k = 0; k <= 8; k++) balayage.push(...tourner(gabarit.points, pose + OSCILLATION_FICHE * (k / 4 - 1)));
     const e = elevation ?? elevationPour(gabarit);
     const dir = new Vector3(0, Math.sin(e), Math.cos(e));
     const cible = new Vector3(0, gabarit.h / 2, 0);
@@ -288,50 +306,120 @@ function CadrageFiche({ gabarit, elevation }: { gabarit: Gabarit | null; elevati
       camera.lookAt(cible);
       camera.updateMatrixWorld();
     };
-    // Plus petite distance où l'objet tient dans le champ voulu, quelle que soit sa rotation.
-    let lo = 0.5;
-    let hi = 80;
-    for (let n = 0; n < 40; n++) {
-      const D = (lo + hi) / 2;
-      placer(D);
-      const b = boiteEcran(camera, pts);
-      if (b.x > REMPLISSAGE_L || b.y1 - b.y0 > REMPLISSAGE_H * 2) lo = D;
-      else hi = D;
-    }
-    const D = hi;
-    placer(D);
-    // Posé sur le sol : la caméra monte (translation) jusqu'à ce que le bas de l'objet touche SOL.
+    const droite = new Vector3();
     const haut = new Vector3();
-    for (let i = 0; i < 3; i++) {
-      const b = boiteEcran(camera, pts);
+    const glisser = (b: ReturnType<typeof boiteEcran>, D: number, bas: number) => {
       const demiH = Math.tan((camera.fov * Math.PI) / 360) * D;
+      droite.setFromMatrixColumn(camera.matrixWorld, 0);
       haut.setFromMatrixColumn(camera.matrixWorld, 1);
-      cible.addScaledVector(haut, (b.y0 - SOL) * demiH);
+      cible.addScaledVector(droite, ((b.x0 + b.x1) / 2) * demiH * camera.aspect);
+      cible.addScaledVector(haut, (b.y0 - bas) * demiH);
       placer(D);
+    };
+    let D = 5;
+    for (let i = 0; i < 4; i++) {
+      // Plus petite distance où l'objet au repos tient dans 60 % de la largeur, et où son
+      // balayage tient dans le champ.
+      let lo = 0.3;
+      let hi = 80;
+      for (let n = 0; n < 40; n++) {
+        D = (lo + hi) / 2;
+        placer(D);
+        const r = boiteEcran(camera, repos);
+        const b = boiteEcran(camera, balayage);
+        const trop =
+          r.x1 - r.x0 > LARGEUR_REPOS * 2 ||
+          Math.max(Math.abs(b.x0 - (r.x0 + r.x1) / 2), Math.abs(b.x1 - (r.x0 + r.x1) / 2)) > LARGEUR_MAX ||
+          b.y1 - b.y0 > REMPLISSAGE_H * 2;
+        if (trop) lo = D;
+        else hi = D;
+      }
+      D = hi;
+      placer(D);
+      // Centré sur la pose de repos, posé sur SOL.
+      glisser(boiteEcran(camera, repos), D, SOL);
+      // L'oscillation ne doit pas passer sous le seuil.
+      const b = boiteEcran(camera, balayage);
+      if (b.y0 < SOL_MIN) glisser({ ...b, x0: 0, x1: 0 }, D, SOL_MIN);
     }
-  }, [camera, size, gabarit, elevation]);
+  }, [camera, size, gabarit, elevation, pose]);
   return null;
 }
 
-/** Plateau tournant : rotation lente et glisser pour tourner (pointeur, horizontal). */
+/** Texture d'ombre de contact : une tache radiale douce, partagée. */
+let textureOmbre: CanvasTexture | null = null;
+function ombreRadiale(): CanvasTexture {
+  if (textureOmbre) return textureOmbre;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const k = c.getContext("2d");
+  if (k) {
+    const g = k.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.5, "rgba(255,255,255,0.5)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    k.fillStyle = g;
+    k.fillRect(0, 0, 128, 128);
+  }
+  textureOmbre = new CanvasTexture(c);
+  return textureOmbre;
+}
+
+/**
+ * Ombre de contact sous l'objet (fiche) : elle tourne avec lui et pose l'objet sur le
+ * seuil. Teintée dans l'émail de la niche, jamais un noir neutre.
+ */
+function OmbreContact({ gabarit, humeur }: { gabarit: Gabarit; humeur: Humeur }) {
+  const carte = useMemo(() => ombreRadiale(), []);
+  const nuit = humeur === "nuit";
+  return (
+    <mesh rotation-x={-Math.PI / 2} position-y={0.002} scale={[gabarit.dx * 2.5, gabarit.dz * 2.5, 1]} renderOrder={-1}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial
+        map={carte}
+        color={nuit ? "#081322" : "#03241b"}
+        transparent
+        opacity={nuit ? 0.55 : 0.5}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
+/** Pulsation de l'oscillation de la fiche (rad/s) : un aller-retour en 16 s environ. */
+const PULSATION = 0.4;
+
+/**
+ * Plateau : rotation lente et glisser pour tourner (pointeur, horizontal).
+ * Avec `amplitude` (fiche), l'objet oscille autour de `pose` au lieu de faire le tour,
+ * et le glisser reste dans ce balayage (le cadrage ne le couperait pas).
+ */
 function Plateau({
   reduit,
   pose,
   cle,
+  amplitude,
   children,
 }: {
   reduit: boolean;
   pose: number;
   /** Change avec l'objet (son GLB) : la rotation repart alors de `pose`. */
   cle: string | null;
+  amplitude?: number;
   children: React.ReactNode;
 }) {
   const groupe = useRef<Group>(null);
   const glisse = useRef<number | null>(null);
+  /** Oscillation : écart à la pose (radians) et phase de la sinusoïde. */
+  const ecart = useRef(0);
+  const phase = useRef(0);
   const el = useThree((s) => s.gl.domElement);
 
   // Chaque objet (et chaque nouvelle pose) repart de sa pose, pas de l'angle accumulé.
   useLayoutEffect(() => {
+    ecart.current = 0;
+    phase.current = 0;
     if (groupe.current) groupe.current.rotation.y = pose;
   }, [pose, cle]);
 
@@ -340,11 +428,19 @@ function Plateau({
       glisse.current = e.clientX;
       el.setPointerCapture(e.pointerId);
     };
-    const haut = () => (glisse.current = null);
+    const haut = () => {
+      glisse.current = null;
+      // L'oscillation reprend là où le glisser a laissé l'objet, sans à-coup.
+      if (amplitude) phase.current = Math.asin(Math.max(-1, Math.min(1, ecart.current / amplitude)));
+    };
     const bouge = (e: PointerEvent) => {
       if (glisse.current === null || !groupe.current) return;
-      groupe.current.rotation.y += (e.clientX - glisse.current) * 0.01;
+      const d = (e.clientX - glisse.current) * 0.01;
       glisse.current = e.clientX;
+      if (amplitude) {
+        ecart.current = Math.max(-amplitude, Math.min(amplitude, ecart.current + d));
+        groupe.current.rotation.y = pose + ecart.current;
+      } else groupe.current.rotation.y += d;
     };
     el.addEventListener("pointerdown", bas);
     el.addEventListener("pointerup", haut);
@@ -356,10 +452,17 @@ function Plateau({
       el.removeEventListener("pointercancel", haut);
       el.removeEventListener("pointermove", bouge);
     };
-  }, [el]);
+  }, [el, amplitude, pose]);
 
   useFrame((_, dt) => {
-    if (!reduit && glisse.current === null && groupe.current) groupe.current.rotation.y += dt * 0.22;
+    if (reduit || glisse.current !== null || !groupe.current) return;
+    if (!amplitude) {
+      groupe.current.rotation.y += dt * 0.22;
+      return;
+    }
+    phase.current += dt * PULSATION;
+    ecart.current = amplitude * Math.sin(phase.current);
+    groupe.current.rotation.y = pose + ecart.current;
   });
 
   return (
@@ -391,7 +494,7 @@ function Modele({
 }) {
   const { scene } = useGLTF(url, DECODEUR_DRACO);
 
-  const { objet, materiaux, teintables, composants, h, r } = useMemo(() => {
+  const { objet, materiaux, teintables, composants, h, dx, dz, points } = useMemo(() => {
     const objet = scene.clone(true);
     // Pose : centré en x/z, sur y = 0, à l'échelle de la niche (le GLB est en mètres).
     const boite = new Box3().setFromObject(objet);
@@ -407,7 +510,8 @@ function Modele({
     objet.position.set(-centre.x * ech, -boite.min.y * ech, -centre.z * ech);
     objet.updateMatrixWorld(true);
     const h = taille.y * ech;
-    const r = rayon * ech;
+    const dx = (taille.x / 2) * ech;
+    const dz = (taille.z / 2) * ech;
     const materiaux: Material[] = [];
     /** Matériaux des mailles imprimées, et si la maille est un creux (fente, gravure). */
     const teintables: { m: MeshStandardMaterial; creux: boolean }[] = [];
@@ -434,12 +538,27 @@ function Modele({
       };
       o.material = Array.isArray(o.material) ? o.material.map(cloner) : cloner(o.material);
     });
-    return { objet, materiaux, teintables, composants, h, r };
+    // Échantillon des sommets (au plus ~600), pour le cadrage de la fiche.
+    const points: Vector3[] = [];
+    if (cadrage === "fiche") {
+      let total = 0;
+      objet.traverse((o) => {
+        if (o instanceof Mesh) total += o.geometry.attributes.position?.count ?? 0;
+      });
+      const pas = Math.max(1, Math.floor(total / 600));
+      objet.traverse((o) => {
+        if (!(o instanceof Mesh)) return;
+        const pos = o.geometry.attributes.position;
+        if (!pos) return;
+        for (let i = 0; i < pos.count; i += pas) points.push(new Vector3().fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld));
+      });
+    }
+    return { objet, materiaux, teintables, composants, h, dx, dz, points };
   }, [scene, cadrage]);
 
   useEffect(() => {
-    onGabarit({ r, h });
-  }, [onGabarit, r, h]);
+    onGabarit({ dx, dz, h, points });
+  }, [onGabarit, dx, dz, h, points]);
 
   // Pas des stries : l'exagération voulue (h / 110), jamais moins de 4 px à l'écran (sinon moiré).
   const pasPose = useRef(0);

@@ -142,15 +142,16 @@ function cadrer(camera, points, elevation, remplissage) {
 
 /**
  * Rend un produit. Retourne { png (data URL, fond transparent), glb (base64), echelle, taille_m }.
- * opts : { slug, couleur, dims (mm), px, rotY, elevation }
+ * opts : { slug, couleur, dims (mm), px, rotY, elevation, avecGlb }
+ * `avecGlb: false` (vignettes de couleur) : l'image seule, glb vaut null.
  */
-window.rendre = async ({ slug, couleur, dims, px = 2400, rotY = -0.55, elevation = 0.36, remplissage = 0.86 }) => {
+window.rendre = async ({ slug, couleur, dims, px = 2400, rotY = -0.55, elevation = 0.36, remplissage = 0.86, avecGlb = true }) => {
   const fiche = CATALOGUE[slug];
   if (!fiche) throw new Error(`pas de modèle procédural pour ${slug}`);
   const objet = fiche.fabrique(couleur);
   const echelle = echelleReelle(objet, dims);
   const tailleM = boiteProduit(objet).getSize(new THREE.Vector3());
-  const glb = await exporterGlb(objet, slug);
+  const glb = avecGlb ? await exporterGlb(objet, slug) : null;
 
   // Affichage : on ramène l'objet à 1,6 unité (même éclairage que studio()).
   const maxM = Math.max(tailleM.x, tailleM.y, tailleM.z);

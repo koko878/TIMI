@@ -85,16 +85,21 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
   const retour = u && universSchema.safeParse(u).success ? `/${u}/etagere/` : "/";
   const whatsapp = lienWhatsApp(messageWhatsApp(demande));
 
-  // Étagère : le design et sa validation sont déjà faits (« déjà prêt »), donc pleins.
-  // En démonstration, l'étape 1 est en cours : la demande reste à envoyer par WhatsApp.
-  const etapes: { nom: string; etat: "fait" | "pret" | "en-cours" | "a-venir"; note?: string }[] = [
-    { nom: "Demande reçue", etat: demo ? "en-cours" : "fait", note: demo ? "à envoyer par WhatsApp" : undefined },
-    { nom: "Design 3D", etat: "pret", note: "déjà prêt" },
-    { nom: "Votre validation", etat: "pret", note: "déjà prête" },
-    { nom: "Impression", etat: "a-venir", note: "après l'appel" },
-    { nom: "Livraison", etat: "a-venir" },
+  // Seule l'étape 1 est en cours : la demande vient d'être faite (en démonstration, elle reste
+  // à envoyer par WhatsApp). Pour un produit de l'étagère, le design 3D et la validation
+  // n'ont pas lieu : ces deux étapes sont sautées, pas « faites ».
+  const etapes: { nom: string; etat: "en-cours" | "sans-objet" | "a-venir"; note?: string }[] = [
+    { nom: "Demande reçue", etat: "en-cours", note: demo ? "à envoyer par WhatsApp" : "TIMI vous rappelle pour confirmer" },
+    { nom: "Design 3D", etat: "sans-objet", note: "sans objet pour l'étagère" },
+    { nom: "Votre validation", etat: "sans-objet", note: "sans objet pour l'étagère" },
+    { nom: "Impression", etat: "a-venir", note: "après votre accord" },
+    { nom: "Livraison", etat: "a-venir", note: "paiement à la livraison" },
   ];
-  const enonce = { fait: " : terminé", pret: " : déjà fait pour un produit de l'étagère", "en-cours": " : en cours", "a-venir": " : à venir" };
+  const enonce = {
+    "en-cours": " : en cours",
+    "sans-objet": " : étape sautée, le produit de l'étagère est déjà conçu",
+    "a-venir": " : à venir",
+  };
 
   return (
     <article className="recu email-blanc" aria-labelledby="titre-recu" data-testid="recu">

@@ -35,6 +35,8 @@ export interface ProduitVue {
   image: string;
   /** Image fixe prête à afficher (URL avec basePath), et ses tailles quand c'est un rendu WebP. */
   visuel: { src: string; srcSet: string | null; rendu: boolean };
+  /** Vignette de l'objet dans chaque couleur (slug de couleur → nom de fichier), pour le panier. */
+  vignettes: Record<string, string>;
   /** Couleur de filament dans laquelle l'aperçu WebP a été rendu (slug). */
   couleurApercu: string;
   /**

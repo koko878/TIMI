@@ -86,7 +86,8 @@ export function FicheProduit({
       quantite,
       couleur: { slug: couleur.slug, nom: couleur.nom, hex: couleur.hex },
       materiau: materiau.materiau,
-      image: produit.image,
+      // La vignette du panier montre l'objet dans la couleur choisie (règle 2).
+      image: produit.vignettes[couleur.slug] ?? produit.image,
     });
     setAjout((a) => ({
       n: (a?.n ?? 0) + 1,

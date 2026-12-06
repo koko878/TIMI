@@ -34,7 +34,11 @@
       "apercu-600.webp"
     ],
     "glb": "modele.glb",
-    "photos": []
+    "photos": [],
+    "vignettes": {
+      "noir": "apercu-noir-600.webp",
+      "gris-acier": "apercu-gris-acier-600.webp"
+    }
   },
   "compat_vehicules": [
     {
