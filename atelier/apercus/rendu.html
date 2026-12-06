@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Banc de rendu des aperçus TIMI</title>
+<!-- Page pilotée par atelier/apercus/generer.mjs (npm run apercus). Elle n'est pas publiée. -->
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+<style>html,body{margin:0;background:transparent}</style>
+</head>
+<body>
+<script type="module">
+import { THREE, CATALOGUE, eclairage, boiteProduit, reglerCouches, couper, HAUTEUR_COUCHE_M } from "./objets3d.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+
+/** Met l'objet (construit en mm) à l'échelle réelle, en mètres. */
+function echelleReelle(objet, dimsMm) {
+  const t = boiteProduit(objet).getSize(new THREE.Vector3());
+  const s = objet.userData.echelleMm ? 0.001 : Math.max(...dimsMm) / 1000 / Math.max(t.x, t.y, t.z);
+  objet.scale.setScalar(s);
+  objet.updateMatrixWorld(true);
+  return s;
+}
+
+function estDecor(o) {
+  for (let p = o; p; p = p.parent) if (p.userData?.decor) return true;
+  return false;
+}
+
+/** GLB : pièces du produit seulement, une maille fusionnée par matériau, PBR simple. */
+async function exporterGlb(objet, nom) {
+  objet.updateMatrixWorld(true);
+  const parMat = new Map();
+  objet.traverse((o) => {
+    if (!o.isMesh || estDecor(o)) return;
+    let geo = o.geometry.clone();
+    for (const k of Object.keys(geo.attributes)) if (k !== "position" && k !== "normal") geo.deleteAttribute(k);
+    geo.applyMatrix4(o.matrixWorld);
+    geo = mergeVertices(geo, 1e-7); // soude les doublons (coutures) et indexe tout
+    // regroupement par apparence : une maille par (nom, couleur, rugosité, métal)
+    const m = o.material;
+    const cle = [m.userData?.imprime ? "filament" : m.name || "composant", m.color.getHexString(), m.roughness, m.metalness].join("|");
+    if (!parMat.has(cle)) parMat.set(cle, { m, geos: [] });
+    parMat.get(cle).geos.push(geo);
+  });
+  const scene = new THREE.Scene();
+  const racine = new THREE.Group();
+  racine.name = nom;
+  scene.add(racine);
+  const noms = new Map();
+  for (const { m, geos } of parMat.values()) {
+    const imprime = !!m.userData?.imprime;
+    const base = imprime ? "filament" : m.name || "composant";
+    const k = (noms.get(base) ?? 0) + 1;
+    noms.set(base, k);
+    const nom = k > 1 ? `${base}-${k}` : base;
+    const mat = new THREE.MeshStandardMaterial({
+      name: nom,
+      color: m.color.clone(),
+      roughness: m.roughness,
+      metalness: m.metalness,
+    });
+    const geo = mergeGeometries(geos, false);
+    if (geo.attributes.position.count < 65535) geo.setIndex(new THREE.BufferAttribute(Uint16Array.from(geo.index.array), 1));
+    const maille = new THREE.Mesh(geo, mat);
+    maille.name = imprime ? "piece-imprimee" : nom;
+    // imprime : à recolorer avec la couleur choisie ; creux : ombre dans la matière (à assombrir
+    // depuis la couleur choisie) ; autres rôles : composants non imprimés, à laisser tels quels.
+    maille.userData = { imprime, role: imprime ? "filament" : base };
+    racine.add(maille);
+  }
+  racine.userData = { provenance: "aperçu procédural three.js (atelier/apercus/generer.mjs), pas le fichier d'impression" };
+  const buf = await new GLTFExporter().parseAsync(scene, { binary: true });
+  let s = "";
+  const u8 = new Uint8Array(buf);
+  for (let k = 0; k < u8.length; k += 0x8000) s += String.fromCharCode(...u8.subarray(k, k + 0x8000));
+  return btoa(s);
+}
+
+/** Ombre de contact douce : tache radiale sous l'objet. */
+function ombreContact(largeur, profondeur) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const k = c.getContext("2d");
+  const g = k.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.45, "rgba(0,0,0,0.55)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  k.fillStyle = g;
+  k.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, transparent: true, opacity: 0.26, depthWrite: false }),
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.scale.set(largeur, profondeur, 1);
+  m.position.y = 0.0005;
+  m.renderOrder = -1;
+  return m;
+}
+
+/** Cadre la caméra pour que tous les points tiennent dans `remplissage` du champ. */
+function cadrer(camera, points, elevation, remplissage) {
+  const dir = new THREE.Vector3(0, Math.sin(elevation), Math.cos(elevation));
+  const cible = new THREE.Box3().setFromPoints(points).getCenter(new THREE.Vector3());
+  let D = 5;
+  for (let iter = 0; iter < 4; iter++) {
+    let lo = 0.5, hi = 60;
+    for (let n = 0; n < 40; n++) {
+      D = (lo + hi) / 2;
+      camera.position.copy(cible).addScaledVector(dir, D);
+      camera.lookAt(cible);
+      camera.updateMatrixWorld();
+      let m = 0;
+      for (const p of points) {
+        const v = p.clone().project(camera);
+        m = Math.max(m, Math.abs(v.x), Math.abs(v.y));
+      }
+      if (m > remplissage) lo = D; else hi = D;
+    }
+    // recentrage de la boîte projetée
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p of points) {
+      const v = p.clone().project(camera);
+      x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+    }
+    const demiH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * D;
+    const droite = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const haut = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    cible.addScaledVector(droite, ((x0 + x1) / 2) * demiH * camera.aspect);
+    cible.addScaledVector(haut, ((y0 + y1) / 2) * demiH);
+  }
+  camera.position.copy(cible).addScaledVector(dir, D);
+  camera.lookAt(cible);
+}
+
+/**
+ * Rend un produit. Retourne { png (data URL, fond transparent), glb (base64), echelle, taille_m }.
+ * opts : { slug, couleur, dims (mm), px, rotY, elevation }
+ */
+window.rendre = async ({ slug, couleur, dims, px = 2400, rotY = -0.55, elevation = 0.36, remplissage = 0.86 }) => {
+  const fiche = CATALOGUE[slug];
+  if (!fiche) throw new Error(`pas de modèle procédural pour ${slug}`);
+  const objet = fiche.fabrique(couleur);
+  const echelle = echelleReelle(objet, dims);
+  const tailleM = boiteProduit(objet).getSize(new THREE.Vector3());
+  const glb = await exporterGlb(objet, slug);
+
+  // Affichage : on ramène l'objet à 1,6 unité (même éclairage que studio()).
+  const maxM = Math.max(tailleM.x, tailleM.y, tailleM.z);
+  const affichage = 1.6 / maxM;
+  const scene = new THREE.Scene();
+  const pivot = new THREE.Group();
+  pivot.add(objet);
+  pivot.scale.setScalar(affichage);
+  pivot.rotation.y = rotY;
+  scene.add(pivot);
+  objet.traverse((o) => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+  });
+  // Lignes de couches : 0,2 mm réels, exagérées si elles feraient moins de ~4 px à 1200 px.
+  reglerCouches(pivot, Math.max(HAUTEUR_COUCHE_M * affichage, 0.0064), 0.18);
+  couper(pivot, 99);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+  renderer.setPixelRatio(1);
+  renderer.setSize(px, px, false);
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+  eclairage(scene, renderer, { taille: 3, env: 0.62 });
+
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  sol.rotation.x = -Math.PI / 2;
+  sol.receiveShadow = true;
+  scene.add(sol);
+
+  pivot.updateMatrixWorld(true);
+  const bProduit = boiteProduit(pivot);
+  const bTout = new THREE.Box3().setFromObject(pivot, true);
+  const tp = bProduit.getSize(new THREE.Vector3());
+  const contact = ombreContact(tp.x * 1.15, tp.z * 1.15);
+  contact.position.x = (bProduit.min.x + bProduit.max.x) / 2;
+  contact.position.z = (bProduit.min.z + bProduit.max.z) / 2;
+  scene.add(contact);
+
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.01, 100);
+  const pts = [];
+  for (const x of [bTout.min.x, bTout.max.x]) for (const y of [bTout.min.y, bTout.max.y]) for (const z of [bTout.min.z, bTout.max.z]) pts.push(new THREE.Vector3(x, y, z));
+  // marge pour l'ombre portée (vers l'arrière gauche)
+  const m = 0.12 * Math.max(tp.x, tp.z);
+  pts.push(new THREE.Vector3(bProduit.min.x - m, 0, bProduit.min.z - m));
+  cadrer(camera, pts, elevation, remplissage);
+
+  renderer.render(scene, camera);
+  const png = renderer.domElement.toDataURL("image/png");
+  renderer.dispose();
+  renderer.domElement.remove();
+  return { png, glb, echelle, taille_mm: [tailleM.x, tailleM.y, tailleM.z].map((v) => +(v * 1000).toFixed(1)) };
+};
+window.pret = true;
+</script>
+</body>
+</html>

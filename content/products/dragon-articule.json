@@ -34,9 +34,10 @@
   "age_min_ans": 3,
   "medias": {
     "rendus": [
-      "apercu.svg"
+      "apercu.webp",
+      "apercu-600.webp"
     ],
-    "glb": null,
+    "glb": "modele.glb",
     "photos": []
   },
   "compat_vehicules": [],
