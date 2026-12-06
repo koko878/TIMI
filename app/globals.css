@@ -2,13 +2,21 @@
 @import "tw-animate-css";
 
 /*
- * TIMI : tokens des deux univers.
+ * TIMI : le monde « mâalem numérique » (direction A, .impeccable/surfaces/app-page-tsx.md).
  *
- * 1. Palette brute (@theme) : utilisable partout (bg-rose, text-neon…).
- * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs neutres
- *    sur :root (accueil), remappées par l'attribut data-univers="enfants" |
- *    "auto-moto" posé sur un conteneur. Les composants shadcn et 21st.dev
- *    suivent automatiquement l'univers dans lequel ils sont placés.
+ * Un mur en enduit de chaux, des régions d'émail (vert zellige, cobalt de Fès,
+ * bleu nuit), du blanc d'émail, du safran réservé à l'action. Deux humeurs
+ * d'une même maison : Enfants (zellige, cobalt) et Auto & Moto (émail bleu
+ * nuit, métal, lumière froide). Consigne d'Hamza : « pas trop de noir » ; le
+ * noir n'est qu'un trait ou un texte, jamais une grande surface.
+ *
+ * 1. Palette brute (@theme) : bg-zellige, text-email, bg-safran…
+ * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs du mur
+ *    de chaux sur :root, remappées par l'attribut data-univers="enfants" |
+ *    "auto-moto" posé sur un conteneur.
+ * 3. Boutique (étagère, fiche, panier, demande, reçu) : même monde, mêmes
+ *    tokens. Auto & Moto y est un mur d'ardoise claire porté par l'émail bleu
+ *    nuit et pétrole ; le vert acide n'y marque que l'état actif.
  */
 
 @custom-variant enfants (&:where([data-univers="enfants"], [data-univers="enfants"] *));
@@ -16,127 +24,156 @@
 
 @theme {
   /* Polices auto-hébergées (@fontsource, importées dans app/layout.tsx). */
-  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-titre: "Familjen Grotesk Variable", "Familjen Grotesk", "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-ronde: "Baloo 2 Variable", "Baloo 2", system-ui, sans-serif;
   --font-attachee: "Pacifico", cursive;
 
-  /* Univers Enfants */
-  --color-creme: #fff6dc;
-  --color-creme-fonce: #f1e6c8;
-  --color-encre: #141414;
-  --color-encre-douce: #4a4740;
-  --color-rose: #ff5da2;
-  --color-rose-ombre: #c93a7c;
-  --color-soleil: #ffc93c;
-  --color-soleil-ombre: #d9a400;
-  --color-bleu: #3d5afe;
-  --color-bleu-ombre: #2236b0;
-  --color-bleu-pale: #e3e8ff;
-  --color-vert: #1fb57a;
-  --color-vert-ombre: #11845a;
-  --color-orange: #ff8a3d;
-  --color-lilas: #b69cff;
+  /* Le mur : enduit de chaux, encre */
+  --color-chaux: #eae3d6;
+  --color-chaux-2: #e1d8c8;
+  --color-chaux-filet: #c9beac;
+  --color-chaux-trait: #8c8170; /* filet porteur de sens : 3:1 sur la chaux */
+  --color-encre: #1a1915;
+  --color-encre-2: #544d42;
 
-  /* Univers Auto & Moto */
-  --color-nuit: #0c0e11;
-  --color-surface: #15181c;
-  --color-surface-2: #1e2227;
-  --color-trait: #2a2f35;
-  --color-trait-fort: #3a4046;
+  /* Émaux Enfants */
+  --color-zellige: #0e5a47;
+  --color-zellige-profond: #083b2f;
+  --color-zellige-clair: #2e7a66;
+  --color-cobalt: #1d3fa6;
+  --color-cobalt-profond: #132b78;
+  --color-cobalt-texte: #d3dbf5;
+  --color-email: #f5f1e8;
+  --color-email-2: #cfe1d9;
+
+  /* L'action */
+  --color-safran: #e3a21a;
+  --color-safran-clair: #edb03a;
+  --color-safran-fonce: #c98a0b;
+
+  /* Émail bleu nuit, métal, lumière froide (Auto & Moto) */
+  --color-nuit: #1b2f45;
+  --color-nuit-profonde: #13233a;
+  --color-nuit-claire: #2a4560;
+  --color-nuit-filet: #3d5470;
+  --color-metal: #aeb5bb;
+  --color-givre: #e6ecf1;
+  /* Vert acide : réservé aux états actifs de l'univers Auto & Moto. */
   --color-neon: #c6ff3d;
-  --color-acier: #9aa3ab;
-  --color-acier-clair: #b8bec4;
-  --color-acier-fonce: #6b737b;
-  --color-craie: #f2f2ee;
 
-  /* Accueil */
-  --color-papier: #faf7f0;
+  /* Émail pétrole : la seconde alvéole d'Auto & Moto */
+  --color-petrole: #1e4652;
+  --color-petrole-profond: #143540;
 
-  /* Rayons au-delà de l'échelle shadcn (panneaux des maquettes, 36 à 40 px) */
+  /* Mur d'ardoise claire (Auto & Moto) */
+  --color-ardoise: #d9dcdc;
+  --color-ardoise-2: #c9ced1;
+  --color-ardoise-email: #eef1f2;
+  --color-ardoise-texte: #4a535a;
+  --color-ardoise-trait: #6f7a83;
+
+  /* Erreur : brique, lisible sur la chaux et l'émail blanc */
+  --color-brique: #b3261e;
+
   --radius-panneau: 2.25rem;
   --radius-geant: 2.5rem;
+
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --radius: 1.5rem; /* 24 px */
-  --border-width: 2px;
+  --radius: 0.375rem; /* 6 px : la pierre est taillée, pas arrondie */
+  --border-width: 1px;
+  --gouttiere: clamp(16px, 3.4vw, 56px);
 
-  /* Accueil (neutre, papier) */
-  --background: #faf7f0;
-  --foreground: #141414;
-  --card: #ffffff;
-  --card-foreground: #141414;
-  --popover: #ffffff;
-  --popover-foreground: #141414;
-  --primary: #141414;
-  --primary-foreground: #ffffff;
-  --secondary: #ffc93c;
-  --secondary-foreground: #141414;
-  --muted: #f1e6c8;
-  --muted-foreground: #4a4740;
-  --accent: #ff5da2;
-  --accent-foreground: #141414;
-  --destructive: #c62828;
-  --border: #141414;
-  --input: #141414;
-  --ring: #3d5afe;
+  /* Mur de chaux */
+  --background: #eae3d6;
+  --foreground: #1a1915;
+  --card: #f5f1e8;
+  --card-foreground: #1a1915;
+  --popover: #f5f1e8;
+  --popover-foreground: #1a1915;
+  --primary: #0e5a47;
+  --primary-foreground: #f5f1e8;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #e1d8c8;
+  --muted-foreground: #544d42;
+  --accent: #e3a21a;
+  --accent-foreground: #1a1915;
+  --destructive: #b3261e;
+  --border: #8c8170;
+  --input: #8c8170;
+  --ring: #1a1915;
 
-  /* Motif signature : couleur des fines lignes de couches d'impression */
-  --couches-trait: rgb(0 0 0 / 0.12);
-  /* Grille fine Auto & Moto */
-  --grille-trait: rgb(198 255 61 / 0.08);
-  --grille-pas: 32px;
+  /* Motif signature : stries de plâtre taillé, couches d'impression */
+  --couches-trait: rgb(26 25 21 / 0.1);
+
+  /* Surfaces du navigateur */
+  --selection: #e3a21a;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #544d42;
+  --defilement-piste: #e1d8c8;
 }
 
 [data-univers="enfants"] {
-  --radius: 1.5rem;
-  --border-width: 2px;
-  --background: #fff6dc;
-  --foreground: #141414;
-  --card: #ffffff;
-  --card-foreground: #141414;
-  --popover: #fff6dc;
-  --popover-foreground: #141414;
-  --primary: #141414;
-  --primary-foreground: #ffffff;
-  --secondary: #ffc93c;
-  --secondary-foreground: #141414;
-  --muted: #f1e6c8;
-  --muted-foreground: #4a4740;
-  --accent: #ff5da2;
-  --accent-foreground: #141414;
-  --border: #141414;
-  --input: #141414;
-  --ring: #3d5afe;
-  --couches-trait: rgb(0 0 0 / 0.12);
+  --radius: 0.375rem;
+  --border-width: 1px;
+  --background: #eae3d6;
+  --foreground: #1a1915;
+  --card: #f5f1e8;
+  --card-foreground: #1a1915;
+  --popover: #f5f1e8;
+  --popover-foreground: #1a1915;
+  --primary: #0e5a47;
+  --primary-foreground: #f5f1e8;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #e1d8c8;
+  --muted-foreground: #544d42;
+  --accent: #e3a21a;
+  --accent-foreground: #1a1915;
+  --border: #8c8170;
+  --input: #8c8170;
+  --ring: #1a1915;
+  --couches-trait: rgb(26 25 21 / 0.1);
+  --selection: #e3a21a;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #0e5a47;
+  --defilement-piste: #e1d8c8;
   color-scheme: light;
 }
 
+/* Auto & Moto : mur d'ardoise claire, émail bleu nuit, métal. Pas de grande
+   surface sombre : le bleu nuit possède les alvéoles et la niche. */
 [data-univers="auto-moto"] {
-  --radius: 1.5rem;
+  --radius: 0.375rem;
   --border-width: 1px;
-  --background: #0c0e11;
-  --foreground: #f2f2ee;
-  --card: #15181c;
-  --card-foreground: #f2f2ee;
-  --popover: #15181c;
-  --popover-foreground: #f2f2ee;
-  --primary: #c6ff3d;
-  --primary-foreground: #0c0e11;
-  --secondary: #1e2227;
-  --secondary-foreground: #f2f2ee;
-  --muted: #1e2227;
-  --muted-foreground: #9aa3ab;
+  --background: #d9dcdc;
+  --foreground: #1a1915;
+  --card: #eef1f2;
+  --card-foreground: #1a1915;
+  --popover: #eef1f2;
+  --popover-foreground: #1a1915;
+  --primary: #1b2f45;
+  --primary-foreground: #e6ecf1;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #c9ced1;
+  --muted-foreground: #4a535a;
   --accent: #c6ff3d;
-  --accent-foreground: #0c0e11;
-  --destructive: #ff6b6b;
-  --border: #2a2f35;
-  --input: #3a4046;
-  --ring: #c6ff3d;
-  --couches-trait: rgb(255 255 255 / 0.06);
-  --grille-trait: rgb(198 255 61 / 0.08);
-  color-scheme: dark;
+  --accent-foreground: #1a1915;
+  --destructive: #b3261e;
+  --border: #6f7a83;
+  --input: #6f7a83;
+  --ring: #1a1915;
+  --couches-trait: rgb(26 25 21 / 0.08);
+  --selection: #aeb5bb;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #5e6e7b;
+  --defilement-piste: #c9ced1;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -159,24 +196,16 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 12px);
-  --radius-md: calc(var(--radius) - 8px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+  --radius-2xl: calc(var(--radius) + 18px);
 }
 
 /* Motif signature : fines lignes horizontales des couches d'impression. */
 @utility couches {
   background-image: repeating-linear-gradient(0deg, var(--couches-trait) 0 2px, transparent 2px 6px);
-}
-
-/* Grille fine de l'univers Auto & Moto. */
-@utility grille {
-  background-image:
-    linear-gradient(var(--grille-trait) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grille-trait) 1px, transparent 1px);
-  background-size: var(--grille-pas) var(--grille-pas);
 }
 
 /* Bordure à l'épaisseur et à la couleur de l'univers (2 px noire / 1 px acier). */
@@ -204,6 +233,52 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--defilement-pouce) var(--defilement-piste);
+    background-color: var(--background);
+  }
+
+  /* La page d'un univers donne sa couleur au fond du document et à sa barre de défilement. */
+  html:has(body [data-univers="enfants"]:not(a)) {
+    --background: #eae3d6;
+    --defilement-pouce: #0e5a47;
+  }
+  html:has(body [data-univers="auto-moto"]:not(a)) {
+    --background: #d9dcdc;
+    --defilement-pouce: #5e6e7b;
+    --defilement-piste: #c9ced1;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--selection-texte);
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--ring);
+  }
+
+  a {
+    text-underline-offset: 0.24em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Prix, cotes et mesures : chiffres de même largeur. */
+  data,
+  time {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-titre);
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {
@@ -216,7 +291,7 @@
 
   /* Focus visible partout, à la couleur de l'univers. */
   :focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 
@@ -229,5 +304,120 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/*
+ * Signature : l'impression couche par couche (components/timi/Impression.tsx).
+ *
+ * Par défaut, l'objet est visible : l'animation ne fait que rejouer sa
+ * fabrication une fois, au chargement. L'escalier (--escalier, une fonction
+ * linear() calculée par le composant) avance d'une couche à la fois, avec un
+ * ralenti exponentiel en fin d'impression. Sans prise en charge de linear(),
+ * la révélation reste continue.
+ */
+@keyframes impression-couches {
+  from {
+    clip-path: inset(100% -4% 0 -4%);
+  }
+  to {
+    clip-path: inset(-4% -4% -4% -4%);
+  }
+}
+
+@keyframes impression-buse {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes impression-buse-fin {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes impression-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes impression-apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-impression] {
+  --duree: 1600ms;
+  --delai: 0ms;
+  --escalier: linear;
+}
+
+[data-impression="couches"] {
+  position: relative;
+  animation: impression-couches var(--duree) var(--escalier) var(--delai) backwards;
+}
+
+/* La buse : un trait au front de la couche en cours, qui s'efface à la fin. */
+[data-impression="couches"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--buse, currentColor);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(100%);
+  animation:
+    impression-buse var(--duree) var(--escalier) var(--delai) both,
+    impression-buse-fin 240ms ease-out calc(var(--delai) + var(--duree)) both;
+}
+
+[data-impression="couches"]:not([data-etat])::after,
+[data-impression="couches"][data-etat="joue"]::after {
+  opacity: 1;
+}
+
+[data-impression="trace"] .trace {
+  stroke-dasharray: 1;
+  animation: impression-trace var(--duree) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delai) + var(--i, 0) * 140ms) backwards;
+}
+
+[data-impression="trace"] .trace-apres {
+  animation: impression-apparait 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delai) + var(--duree) * 0.7) backwards;
+}
+
+/* Hors écran au chargement : l'objet attend d'être vu pour s'imprimer. */
+[data-impression="couches"][data-etat="attente"] {
+  animation: none;
+  clip-path: inset(100% -4% 0 -4%);
+}
+[data-impression="couches"][data-etat="attente"]::after {
+  animation: none;
+}
+[data-impression="trace"][data-etat="attente"] .trace {
+  animation: none;
+  stroke-dashoffset: 1;
+}
+[data-impression="trace"][data-etat="attente"] .trace-apres {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-impression],
+  [data-impression] .trace,
+  [data-impression] .trace-apres {
+    animation: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  [data-impression]::after {
+    display: none;
   }
 }

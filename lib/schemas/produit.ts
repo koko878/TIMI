@@ -90,6 +90,11 @@ export const produitSchema = z
       rendus: z.array(nomFichier),
       glb: nomFichier.nullable().default(null),
       photos: z.array(nomFichier).default([]),
+      /**
+       * Vignette de l'objet dans chaque couleur proposée (slug de couleur → fichier,
+       * « apercu-rose-bonbon-600.webp ») : panier, demande et reçu montrent la couleur choisie.
+       */
+      vignettes: z.record(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), nomFichier).default({}),
     }),
     compat_vehicules: z.array(compatVehiculeSchema).default([]),
     options: z.array(optionSchema).default([]),

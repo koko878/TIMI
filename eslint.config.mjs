@@ -18,6 +18,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Code tiers et outils, non écrits ici :
+    "public/draco/**",
+    ".claude/**",
+    ".impeccable/**",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 

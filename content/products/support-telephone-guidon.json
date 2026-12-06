@@ -6,7 +6,7 @@
   "type": "etagere",
   "personnalisable": false,
   "prix_dh": 129,
-  "description": "Pince à vis, insert laiton, berceau ajusté à ton téléphone. Se monte en deux minutes. Pour guidon de 22 mm de diamètre et téléphone jusqu’à 6,7 pouces.",
+  "description": "Pince à vis, insert laiton, berceau ajusté à votre téléphone. Se monte en deux minutes. Pour guidon de 22 mm de diamètre et téléphone jusqu’à 6,7 pouces.",
   "materiaux": [
     "PETG"
   ],
@@ -32,10 +32,17 @@
   ],
   "medias": {
     "rendus": [
-      "apercu.svg"
+      "apercu.webp",
+      "apercu-600.webp"
     ],
-    "glb": null,
-    "photos": []
+    "glb": "modele.glb",
+    "photos": [],
+    "vignettes": {
+      "noir": "apercu-noir-600.webp",
+      "gris-acier": "apercu-gris-acier-600.webp",
+      "blanc": "apercu-blanc-600.webp",
+      "vert-neon": "apercu-vert-neon-600.webp"
+    }
   },
   "compat_vehicules": [
     {

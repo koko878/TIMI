@@ -1,6 +1,10 @@
 # Intégration continue : lint, types, tests et build statique.
 # Déclenché sur les pull requests et les pushs hors de main (main → deploy.yml).
 # Pas de pull_request_target : le code des PR tourne sans secret ni droit d'écriture.
+# Build en mode démo : ni NEXT_PUBLIC_SUPABASE_* ni NEXT_PUBLIC_TURNSTILE_SITE_KEY.
+# Le code d'une PR n'écrit donc jamais dans la base de production, et les tests e2e
+# ne dépendent ni du réseau ni de Cloudflare (Supabase est simulé, cf. SPEC § 7).
+# Les variables de dépôt ne sont injectées que par deploy.yml.
 name: CI
 
 on:
@@ -48,7 +52,7 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Build (export statique sous /TIMI)
+      - name: Build (export statique sous /TIMI, mode démo)
         env:
           NEXT_PUBLIC_BASE_PATH: /TIMI
         run: npm run build
@@ -57,4 +61,26 @@ jobs:
         run: |
           test -f out/index.html || { echo "::error::out/index.html absent"; exit 1; }
           grep -q '/TIMI/_next/' out/index.html || { echo "::error::out/index.html ne référence pas /TIMI/_next/"; exit 1; }
+          test ! -e out/atelier || { echo "::error::la route /atelier ne doit pas être exportée"; exit 1; }
           echo "Export OK"
+
+      # --- Tests e2e Playwright sur l'export statique (out/ servi sous /TIMI) ---
+      - name: Installer Chromium pour Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests e2e
+        env:
+          NEXT_PUBLIC_BASE_PATH: /TIMI
+          CI: "true"
+        run: npm run e2e
+
+      - name: Conserver le rapport Playwright (échec)
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: rapport-playwright
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore

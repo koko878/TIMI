@@ -81,7 +81,33 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.value }}
           NEXT_TELEMETRY_DISABLED: "1"
+          # Variables de dépôt (vars), PAS des secrets : ces valeurs sont publiques
+          # par nature et finissent dans le JavaScript publié. Non définies → mode
+          # démo (demande par WhatsApp, pas de widget Turnstile). Voir docs/SECURITE.md.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
+
+      - name: Vérifier l'export
+        env:
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+        run: |
+          test -f out/index.html || { echo "::error::out/index.html absent"; exit 1; }
+          test ! -e out/atelier || { echo "::error::la route /atelier ne doit pas être exportée"; exit 1; }
+          # Supabase sans Turnstile = table ouverte au spam : on refuse de publier.
+          if [ -n "$SUPABASE_URL" ] && [ -z "$TURNSTILE_SITE_KEY" ]; then
+            echo "::error::NEXT_PUBLIC_SUPABASE_URL est défini sans NEXT_PUBLIC_TURNSTILE_SITE_KEY"
+            exit 1
+          fi
+          # Garde-fou : aucune clé secrète Supabase dans le JS publié (nouveau format
+          # sb_secret_…, ou JWT dont la charge utile base64 contient "service_role").
+          if grep -rlE 'sb_secret_|c2VydmljZV9yb2xl|lcnZpY2Vfcm9s|ZXJ2aWNlX3Jvb' out/ ; then
+            echo "::error::une clé secrète Supabase semble présente dans out/"
+            exit 1
+          fi
+          echo "Export OK"
 
       - name: Désactiver Jekyll
         run: touch out/.nojekyll

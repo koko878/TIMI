@@ -32,10 +32,16 @@
   "age_min_ans": 3,
   "medias": {
     "rendus": [
-      "apercu.svg"
+      "apercu.webp",
+      "apercu-600.webp"
     ],
-    "glb": null,
-    "photos": []
+    "glb": "modele.glb",
+    "photos": [],
+    "vignettes": {
+      "jaune-soleil": "apercu-jaune-soleil-600.webp",
+      "lilas": "apercu-lilas-600.webp",
+      "blanc": "apercu-blanc-600.webp"
+    }
   },
   "compat_vehicules": [],
   "options": [

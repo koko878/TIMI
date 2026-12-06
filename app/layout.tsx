@@ -1,13 +1,19 @@
 import type { Metadata, Viewport } from "next";
-// Polices auto-hébergées (aucun appel réseau au build ni chez le client).
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
-import "@fontsource/space-mono/latin-400.css";
-import "@fontsource/space-mono/latin-700.css";
+// Polices auto-hébergées (aucun appel réseau au build ni chez le client) :
+// Familjen Grotesk pour les titres, Hanken Grotesk pour le texte.
+import "@fontsource-variable/familjen-grotesk/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 // Styles de lettres du configurateur : les fichiers ne sont téléchargés
 // que lorsqu'un texte les utilise.
 import "@fontsource-variable/baloo-2/index.css";
 import "@fontsource/pacifico/latin-400.css";
 import "./globals.css";
+import "@/components/timi/vitrine.css";
+import { MotifsCouches } from "@/components/timi/boutique/MotifsCouches";
+import { FournisseurSilhouettes } from "@/components/timi/boutique/Silhouettes";
+import { lireSilhouettes } from "@/components/timi/boutique/vue.server";
+import { FournisseurPanier } from "@/components/timi/panier/FournisseurPanier";
+import { lireSettings } from "@/lib/catalogue";
 import { MARQUE } from "@/lib/marque";
 
 export const metadata: Metadata = {
@@ -23,13 +29,19 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf7f0",
+  themeColor: "#eae3d6",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr">
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <MotifsCouches />
+        <FournisseurSilhouettes valeur={lireSilhouettes()}>
+          {/* Panier global (localStorage) et son tiroir, accessibles depuis toutes les pages. */}
+          <FournisseurPanier livraison_dh={lireSettings().livraison.facturee_client_dh}>{children}</FournisseurPanier>
+        </FournisseurSilhouettes>
+      </body>
     </html>
   );
 }

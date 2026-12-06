@@ -52,7 +52,7 @@ Le sur-mesure est la signature : « votre idée devient un objet ». L'étagère
 ## Evidence on Hand
 
 - Maquettes de référence de tous les écrans : `design/maquettes/*.dc.html`.
-- Catalogue de démonstration : 6 produits dans `content/products/`, avec des silhouettes SVG provisoires (`public/products/<slug>/apercu.svg`) en attendant les rendus Blender et les GLB.
+- Catalogue de démonstration : 6 produits dans `content/products/`, avec des aperçus 3D procéduraux (`public/products/<slug>/apercu.webp`, `apercu-600.webp`, `modele.glb`, générés par `npm run apercus`), étiquetés « Aperçu 3D, rendu final à venir » en attendant les rendus Blender et les GLB issus des fichiers d'impression.
 - Hypothèses de coût réelles du business case : `content/settings.json`.
 - Absents, à ne jamais inventer : témoignages et avis clients, nombre de commandes, photos réelles de produits ou de l'atelier, délais garantis, partenaires ou presse.
 
