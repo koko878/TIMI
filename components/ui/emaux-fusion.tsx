@@ -4,7 +4,8 @@
  * Adapté de Animated Blobs (21st.dev) : des formes organiques superposées,
  * en rotation lente et fondues, derrière un mot géant.
  * Adaptation TIMI : trois émaux en fusion (vert zellige, cobalt, safran) sur
- * le mur de chaux, fondus en `multiply` (pas de `screen` sur fond clair),
+ * le mur de chaux, en aplats pleins qui possèdent chacun leur région (un joint
+ * de chaux les sépare, comme des pièces de zellige ; aucun fondu délavé),
  * derrière le mot « Idée ». Usage unique, discret : l'animation ne tourne
  * que lorsque la section est à l'écran, et pas du tout avec
  * prefers-reduced-motion. Purement décoratif (aria-hidden).

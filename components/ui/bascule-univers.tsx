@@ -6,8 +6,9 @@
  * panneau de détails qui arrive en cascade.
  * Adaptation TIMI : la bascule se fait entre les deux univers, Enfants (émail
  * vert zellige) et Auto & Moto (émail bleu nuit). Au survol ou au focus d'une
- * porte, la niche voisine change d'objet et d'émail ; l'indicateur, un filet
- * d'émail blanc, glisse sous la porte active. Les détails sont vrais (nom,
+ * porte, la niche voisine change d'objet et d'émail ; l'indicateur est la
+ * porte elle-même : la porte active garde ses couches levées (stries d'émail),
+ * sans filet qui flotte au-dessus ou tombe entre deux portes. Les détails sont vrais (nom,
  * prix, matière, couleurs de filament) et s'affichent dans le cartel de la
  * niche. Sans `motion` : une transition CSS suffit et ne pèse rien.
  */
@@ -42,16 +43,16 @@ export function BasculeUnivers({
   onSurvol?: (id: string) => void;
   className?: string;
 }) {
-  const index = portes.findIndex((p) => p.id === actif);
   return (
     <nav aria-label="Univers" className={cn("bascule-univers", className)}>
-      <ul style={{ "--portes": portes.length, "--actif": Math.max(0, index) } as CSSProperties} data-actif={index >= 0 || undefined} data-index={Math.max(0, index)}>
+      <ul style={{ "--portes": portes.length } as CSSProperties}>
         {portes.map((p) => (
           <li key={p.id}>
             <Link
               href={p.href}
               className="porte"
               data-humeur={p.humeur}
+              data-active={p.id === actif || undefined}
               onPointerEnter={onSurvol && (() => onSurvol(p.id))}
               onFocus={onSurvol && (() => onSurvol(p.id))}
               {...(p.externe ? { target: "_blank", rel: "noopener noreferrer" } : null)}
@@ -68,7 +69,6 @@ export function BasculeUnivers({
           </li>
         ))}
       </ul>
-      <span aria-hidden="true" className="bascule-indicateur" />
     </nav>
   );
 }

@@ -771,24 +771,6 @@ html:has(.mur-ardoise) {
   margin: 0;
   padding: 0;
 }
-.bascule-indicateur {
-  position: absolute;
-  top: -10px;
-  left: 0;
-  width: calc((100% - 12px) / 2);
-  height: 2px;
-  background: var(--color-encre);
-  opacity: 0;
-  transition:
-    transform 0.7s var(--ease-sortie),
-    opacity 0.4s;
-}
-.bascule-univers ul[data-actif] + .bascule-indicateur {
-  opacity: 1;
-}
-.bascule-univers ul[data-index="1"] + .bascule-indicateur {
-  transform: translateX(calc(100% + 12px));
-}
 .porte {
   position: relative;
   display: grid;
@@ -817,6 +799,10 @@ html:has(.mur-ardoise) {
   background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 5px);
   clip-path: inset(100% 0 0 0);
   transition: clip-path 0.9s steps(24, end);
+}
+/* Porte active (son objet est dans la niche) : ses couches restent levées. */
+.porte[data-active]::before {
+  clip-path: inset(0 0 0 0);
 }
 .porte:hover,
 .porte:focus-visible {
@@ -886,25 +872,29 @@ html:has(.mur-ardoise) {
 .porte:hover .porte-pied svg {
   transform: translateX(4px);
 }
+/* L'étoile déborde du coin haut droit : seules ses branches entrent dans la
+   porte, au-dessus de la description (aucun mot ne passe dessous). */
 .porte-marque {
   position: absolute;
-  right: -22px;
-  top: -22px;
-  width: 110px;
-  height: 110px;
+  right: -34px;
+  top: -34px;
+  width: 104px;
+  height: 104px;
   opacity: 0.2;
   z-index: -1;
 }
 
-/* Pages univers : même architecture, sans ligne d'actions. */
+/* Pages univers : sans ligne d'actions, le vide se partage entre le haut du
+   mur et l'espace au-dessus des portes, qui restent sur le seuil de la niche. */
 .heros-univers {
   grid-template-areas:
+    ". champ"
     "titre champ"
     "chapo champ"
     ". champ"
     "portes champ"
     "socle champ";
-  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(24px, 0.4fr) auto auto;
 }
 .heros-univers .heros-titre {
   font-size: clamp(2.7rem, 5.4vw, 5rem);
@@ -973,9 +963,6 @@ html:has(.mur-ardoise) {
   .heros-portes {
     margin-top: 14px;
   }
-  .bascule-indicateur {
-    display: none;
-  }
   .heros-actions {
     margin-top: 18px;
   }
@@ -1032,8 +1019,10 @@ html:has(.mur-ardoise) {
     font-size: 13px;
   }
   .porte-marque {
-    width: 84px;
-    height: 84px;
+    right: -36px;
+    top: -36px;
+    width: 80px;
+    height: 80px;
   }
 }
 
@@ -1318,7 +1307,11 @@ html:has(.mur-ardoise) {
   gap: 12px 28px;
 }
 
-/* Émaux en fusion (d'après Animated Blobs) */
+/* Émaux en fusion (d'après Animated Blobs) : trois émaux pleins, chacun
+   possède sa région ; là où ils se recouvrent, l'émail du dessus l'emporte et
+   un joint de chaux les sépare, comme deux pièces de zellige. Le safran reste
+   sous le mot, qui ne pose que sur le vert et le cobalt (blanc d'émail : 7:1
+   et 8:1). */
 .emaux-fusion {
   position: relative;
   display: grid;
@@ -1331,31 +1324,33 @@ html:has(.mur-ardoise) {
 }
 .email-goutte {
   position: absolute;
-  width: 62%;
+  width: 66%;
   aspect-ratio: 1;
-  mix-blend-mode: multiply;
-  opacity: 0.78;
   border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  box-shadow: 0 0 0 4px var(--color-chaux);
   animation: goutte-tourne 26s linear infinite;
 }
 .email-goutte[data-email="zellige"] {
-  background: #4f9a84;
-  top: 8%;
-  left: 6%;
+  background: var(--color-zellige);
+  top: 6%;
+  left: 2%;
+  z-index: 1;
 }
 .email-goutte[data-email="cobalt"] {
-  background: #7b93e0;
-  top: 18%;
-  right: 4%;
+  background: var(--color-cobalt);
+  top: 16%;
+  right: 2%;
+  z-index: 2;
   animation-duration: 32s;
   animation-direction: reverse;
   border-radius: 58% 42% 38% 62% / 52% 61% 39% 48%;
 }
 .email-goutte[data-email="safran"] {
-  background: #f0bd52;
-  bottom: 6%;
-  left: 22%;
-  width: 54%;
+  background: var(--color-safran);
+  bottom: -2%;
+  left: 24%;
+  width: 46%;
+  z-index: 0;
   animation-duration: 22s;
   border-radius: 47% 53% 34% 66% / 63% 46% 54% 37%;
 }
@@ -1372,13 +1367,14 @@ html:has(.mur-ardoise) {
 }
 .emaux-mot {
   position: relative;
+  z-index: 3;
   font-family: var(--font-titre);
   font-weight: 650;
-  font-size: clamp(5.5rem, 15vw, 12rem);
+  font-size: clamp(4.8rem, 12.5vw, 10rem);
   line-height: 1;
   letter-spacing: -0.05em;
   color: var(--color-email);
-  text-shadow: 0 2px 30px rgb(14 90 71 / 0.25);
+  transform: translateY(-4%);
 }
 
 @media (max-width: 1080px) {
@@ -1475,10 +1471,28 @@ html:has(.mur-ardoise) {
 /* ------------------------------------------------------------ Comment ça marche */
 
 .ccm {
-  padding: clamp(16px, 3vw, 40px) var(--gouttiere) clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+/* Premier écran : le titre sur le mur, la niche où l'objet s'imprime à droite ;
+   la frise des postes affleure sous la ligne de flottaison. */
+.ccm-heros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(480px, 42vw);
+  grid-template-rows: minmax(0, 0.55fr) auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    ". champ"
+    "titre champ"
+    "chapo champ"
+    "modes champ"
+    ". champ";
+  column-gap: clamp(40px, 5vw, 88px);
+  min-height: clamp(540px, calc(100svh - 330px), 640px);
+  padding-left: var(--gouttiere);
 }
 .ccm-titre {
+  grid-area: titre;
   margin: 0;
+  padding-top: 20px;
   font-family: var(--font-titre);
   font-weight: 650;
   font-size: clamp(2.6rem, 6vw, 5.2rem);
@@ -1487,16 +1501,27 @@ html:has(.mur-ardoise) {
   max-width: 14ch;
 }
 .ccm-chapo {
+  grid-area: chapo;
   margin: 20px 0 32px;
   max-width: 46ch;
   font-size: clamp(17px, 1.3vw, 19px);
   color: var(--color-encre-2);
 }
+.ccm-champ {
+  grid-area: champ;
+  --cartel: 100px;
+  --champ-bas: 22px;
+  --seuil: 30px;
+}
+.ccm-champ .alfiz {
+  width: min(100%, 330px);
+}
 .atelier-modes {
+  grid-area: modes;
+  justify-self: start;
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  margin-bottom: 20px;
   border: 1px solid var(--color-chaux-trait);
   border-radius: 999px;
   background: var(--color-email);
@@ -1521,18 +1546,20 @@ html:has(.mur-ardoise) {
   background: var(--color-zellige);
   color: var(--color-email);
 }
-.atelier-postes {
-  padding: clamp(18px, 3vw, 40px);
-  background: var(--color-zellige);
+
+/* L'atelier : la frise des cinq postes en alvéoles, puis le poste choisi, sur
+   une seule surface d'émail cobalt. */
+.atelier {
+  padding: clamp(28px, 4vw, 52px) var(--gouttiere) clamp(36px, 4.4vw, 60px);
+  background: var(--color-cobalt);
   color: var(--color-email);
-  border-radius: 6px;
 }
 .atelier-note {
-  margin: 0 0 20px;
+  margin: 0 0 clamp(16px, 2vw, 28px);
   font-size: 15.5px;
-  color: var(--color-email-2);
+  color: var(--color-cobalt-texte);
 }
-.atelier-postes ol {
+.atelier-frise {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
@@ -1543,111 +1570,133 @@ html:has(.mur-ardoise) {
 .poste {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: start;
-  gap: 18px;
+  justify-items: center;
+  gap: 12px;
   width: 100%;
-  min-height: 200px;
-  padding: 20px;
+  padding: 6px 4px 10px;
   font: inherit;
-  text-align: left;
+  text-align: center;
   color: var(--color-email);
-  background: repeating-linear-gradient(to bottom, rgb(245 241 232 / 0.06) 0 1px, transparent 1px 6px);
-  border: 1px solid rgb(245 241 232 / 0.3);
+  background: none;
+  border: 0;
   border-radius: 4px;
   cursor: pointer;
+}
+.poste-alveole {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 9.4vw, 140px);
+  aspect-ratio: 1;
+}
+.poste-etoile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: transparent;
+  stroke: rgb(245 241 232 / 0.5);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
   transition:
-    background-color 0.4s,
-    border-color 0.4s,
-    color 0.4s,
+    fill 0.5s var(--ease-sortie),
+    stroke 0.3s;
+}
+.poste-etoile path {
+  vector-effect: non-scaling-stroke;
+}
+.poste-dessin {
+  position: relative;
+  width: 40%;
+  height: 40%;
+  transition:
+    color 0.5s var(--ease-sortie),
     transform 0.6s var(--ease-sortie);
 }
-.poste:hover {
-  border-color: rgb(245 241 232 / 0.7);
+.poste:hover .poste-etoile {
+  stroke: var(--color-email);
 }
-.poste[data-etat="affiche"] {
-  background: var(--color-email);
-  color: var(--color-zellige-profond);
-  border-color: var(--color-email);
-  transform: translateY(-4px);
+.poste:hover .poste-dessin {
+  transform: translateY(-2px);
+}
+.poste[data-etat="affiche"] .poste-etoile {
+  fill: var(--color-email);
+  stroke: var(--color-email);
+}
+.poste[data-etat="affiche"] .poste-dessin {
+  color: var(--color-cobalt-profond);
 }
 .poste[data-etat="saute"] {
   cursor: not-allowed;
-  color: var(--color-email-2);
-  background: transparent;
-  border-style: dashed;
-  opacity: 0.75;
+  color: var(--color-cobalt-texte);
+}
+.poste[data-etat="saute"] .poste-etoile {
+  stroke: rgb(211 219 245 / 0.55);
+  stroke-dasharray: 3 4;
+}
+.poste[data-etat="saute"] .poste-dessin {
+  opacity: 0.6;
 }
 .poste:focus-visible {
-  outline: 2px solid var(--color-safran);
+  outline: 2px solid var(--color-email);
   outline-offset: 3px;
 }
+.poste-legende {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
 .poste-numero {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
   font-family: var(--font-titre);
   font-weight: 600;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-  margin: 4px;
-}
-.poste-numero span {
-  transform: rotate(-45deg);
-}
-.poste-icone {
-  width: 52px;
-  height: 52px;
+  color: var(--color-cobalt-texte);
 }
 .poste-nom {
   font-family: var(--font-titre);
   font-weight: 600;
-  font-size: 21px;
+  font-size: 20px;
   letter-spacing: -0.015em;
   line-height: 1.15;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.4s;
+}
+.poste[data-etat="affiche"] .poste-nom {
+  text-decoration-color: currentColor;
 }
 .poste-saute {
-  position: absolute;
-  top: 20px;
-  right: 18px;
   font-size: 13px;
-  padding: 2px 10px;
+  padding: 1px 10px;
   border: 1px dashed currentColor;
   border-radius: 999px;
 }
 .atelier-detail {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
-  gap: 16px;
-  margin-top: 20px;
-  padding: clamp(18px, 3vw, 36px);
-  background: var(--color-email);
-  border: 1px solid var(--color-chaux-filet);
-  border-radius: 6px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid rgb(245 241 232 / 0.28);
 }
 .atelier-detail-tete {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 18px;
+  padding-right: clamp(20px, 3vw, 40px);
 }
-.atelier-detail-icone {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  color: var(--color-email);
-  background:
-    repeating-linear-gradient(to bottom, rgb(245 241 232 / 0.1) 0 1px, transparent 1px 5px),
-    var(--color-zellige);
-  border-radius: 4px;
+.atelier-detail-dessin {
+  display: block;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  animation: impression-couches 0.9s steps(18, end) backwards;
 }
-.atelier-detail-icone svg {
-  width: 46px;
-  height: 46px;
+@media (prefers-reduced-motion: reduce) {
+  .atelier-detail-dessin {
+    animation: none;
+  }
 }
 .atelier-detail h2 {
   margin: 0;
@@ -1659,15 +1708,10 @@ html:has(.mur-ardoise) {
 }
 .atelier-vous,
 .atelier-nous {
-  padding: 22px;
-  border-radius: 4px;
-}
-.atelier-vous {
-  background: var(--color-chaux-2);
+  padding: 0 clamp(20px, 3vw, 40px);
 }
 .atelier-nous {
-  background: var(--color-cobalt);
-  color: var(--color-email);
+  border-left: 1px solid rgb(245 241 232 / 0.28);
 }
 .atelier-vous h3,
 .atelier-nous h3 {
@@ -1675,16 +1719,18 @@ html:has(.mur-ardoise) {
   font-size: 15px;
   font-weight: 600;
   font-family: var(--font-sans);
-}
-.atelier-nous h3 {
   color: var(--color-cobalt-texte);
 }
 .atelier-vous p,
 .atelier-nous p {
   margin: 0;
+  max-width: 34ch;
   font-size: 18px;
   line-height: 1.45;
   font-weight: 500;
+}
+.ccm-univers {
+  padding: 0 var(--gouttiere);
 }
 .ccm-univers-titre {
   margin: clamp(48px, 6vw, 80px) 0 28px;
@@ -1696,49 +1742,75 @@ html:has(.mur-ardoise) {
 .ccm-portes {
   max-width: 760px;
 }
-@media (max-width: 900px) {
-  .atelier-postes ol {
+@media (max-width: 1080px) {
+  .ccm-heros {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    grid-template-rows: none;
+    grid-template-areas: "titre" "chapo" "champ" "modes";
+    min-height: 0;
+    padding: 0 var(--gouttiere);
+  }
+  .ccm-titre {
+    padding-top: 8px;
+  }
+  .ccm-chapo {
+    margin: 16px 0 0;
+  }
+  .ccm-champ {
+    --cartel: 104px;
+    margin: 22px calc(-1 * var(--gouttiere)) 0;
+    padding: 20px var(--gouttiere) 10px;
+  }
+  .ccm-champ .alfiz {
+    height: 320px;
+    width: min(70%, 300px);
+    padding: 20px 20px 0;
+  }
+  .ccm-heros .atelier-modes {
+    margin: 20px 0 28px;
+  }
+}
+@media (max-width: 900px) {
+  .atelier-frise {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .poste {
-    grid-template-columns: auto auto 1fr;
-    grid-template-rows: none;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    justify-items: start;
     align-items: center;
-    min-height: 0;
-    padding: 12px 14px;
     gap: 14px;
+    padding: 4px 4px 4px 0;
+    text-align: left;
   }
-  .poste[data-etat="affiche"] {
-    transform: none;
+  .poste-alveole {
+    width: 60px;
   }
-  .poste-icone {
-    width: 30px;
-    height: 30px;
+  .poste-dessin {
+    width: 46%;
+    height: 46%;
   }
   .poste-nom {
     font-size: 18px;
-  }
-  .poste-saute {
-    position: static;
-    justify-self: end;
-    grid-column: 3;
-    grid-row: 1;
+    text-underline-offset: 5px;
   }
   .atelier-detail {
     grid-template-columns: minmax(0, 1fr);
   }
   .atelier-detail-tete {
-    flex-direction: row;
-    align-items: center;
+    padding: 0 0 18px;
   }
-  .atelier-detail-icone {
-    width: 64px;
-    height: 64px;
+  .atelier-detail-dessin {
+    width: 44px;
+    height: 44px;
   }
-  .atelier-detail-icone svg {
-    width: 34px;
-    height: 34px;
+  .atelier-vous,
+  .atelier-nous {
+    padding: 18px 0;
+  }
+  .atelier-nous {
+    border-left: 0;
+    border-top: 1px solid rgb(245 241 232 / 0.28);
   }
 }
 

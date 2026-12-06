@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { Impression } from "@/components/timi/Impression";
+import { useState, type ReactNode } from "react";
+import { KHATAM } from "@/components/timi/Khatam";
 
 type Mode = "etagere" | "perso";
 type Texte = { vous: string; nous: string };
 type Poste = {
   n: string;
   nom: string;
+  /**
+   * Dessin au trait du poste (grille 24, trait 1,5), tiré du monde : la bulle
+   * en arche, le compas du tracé, la niche validée, la buse
+   * sur ses strates, la porte en arche et le colis.
+   */
   icone: string;
   /** Poste traversé par une commande sur étagère. */
   etagere?: Texte;
@@ -23,7 +28,7 @@ const POSTES: readonly Poste[] = [
   {
     n: "01",
     nom: "Commande",
-    icone: "M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",
+    icone: "M6 19.5V11a6 6 0 0 1 12 0v6H9.5L6 19.5Z M9.5 11.5h5 M9.5 14h3",
     etagere: {
       vous: "Vous choisissez un objet et sa couleur, puis vous envoyez votre demande.",
       nous: "Nous vous appelons ou vous écrivons sur WhatsApp pour la confirmer.",
@@ -36,7 +41,7 @@ const POSTES: readonly Poste[] = [
   {
     n: "02",
     nom: "Design 3D",
-    icone: "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+    icone: "M12 2v1.6 M13.6 5.2a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0 M11.2 6.6 6.5 20.5 M12.8 6.6l4.7 13.9 M7.6 15.6a10 10 0 0 0 8.8 0",
     perso: {
       vous: "Rien d'autre que répondre à nos éventuelles questions.",
       nous: "Nous modélisons votre pièce en 3D, aux bonnes cotes, prête à imprimer.",
@@ -45,7 +50,7 @@ const POSTES: readonly Poste[] = [
   {
     n: "03",
     nom: "Validation",
-    icone: "M3 12a9 9 0 1 0 3-6.7 M3 4v5h5 M12 8v4l3 2",
+    icone: "M6 20V11a6 6 0 0 1 12 0v9 M4 20h16 M9.2 14.3l2 2 3.8-3.8",
     perso: {
       vous: "Vous faites tourner l'aperçu 3D et vous validez. Deux retouches sont incluses.",
       nous: "Nous ajustons jusqu'à ce que ce soit exactement ce que vous voulez.",
@@ -54,7 +59,7 @@ const POSTES: readonly Poste[] = [
   {
     n: "04",
     nom: "Impression",
-    icone: "M8 3h8v6H8z M5 9h14v4H5z M11 13h2l-1 3z M4 20h16",
+    icone: "M9 3h6v3.5l-3 3-3-3Z M12 11.5v.01 M7 14.5h10 M5.5 17.5h13 M4 20.5h16",
     etagere: {
       vous: "Rien : votre objet prend forme.",
       nous: "Impression couche par couche sur notre Bambu Lab P2S, contrôle et finition à la main.",
@@ -67,7 +72,7 @@ const POSTES: readonly Poste[] = [
   {
     n: "05",
     nom: "Livraison",
-    icone: "M2 6h11v10H2z M13 10h5l3 3v3h-8 M6 19a2 2 0 1 0 0.01 0 M17 19a2 2 0 1 0 0.01 0",
+    icone: "M3.5 20.5V11a4.5 4.5 0 0 1 9 0v9.5 M10 15.5h.01 M14 14h6.5v6.5H14Z M17.25 14v2.5 M2 20.5h20",
     etagere: {
       vous: "Vous payez à la livraison.",
       nous: "Nous expédions votre objet partout au Maroc.",
@@ -86,7 +91,29 @@ const MODES: readonly { id: Mode; libelle: string }[] = [
 
 const actif = (p: Poste, mode: Mode) => mode === "perso" || Boolean(p.etagere);
 
-export function Atelier() {
+function Dessin({ d, className }: { d: string; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+/**
+ * Premier écran (titre, chapô, choix du parcours, niche) puis la frise des
+ * cinq postes en alvéoles sur l'émail cobalt, et sous un filet, le poste
+ * choisi : ce que vous faites, ce que nous faisons.
+ */
+export function Atelier({ titre, chapo, niche }: { titre: ReactNode; chapo: string; niche: ReactNode }) {
   const [mode, setMode] = useState<Mode>("perso");
   const [sel, setSel] = useState("02");
 
@@ -97,26 +124,31 @@ export function Atelier() {
   };
 
   const courant = POSTES.find((p) => p.n === sel) ?? POSTES[0];
-  const texte = (mode === "etagere" ? courant.etagere : undefined) ?? courant.perso;
+  const texte = (mode === "etagere" ? courant.etagere : undefined) ?? courant.perso;
 
   return (
     <>
-      <div role="group" aria-label="Choisir le parcours" className="atelier-modes">
-        {MODES.map((m) => (
-          <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => choisirMode(m.id)}>
-            {m.libelle}
-          </button>
-        ))}
-      </div>
+      <section className="ccm-heros" aria-labelledby="ccm-titre">
+        {titre}
+        <p className="ccm-chapo">{chapo}</p>
+        <div role="group" aria-label="Choisir le parcours" className="atelier-modes">
+          {MODES.map((m) => (
+            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => choisirMode(m.id)}>
+              {m.libelle}
+            </button>
+          ))}
+        </div>
+        {niche}
+      </section>
 
-      <section aria-label="L'atelier" className="atelier-postes glacure">
+      <section aria-label="L'atelier" className="atelier glacure">
         <p className="atelier-note">
           {mode === "perso"
             ? "Le sur-mesure passe par les cinq postes."
             : "L'étagère saute le design et la validation : l'objet est déjà conçu."}
         </p>
 
-        <ol>
+        <ol className="atelier-frise">
           {POSTES.map((p) => {
             const ok = actif(p, mode);
             const on = ok && p.n === sel;
@@ -130,61 +162,45 @@ export function Atelier() {
                   className="poste"
                   data-etat={!ok ? "saute" : on ? "affiche" : undefined}
                 >
-                  <span className="poste-numero" aria-hidden="true">
-                    <span>{Number(p.n)}</span>
+                  <span className="poste-alveole" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" className="poste-etoile">
+                      <path d={KHATAM} />
+                    </svg>
+                    <Dessin d={p.icone} className="poste-dessin" />
                   </span>
-                  <span className="masque">Poste {Number(p.n)} : </span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="poste-icone"
-                  >
-                    <path d={p.icone} />
-                  </svg>
-                  <span className="poste-nom">{p.nom}</span>
+                  <span className="poste-legende">
+                    <span className="poste-numero">
+                      <span className="masque">Poste </span>
+                      {Number(p.n)}
+                      <span className="masque"> : </span>
+                    </span>
+                    <span className="poste-nom">{p.nom}</span>
+                  </span>
                   {!ok && <span className="poste-saute">Sauté</span>}
                 </button>
               </li>
             );
           })}
         </ol>
-      </section>
 
-      <section aria-live="polite" aria-labelledby="poste-courant" className="atelier-detail">
-        <div className="atelier-detail-tete">
-          <Impression key={`${mode}-${courant.n}`} couches={18} duree={900} buse="#E3A21A" className="shrink-0">
-            <span className="atelier-detail-icone">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d={courant.icone} />
-              </svg>
-            </span>
-          </Impression>
-          <h2 id="poste-courant">
-            <span className="masque">Poste {Number(courant.n)} : </span>
-            {courant.nom}
-          </h2>
-        </div>
-        <div className="atelier-vous">
-          <h3>Ce que vous faites</h3>
-          <p>{texte.vous}</p>
-        </div>
-        <div className="atelier-nous">
-          <h3>Ce que nous faisons</h3>
-          <p>{texte.nous}</p>
-        </div>
+        <section aria-live="polite" aria-labelledby="poste-courant" className="atelier-detail">
+          <div className="atelier-detail-tete">
+            {/* Le dessin du poste s'imprime en couches à chaque changement de poste. */}
+            <Dessin key={`${mode}-${courant.n}`} d={courant.icone} className="atelier-detail-dessin" />
+            <h2 id="poste-courant">
+              <span className="masque">Poste {Number(courant.n)} : </span>
+              {courant.nom}
+            </h2>
+          </div>
+          <div className="atelier-vous">
+            <h3>Ce que vous faites</h3>
+            <p>{texte.vous}</p>
+          </div>
+          <div className="atelier-nous">
+            <h3>Ce que nous faisons</h3>
+            <p>{texte.nous}</p>
+          </div>
+        </section>
       </section>
     </>
   );
