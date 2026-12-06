@@ -29,6 +29,6 @@ FIRST VIEWPORT : 1440 : titre « Votre idée devient un objet. » sur le mur à 
 
 Signature : l'objet de la niche s'imprime au chargement ; au survol ou au focus d'une porte, la niche change d'objet et d'émail, puis réimprime ; au défilement, les alvéoles se remplissent en strates. Une seule orchestration ; avec prefers-reduced-motion, tout est montré fini.
 
-FORM : pinned. seed:7fa91812908b2a4d, direction assignée (rang 4 de la liste), choisie par Hamza parmi trois maquettes construites.
+FORM : direction tirée par concept-seed (rang 4 de la liste), seed:7fa91812908b2a4d, choisie par Hamza parmi trois maquettes construites.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

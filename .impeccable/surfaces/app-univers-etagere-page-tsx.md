@@ -26,6 +26,6 @@ FIRST VIEWPORT : étagère mobile 390 px : en-tête compact avec le panier, titr
 
 Signature : l'objet s'imprime en strates à son arrivée dans l'alvéole ; à l'ouverture, il passe de l'alvéole à la niche de la fiche.
 
-FORM : pinned. seed:7fa91812908b2a4d, même direction que la vitrine (A, mâalem numérique), choisie par Hamza.
+FORM : direction tirée par concept-seed (rang 4 de la liste), seed:7fa91812908b2a4d, même direction que la vitrine (A, mâalem numérique), choisie par Hamza.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
