@@ -95,6 +95,8 @@ export function Etagere({
         else el.style.viewTransitionName = NOM_TRANSITION;
         maj();
       });
+      // Une transition interrompue par la suivante rejette `ready` : c'est attendu, pas une erreur.
+      vt.ready.catch(() => {});
       vt.finished.finally(() => {
         el.style.viewTransitionName = "";
         // À l'ouverture, data-vt reste posé : le retirer relancerait l'animation d'entrée.
