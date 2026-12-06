@@ -18,7 +18,7 @@ Routes : `/enfants/etagere/`, `/auto-moto/etagere/`, `/[univers]/produit/[slug]/
 ## Direction contract
 THESIS : l'étagère est un mur d'atelier marocain : les objets sont posés dans des alvéoles géométriques (étoile à 8 branches, carrés tournés), en vraie 3D, comme des pièces dans les niches d'un riad. On refuse la grille de vignettes e-commerce et l'étagère de jouets pop.
 
-OWN-WORLD : le monde de la vitrine (mâalem numérique). Enfants : mur de chaux #EAE3D6, alvéoles et grands champs cobalt #1D3FA6 ou vert zellige #0E5A47, blanc d'émail #F5F1E8, safran #E3A21A pour l'action. Auto & Moto : émail noir #101214, filets #3A4046, métal #AEB5BB, lumière froide, un seul accent vert acide (néon) réservé à l'état actif. Familjen Grotesk et Hanken Grotesk ; chiffres tabulaires pour les prix. Formulaire et panier dans la même matière.
+OWN-WORLD : le monde de la vitrine (mâalem numérique). Enfants : mur de chaux #EAE3D6, alvéoles et grands champs cobalt #1D3FA6 ou vert zellige #0E5A47, blanc d'émail #F5F1E8, safran #E3A21A pour l'action. Auto & Moto : émail bleu nuit ou pétrole (vers #1B2F45), ardoise, métal #AEB5BB, lumière froide (consigne d'Hamza : « pas trop de noir », le noir n'est qu'un trait ou un texte), un seul accent vert acide (néon) réservé à l'état actif. Familjen Grotesk et Hanken Grotesk ; chiffres tabulaires pour les prix. Formulaire et panier dans la même matière.
 
 STORY : le visiteur filtre, prend un objet, le voit s'imprimer puis tourner (image fixe d'abord, 3D en différé), choisit sa couleur réelle de filament, l'ajoute, remplit nom, WhatsApp, ville, adresse, envoie et reçoit un reçu avec les 5 étapes de suivi.
 
