@@ -17,7 +17,9 @@
 
 /* ------------------------------------------------------------ Matières */
 
-/* Enduit de chaux : nuages très doux et grain fin, fixés au mur. */
+/* Enduit de chaux : nuages très doux et grain fin, posés sur le mur lui-même
+   (et non sur la fenêtre) : le mur reste continu sur toute la hauteur de la
+   page, sans raccord quand on la défile ou qu'on la photographie en entier. */
 .enduit {
   position: relative;
   isolation: isolate;
@@ -25,14 +27,14 @@
 }
 .enduit::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' preserveAspectRatio='none'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .36 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='1440'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0017' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .36 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: cover, 220px 220px;
+  background-size: 1440px 1440px, 220px 220px;
 }
 /* Auto & Moto : mur de pierre grise (ardoise claire), grain froid. Le noir
    n'est qu'un trait : l'émail bleu nuit porte la niche et les portes. */
@@ -65,7 +67,9 @@ html:has(.mur-ardoise) {
   background:
     radial-gradient(90% 60% at 80% 0%, rgb(255 255 255 / 0.35), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .24 0 0 0 0 .28 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: cover, 220px 220px;
+  /* la lumière froide tombe du haut du mur, sur la hauteur d'un écran */
+  background-size: 100% 100lvh, 220px 220px;
+  background-repeat: no-repeat, repeat;
 }
 .mur-ardoise .heros-chapo,
 .mur-ardoise .heros-socle {
@@ -76,9 +80,6 @@ html:has(.mur-ardoise) {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.7),
     0 10px 16px -12px rgb(20 30 40 / 0.45);
-}
-.mur-ardoise .strie {
-  background-image: repeating-linear-gradient(to bottom, var(--color-encre) 0 0.062em, transparent 0.062em 0.074em);
 }
 
 /* Glaçure : nuances de l'émail et grain, sur une région d'émail. */
@@ -313,12 +314,32 @@ html:has(.mur-ardoise) {
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
-/* « objet. » porte les stries du plâtre taillé ; elles se prolongent jusqu'à l'alfiz. */
+/* « objet. » porte les stries du plâtre taillé ; elles se prolongent jusqu'à l'alfiz.
+   Pas en em : au moins cinq couches dans la hauteur d'x (0,5 em), vide plus fin
+   qu'un tiers du fût. Le pas est arrondi au pixel inférieur pour que chaque vide
+   tombe au même endroit d'un pixel (aucun vide plus marqué que ses voisins), et
+   la phase centre un fût sur le milieu de la hauteur d'x (ligne de base à
+   1,03 em du haut de la boîte, mi-hauteur d'x à 0,78 em) : rien ne s'y lit comme
+   un trait de rature. */
 .strie {
-  background: repeating-linear-gradient(to bottom, var(--color-encre) 0 0.062em, transparent 0.062em 0.074em);
+  --strie-pas: 0.096em;
+  --strie-vide: 0.019em;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0 var(--strie-vide),
+    var(--color-encre) var(--strie-vide) 100%
+  );
+  background-size: 100% var(--strie-pas);
+  background-repeat: repeat-y;
+  background-position: 0 calc(0.78em - (var(--strie-pas) + var(--strie-vide)) / 2);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+@supports (width: round(down, 1em, 1px)) {
+  .strie {
+    --strie-pas: round(down, 0.1em, 1px);
+  }
 }
 .ligne-objet {
   display: flex;
@@ -884,19 +905,20 @@ html:has(.mur-ardoise) {
   z-index: -1;
 }
 
-/* Pages univers : sans ligne d'actions, le vide se partage entre le haut du
-   mur et l'espace au-dessus des portes, qui restent sur le seuil de la niche. */
+/* Pages univers : sans ligne d'actions. Le titre s'aligne sur le haut de
+   l'alfiz (même retrait que le champ, moins l'interligne au-dessus des
+   capitales), les portes restent sur le seuil de la niche. */
 .heros-univers {
   grid-template-areas:
-    ". champ"
     "titre champ"
     "chapo champ"
     ". champ"
     "portes champ"
     "socle champ";
-  grid-template-rows: minmax(0, 1fr) auto auto minmax(24px, 0.4fr) auto auto;
+  grid-template-rows: auto auto minmax(24px, 1fr) auto auto;
 }
 .heros-univers .heros-titre {
+  padding-top: calc(clamp(28px, 5vh, 48px) - 0.22em);
   font-size: clamp(2.7rem, 5.4vw, 5rem);
 }
 .univers-reassurance {
@@ -906,6 +928,9 @@ html:has(.mur-ardoise) {
 @media (max-width: 1080px) {
   .heros.heros-univers {
     grid-template-areas: "titre" "chapo" "champ" "portes" "socle";
+  }
+  .heros-univers .heros-titre {
+    padding-top: 8px;
   }
   .heros-univers .heros-chapo {
     margin: 14px 0 0;
