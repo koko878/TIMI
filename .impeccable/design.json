@@ -1,827 +1,794 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T13:50:43+00:00",
+  "generatedAt": "2026-12-06T15:23:34+00:00",
   "title": "Design System: TIMI",
   "extensions": {
     "colorMeta": {
-      "papier": {
+      "chaux": {
         "role": "neutral",
-        "displayName": "Papier chaud",
-        "canonical": "#faf7f0",
-        "oklch": "oklch(97.7% 0.010 87.5)",
-        "univers": "accueil",
+        "displayName": "Enduit de chaux",
+        "canonical": "oklch(91.8% 0.019 83.1)",
         "tonalRamp": [
-          "#0c0b09",
-          "#282623",
-          "#474540",
-          "#686660",
-          "#8b8983",
-          "#b0aea9",
-          "#d2d1cd",
-          "#f0eeeb"
+          "#14110d",
+          "#2c2822",
+          "#46423a",
+          "#686358",
+          "#8b857b",
+          "#afaaa1",
+          "#d1cdc5",
+          "#f1eee8"
         ]
       },
-      "blanc": {
+      "chaux-2": {
         "role": "neutral",
-        "displayName": "Blanc carte",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 89.9)",
-        "univers": "commun",
+        "displayName": "Chaux ombrée",
+        "canonical": "oklch(88.5% 0.024 82.1)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#14110b",
+          "#2d2820",
+          "#474237",
+          "#6a6255",
+          "#8d8578",
+          "#b0aa9e",
+          "#d2cdc3",
+          "#f2eee6"
+        ]
+      },
+      "chaux-filet": {
+        "role": "neutral",
+        "displayName": "Filet de chaux",
+        "canonical": "oklch(80.6% 0.028 80.2)",
+        "tonalRamp": [
+          "#15110a",
+          "#2e281f",
+          "#484135",
+          "#6b6253",
+          "#8e8575",
+          "#b2aa9c",
+          "#d4cdc2",
+          "#f3eee5"
+        ]
+      },
+      "chaux-trait": {
+        "role": "neutral",
+        "displayName": "Trait de chaux",
+        "canonical": "oklch(60.8% 0.028 78.8)",
+        "tonalRamp": [
+          "#15110a",
+          "#2e281f",
+          "#494135",
+          "#6c6253",
+          "#8f8575",
+          "#b2aa9c",
+          "#d4cdc1",
+          "#f4eee4"
         ]
       },
       "encre": {
-        "role": "primary",
-        "displayName": "Encre d'atelier",
-        "canonical": "#141414",
-        "oklch": "oklch(19.1% 0.000 89.9)",
-        "univers": "commun",
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "oklch(21.3% 0.008 95.4)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#121210",
+          "#2a2926",
+          "#43423f",
+          "#64635f",
+          "#878681",
+          "#acaba7",
+          "#cececa",
+          "#efeeec"
         ]
       },
-      "encre-douce": {
+      "encre-2": {
         "role": "neutral",
         "displayName": "Encre douce",
-        "canonical": "#4a4740",
-        "oklch": "oklch(39.9% 0.012 87.5)",
-        "univers": "enfants",
+        "canonical": "oklch(42.4% 0.020 79.2)",
         "tonalRamp": [
-          "#0c0b09",
-          "#282622",
-          "#47453f",
-          "#69665f",
-          "#8c8982",
-          "#b0aea8",
-          "#d3d1cc",
+          "#14110c",
+          "#2c2822",
+          "#474239",
+          "#696258",
+          "#8c857a",
+          "#b0aaa0",
+          "#d2cdc5",
+          "#f2eee7"
+        ]
+      },
+      "zellige": {
+        "role": "primary",
+        "displayName": "Vert zellige",
+        "canonical": "oklch(41.9% 0.077 171.0)",
+        "tonalRamp": [
+          "#00170f",
+          "#063125",
+          "#194d3e",
+          "#32715e",
+          "#589480",
+          "#86b7a6",
+          "#b0d8ca",
+          "#d6f7eb"
+        ]
+      },
+      "zellige-profond": {
+        "role": "primary",
+        "displayName": "Zellige profond",
+        "canonical": "oklch(31.6% 0.056 172.7)",
+        "tonalRamp": [
+          "#031610",
+          "#132f27",
+          "#284a40",
+          "#426d60",
+          "#669183",
+          "#90b4a8",
+          "#b8d6cb",
+          "#ddf5ed"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt de Fès",
+        "canonical": "oklch(41.4% 0.170 265.3)",
+        "tonalRamp": [
+          "#020a38",
+          "#0d225f",
+          "#1f3b88",
+          "#365bbd",
+          "#5881e3",
+          "#83a8fc",
+          "#b8cefc",
+          "#e7efff"
+        ]
+      },
+      "cobalt-profond": {
+        "role": "primary",
+        "displayName": "Cobalt profond",
+        "canonical": "oklch(32.7% 0.135 265.7)",
+        "tonalRamp": [
+          "#040e30",
+          "#142554",
+          "#273e7a",
+          "#415fab",
+          "#6383d0",
+          "#8ca9ec",
+          "#b9cefb",
+          "#e7efff"
+        ]
+      },
+      "cobalt-texte": {
+        "role": "primary",
+        "displayName": "Cobalt texte",
+        "canonical": "oklch(89.3% 0.037 272.0)",
+        "tonalRamp": [
+          "#0e111a",
+          "#252835",
+          "#3d4252",
+          "#5c6277",
+          "#7f859b",
+          "#a4aabd",
+          "#c8cddd",
+          "#eaeefb"
+        ]
+      },
+      "email": {
+        "role": "neutral",
+        "displayName": "Blanc d'émail",
+        "canonical": "oklch(95.9% 0.013 86.8)",
+        "tonalRamp": [
+          "#13110e",
+          "#2b2924",
+          "#45423c",
+          "#66635c",
+          "#89867e",
+          "#adaaa4",
+          "#d0cdc8",
           "#f0eeea"
         ]
       },
-      "creme": {
+      "email-2": {
         "role": "neutral",
-        "displayName": "Crème Enfants",
-        "canonical": "#fff6dc",
-        "oklch": "oklch(97.3% 0.035 91.1)",
-        "univers": "enfants",
+        "displayName": "Émail vert pâle",
+        "canonical": "oklch(89.4% 0.022 167.4)",
         "tonalRamp": [
-          "#0e0b04",
-          "#2a261a",
-          "#4a4534",
-          "#6d6650",
-          "#908974",
-          "#b4ae9c",
-          "#d6d1c2",
-          "#f2eee3"
+          "#0d1311",
+          "#222b27",
+          "#3a4540",
+          "#586761",
+          "#7b8a84",
+          "#a1aea9",
+          "#c6d1cc",
+          "#e8f1ed"
         ]
       },
-      "creme-fonce": {
-        "role": "neutral",
-        "displayName": "Crème foncé",
-        "canonical": "#f1e6c8",
-        "oklch": "oklch(92.6% 0.041 90.3)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#0e0b04",
-          "#2b2618",
-          "#4c4431",
-          "#6f654d",
-          "#928970",
-          "#b5ae99",
-          "#d7d1c0",
-          "#f3eee1"
-        ]
-      },
-      "rose": {
+      "safran": {
         "role": "secondary",
-        "displayName": "Rose bonbon",
-        "canonical": "#ff5da2",
-        "oklch": "oklch(70.9% 0.206 357.4)",
-        "univers": "enfants",
+        "displayName": "Safran",
+        "canonical": "oklch(75.5% 0.152 78.6)",
         "tonalRamp": [
-          "#24000b",
-          "#500027",
-          "#800046",
-          "#b41967",
-          "#da4e8a",
-          "#f782af",
-          "#ffb0d1",
-          "#ffd5ef"
+          "#1d0e00",
+          "#382500",
+          "#593c02",
+          "#835b01",
+          "#ae7b12",
+          "#d2a24f",
+          "#efc786",
+          "#ffecce"
         ]
       },
-      "rose-ombre": {
-        "role": "tertiary",
-        "displayName": "Rose ombré",
-        "canonical": "#c93a7c",
-        "oklch": "oklch(57.8% 0.188 356.6)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#22000c",
-          "#4d0028",
-          "#7c1047",
-          "#ae2868",
-          "#d4568b",
-          "#f187b0",
-          "#ffb3d2",
-          "#ffd7f0"
-        ]
-      },
-      "soleil": {
+      "safran-clair": {
         "role": "secondary",
-        "displayName": "Soleil",
-        "canonical": "#ffc93c",
-        "oklch": "oklch(86.1% 0.159 86.4)",
-        "univers": "enfants",
+        "displayName": "Safran clair",
+        "canonical": "oklch(79.5% 0.146 79.7)",
         "tonalRamp": [
-          "#180600",
-          "#3b2000",
-          "#623d00",
-          "#8b5c00",
-          "#ae8100",
-          "#cea950",
-          "#eccd8a",
-          "#ffecb7"
+          "#1c0e00",
+          "#372501",
+          "#573d06",
+          "#815c0c",
+          "#ac7d1d",
+          "#d0a354",
+          "#edc889",
+          "#feeccf"
         ]
       },
-      "soleil-ombre": {
-        "role": "tertiary",
-        "displayName": "Soleil ombré",
-        "canonical": "#d9a400",
-        "oklch": "oklch(74.8% 0.153 85.2)",
-        "univers": "enfants",
+      "safran-fonce": {
+        "role": "secondary",
+        "displayName": "Safran foncé",
+        "canonical": "oklch(68.0% 0.141 76.0)",
         "tonalRamp": [
-          "#180600",
-          "#3b2000",
-          "#623d00",
-          "#8b5c00",
-          "#ae8100",
-          "#cea855",
-          "#eccd8d",
-          "#ffecba"
+          "#1c0e00",
+          "#3a2400",
+          "#5a3b00",
+          "#825b16",
+          "#b27a09",
+          "#d1a159",
+          "#efc68d",
+          "#ffebd1"
         ]
       },
-      "bleu": {
-        "role": "tertiary",
-        "displayName": "Bleu filament",
-        "canonical": "#3d5afe",
-        "oklch": "oklch(55.5% 0.243 268.8)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#030039",
-          "#0e136e",
-          "#2030a8",
-          "#354ee7",
-          "#5579ff",
-          "#80a5ff",
-          "#abccff",
-          "#d0ecff"
-        ]
-      },
-      "bleu-ombre": {
-        "role": "tertiary",
-        "displayName": "Bleu ombré",
-        "canonical": "#2236b0",
-        "oklch": "oklch(40.9% 0.193 268.3)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#02032f",
-          "#101c5f",
-          "#243a94",
-          "#3b59cd",
-          "#5e80f0",
-          "#88a9ff",
-          "#b2ceff",
-          "#d5edff"
-        ]
-      },
-      "vert": {
-        "role": "tertiary",
-        "displayName": "Vert filament",
-        "canonical": "#1fb57a",
-        "oklch": "oklch(68.5% 0.148 160.2)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#001303",
-          "#003316",
-          "#00572f",
-          "#007d49",
-          "#24a16d",
-          "#6cc397",
-          "#9fe3be",
-          "#c8fddf"
-        ]
-      },
-      "vert-ombre": {
-        "role": "tertiary",
-        "displayName": "Vert ombré",
-        "canonical": "#11845a",
-        "oklch": "oklch(54.4% 0.116 161.6)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#001105",
-          "#00311b",
-          "#005335",
-          "#0c7952",
-          "#479c75",
-          "#7cbf9d",
-          "#aadfc3",
-          "#d0fae4"
-        ]
-      },
-      "orange": {
-        "role": "tertiary",
-        "displayName": "Orange filament",
-        "canonical": "#ff8a3d",
-        "oklch": "oklch(75.0% 0.167 50.5)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#210000",
-          "#4a0e00",
-          "#782700",
-          "#a94200",
-          "#ce6a24",
-          "#eb9664",
-          "#ffbf98",
-          "#ffe1c1"
-        ]
-      },
-      "lilas": {
-        "role": "tertiary",
-        "displayName": "Lilas filament",
-        "canonical": "#b69cff",
-        "oklch": "oklch(75.5% 0.141 294.9)",
-        "univers": "enfants",
-        "tonalRamp": [
-          "#0e0423",
-          "#2a1a4c",
-          "#4a3679",
-          "#6d53a9",
-          "#8f78cd",
-          "#b2a1e8",
-          "#d4c7ff",
-          "#f1e7ff"
-        ]
-      },
-      "erreur": {
+      "ardoise": {
         "role": "neutral",
-        "displayName": "Rouge erreur",
-        "canonical": "#c62828",
-        "oklch": "oklch(53.9% 0.194 26.7)",
-        "univers": "commun",
+        "displayName": "Ardoise claire",
+        "canonical": "oklch(89.2% 0.003 197.1)",
         "tonalRamp": [
-          "#260000",
-          "#520000",
-          "#830b10",
-          "#b82525",
-          "#de564d",
-          "#fa887d",
-          "#ffb4aa",
-          "#ffd8cf"
+          "#111212",
+          "#282929",
+          "#414343",
+          "#616464",
+          "#848787",
+          "#a9abab",
+          "#cccece",
+          "#edefef"
+        ]
+      },
+      "ardoise-2": {
+        "role": "neutral",
+        "displayName": "Ardoise ombrée",
+        "canonical": "oklch(84.8% 0.007 233.7)",
+        "tonalRamp": [
+          "#101213",
+          "#27292b",
+          "#404345",
+          "#606466",
+          "#838789",
+          "#a8abae",
+          "#cbced0",
+          "#eceff0"
+        ]
+      },
+      "ardoise-email": {
+        "role": "neutral",
+        "displayName": "Émail d'ardoise",
+        "canonical": "oklch(95.6% 0.003 219.5)",
+        "tonalRamp": [
+          "#111212",
+          "#28292a",
+          "#414343",
+          "#616464",
+          "#848787",
+          "#a9abac",
+          "#cccecf",
+          "#edefef"
+        ]
+      },
+      "ardoise-texte": {
+        "role": "neutral",
+        "displayName": "Texte d'ardoise",
+        "canonical": "oklch(43.7% 0.016 241.3)",
+        "tonalRamp": [
+          "#0e1215",
+          "#242a2e",
+          "#3d4349",
+          "#5c656b",
+          "#7f878e",
+          "#a4acb2",
+          "#c8cfd4",
+          "#eaeff3"
+        ]
+      },
+      "ardoise-trait": {
+        "role": "neutral",
+        "displayName": "Trait d'ardoise",
+        "canonical": "oklch(57.3% 0.019 242.6)",
+        "tonalRamp": [
+          "#0e1216",
+          "#242a2f",
+          "#3c434a",
+          "#5b656d",
+          "#7d8890",
+          "#a3acb3",
+          "#c7cfd5",
+          "#e9eff4"
         ]
       },
       "nuit": {
-        "role": "neutral",
-        "displayName": "Nuit atelier",
-        "canonical": "#0c0e11",
-        "oklch": "oklch(16.3% 0.007 258.4)",
-        "univers": "auto-moto",
+        "role": "tertiary",
+        "displayName": "Émail bleu nuit",
+        "canonical": "oklch(29.9% 0.048 251.8)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#252629",
-          "#434548",
-          "#64666a",
-          "#87898d",
-          "#acaeb1",
-          "#cfd1d4",
-          "#edeef1"
+          "#09121c",
+          "#1d2a38",
+          "#344456",
+          "#51657c",
+          "#7388a0",
+          "#9badc2",
+          "#c0d0e1",
+          "#e4f0fe"
         ]
       },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Surface",
-        "canonical": "#15181c",
-        "oklch": "oklch(20.8% 0.009 255.6)",
-        "univers": "auto-moto",
+      "nuit-profonde": {
+        "role": "tertiary",
+        "displayName": "Nuit profonde",
+        "canonical": "oklch(25.5% 0.049 257.5)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#252729",
-          "#424549",
-          "#63666b",
-          "#86898e",
-          "#abaeb2",
-          "#cfd1d4",
-          "#edeff1"
+          "#0a121d",
+          "#1f2939",
+          "#364357",
+          "#53647e",
+          "#7687a1",
+          "#9cacc3",
+          "#c2cfe2",
+          "#e5efff"
         ]
       },
-      "surface-2": {
-        "role": "neutral",
-        "displayName": "Surface 2",
-        "canonical": "#1e2227",
-        "oklch": "oklch(25.0% 0.011 254.0)",
-        "univers": "auto-moto",
+      "nuit-claire": {
+        "role": "tertiary",
+        "displayName": "Nuit claire",
+        "canonical": "oklch(38.2% 0.057 249.5)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#24272a",
-          "#42454a",
-          "#62666c",
-          "#858a8f",
-          "#aaaeb3",
-          "#ced1d5",
-          "#eceff2"
+          "#07121e",
+          "#1a2a3b",
+          "#304459",
+          "#4c6681",
+          "#6e89a5",
+          "#97aec6",
+          "#bdd0e4",
+          "#e3f0fe"
         ]
       },
-      "trait": {
-        "role": "neutral",
-        "displayName": "Trait",
-        "canonical": "#2a2f35",
-        "oklch": "oklch(30.3% 0.013 253.0)",
-        "univers": "auto-moto",
+      "nuit-filet": {
+        "role": "tertiary",
+        "displayName": "Filet de nuit",
+        "canonical": "oklch(43.9% 0.054 253.8)",
         "tonalRamp": [
-          "#090b0e",
-          "#24272a",
-          "#41454a",
-          "#61676d",
-          "#848a90",
-          "#aaaeb4",
-          "#ced1d6",
-          "#eceff2"
+          "#08121e",
+          "#1c2a3a",
+          "#324459",
+          "#4f6580",
+          "#7288a4",
+          "#99adc5",
+          "#bfd0e4",
+          "#e4f0ff"
         ]
       },
-      "trait-fort": {
-        "role": "neutral",
-        "displayName": "Trait fort",
-        "canonical": "#3a4046",
-        "oklch": "oklch(36.8% 0.013 248.2)",
-        "univers": "auto-moto",
+      "petrole": {
+        "role": "tertiary",
+        "displayName": "Émail pétrole (déclaré, non posé)",
+        "canonical": "oklch(37.1% 0.049 220.2)",
         "tonalRamp": [
-          "#090b0e",
-          "#23272a",
-          "#41464a",
-          "#61676d",
-          "#848a90",
-          "#a9afb4",
-          "#cdd1d6",
+          "#04141a",
+          "#152d34",
+          "#2a4751",
+          "#456a76",
+          "#688d99",
+          "#92b1bb",
+          "#b9d3dc",
+          "#def3fa"
+        ]
+      },
+      "petrole-profond": {
+        "role": "tertiary",
+        "displayName": "Pétrole profond (déclaré, non posé)",
+        "canonical": "oklch(31.0% 0.043 222.8)",
+        "tonalRamp": [
+          "#061419",
+          "#192c33",
+          "#2e474f",
+          "#4a6974",
+          "#6d8c97",
+          "#95b0ba",
+          "#bcd2db",
+          "#e0f2f9"
+        ]
+      },
+      "metal": {
+        "role": "tertiary",
+        "displayName": "Métal brossé",
+        "canonical": "oklch(76.9% 0.012 243.7)",
+        "tonalRamp": [
+          "#0f1214",
+          "#26292c",
+          "#3e4347",
+          "#5e6469",
+          "#81878c",
+          "#a6acb0",
+          "#caced2",
           "#ebeff2"
         ]
       },
+      "givre": {
+        "role": "tertiary",
+        "displayName": "Givre",
+        "canonical": "oklch(94.0% 0.009 242.8)",
+        "tonalRamp": [
+          "#101214",
+          "#26292c",
+          "#3f4346",
+          "#5f6468",
+          "#82878b",
+          "#a7abaf",
+          "#cbced1",
+          "#eceff1"
+        ]
+      },
       "neon": {
-        "role": "primary",
-        "displayName": "Néon filament",
-        "canonical": "#c6ff3d",
-        "oklch": "oklch(92.8% 0.216 125.2)",
-        "univers": "auto-moto",
+        "role": "tertiary",
+        "displayName": "Vert acide (état actif)",
+        "canonical": "oklch(92.8% 0.216 125.2)",
         "tonalRamp": [
-          "#041000",
-          "#172f00",
-          "#305100",
-          "#4b7600",
-          "#6e9b00",
-          "#97bf42",
-          "#bee083",
-          "#dffbb2"
+          "#0c1500",
+          "#212e02",
+          "#374a08",
+          "#536e0f",
+          "#729421",
+          "#93bc37",
+          "#b9dd79",
+          "#defcad"
         ]
       },
-      "acier": {
-        "role": "neutral",
-        "displayName": "Acier",
-        "canonical": "#9aa3ab",
-        "oklch": "oklch(71.1% 0.016 244.8)",
-        "univers": "auto-moto",
+      "brique": {
+        "role": "error",
+        "displayName": "Brique",
+        "canonical": "oklch(50.1% 0.178 28.7)",
         "tonalRamp": [
-          "#090c0e",
-          "#23272b",
-          "#40464b",
-          "#5f676e",
-          "#828a91",
-          "#a8afb5",
-          "#ccd2d7",
-          "#ebeff3"
-        ]
-      },
-      "acier-clair": {
-        "role": "neutral",
-        "displayName": "Acier clair",
-        "canonical": "#b8bec4",
-        "oklch": "oklch(79.9% 0.011 248.0)",
-        "univers": "auto-moto",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#24272a",
-          "#424549",
-          "#62676c",
-          "#858a8f",
-          "#aaaeb3",
-          "#ced1d5",
-          "#eceff2"
-        ]
-      },
-      "acier-fonce": {
-        "role": "neutral",
-        "displayName": "Acier foncé",
-        "canonical": "#6b737b",
-        "oklch": "oklch(55.1% 0.016 248.1)",
-        "univers": "auto-moto",
-        "tonalRamp": [
-          "#090b0e",
-          "#23272b",
-          "#40464b",
-          "#60676e",
-          "#838a91",
-          "#a8afb5",
-          "#ccd2d7",
-          "#ebeff3"
-        ]
-      },
-      "craie": {
-        "role": "neutral",
-        "displayName": "Craie",
-        "canonical": "#f2f2ee",
-        "oklch": "oklch(96.0% 0.005 106.5)",
-        "univers": "auto-moto",
-        "tonalRamp": [
-          "#0b0b0a",
-          "#272625",
-          "#454543",
-          "#666663",
-          "#898986",
-          "#aeaeab",
-          "#d1d1cf",
-          "#eeeeed"
-        ]
-      },
-      "erreur-nuit": {
-        "role": "neutral",
-        "displayName": "Rouge erreur nuit",
-        "canonical": "#ff6b6b",
-        "oklch": "oklch(71.2% 0.181 22.8)",
-        "univers": "auto-moto",
-        "tonalRamp": [
-          "#240000",
-          "#500009",
-          "#80141e",
-          "#b32c34",
-          "#d9595a",
-          "#f68a87",
-          "#ffb6b1",
-          "#ffd9d5"
+          "#2b0000",
+          "#550000",
+          "#7c130e",
+          "#ae2d24",
+          "#d6584a",
+          "#f48779",
+          "#febab0",
+          "#ffe9e5"
         ]
       }
     },
-    "themes": {
-      "attribute": "data-univers",
-      "accueil": {
-        "selector": ":root",
-        "background": "#faf7f0",
-        "foreground": "#141414",
-        "primary": "#141414",
-        "primaryForeground": "#ffffff",
-        "accent": "#ff5da2",
-        "muted": "#f1e6c8",
-        "mutedForeground": "#4a4740",
-        "border": "#141414",
-        "borderWidth": "2px",
-        "ring": "#3d5afe",
-        "selection": "#ffc93c",
-        "couchesTrait": "rgb(0 0 0 / 0.12)"
-      },
-      "enfants": {
-        "selector": "[data-univers=\"enfants\"]",
-        "background": "#fff6dc",
-        "foreground": "#141414",
-        "card": "#ffffff",
-        "primary": "#141414",
-        "primaryForeground": "#ffffff",
-        "secondary": "#ffc93c",
-        "accent": "#ff5da2",
-        "muted": "#f1e6c8",
-        "mutedForeground": "#4a4740",
-        "border": "#141414",
-        "borderWidth": "2px",
-        "ring": "#3d5afe",
-        "selection": "#ff5da2",
-        "destructive": "#c62828",
-        "couchesTrait": "rgb(0 0 0 / 0.12)",
-        "colorScheme": "light"
-      },
-      "auto-moto": {
-        "selector": "[data-univers=\"auto-moto\"]",
-        "background": "#0c0e11",
-        "foreground": "#f2f2ee",
-        "card": "#15181c",
-        "primary": "#c6ff3d",
-        "primaryForeground": "#0c0e11",
-        "secondary": "#1e2227",
-        "accent": "#c6ff3d",
-        "muted": "#1e2227",
-        "mutedForeground": "#9aa3ab",
-        "border": "#2a2f35",
-        "input": "#3a4046",
-        "borderWidth": "1px",
-        "ring": "#c6ff3d",
-        "selection": "#c6ff3d",
-        "destructive": "#ff6b6b",
-        "couchesTrait": "rgb(255 255 255 / 0.06)",
-        "grilleTrait": "rgb(198 255 61 / 0.08)",
-        "grillePas": "32px",
-        "colorScheme": "dark"
-      }
-    },
-    "patterns": [
-      {
-        "name": "couches",
-        "value": "repeating-linear-gradient(0deg, var(--couches-trait) 0 2px, transparent 2px 6px)",
-        "purpose": "Motif signature : fines lignes horizontales des couches d'impression, à l'intérieur des objets."
-      },
-      {
-        "name": "grille",
-        "value": "linear-gradient(var(--grille-trait) 1px, transparent 1px), linear-gradient(90deg, var(--grille-trait) 1px, transparent 1px); background-size: 32px 32px",
-        "purpose": "Grille fine du fond Auto & Moto."
-      }
-    ],
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Le titre unique de chaque page, court et ponctué ; 44 px sur mobile, jusqu’à 76 px (88 px sur l’accueil desktop)."
+        "displayName": "Titre de premier écran",
+        "purpose": "Titre du premier écran, des pages univers, de l'étagère, de « Comment ça marche » et de la 404."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Titres des panneaux d'univers et des grands choix, 40 à 80 px."
+        "displayName": "Titre de section",
+        "purpose": "Titres de section (étagère, sur-mesure), bornés à 14 ch ; fiche et reçu un cran plus bas."
+      },
+      "title-porte": {
+        "displayName": "Nom de porte",
+        "purpose": "Nom d'une porte d'univers (22 px sous 560 px)."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Nom du produit sur la fiche, titre du reçu, 40 à 56 px."
-      },
-      "title-section": {
-        "displayName": "Title section",
-        "purpose": "Titres de section du reçu, de la demande et du panier, 20 à 28 px."
+        "displayName": "Nom d'objet",
+        "purpose": "Nom d'objet dans le cartel et les alvéoles, termes de liste, postes de l'atelier."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Descriptions et aides, 52 à 62ch."
+        "displayName": "Texte",
+        "purpose": "Texte courant et champs de formulaire (17 px : pas de zoom iOS)."
       },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Toutes les actions."
+      "body-chapo": {
+        "displayName": "Chapô",
+        "purpose": "Introduction sous un titre, en texte secondaire."
       },
       "label": {
-        "displayName": "Label mono",
-        "purpose": "Cotes, comptes, métadonnées, étiquettes du reçu. Réservée à ce qui se mesure ou se compte."
+        "displayName": "Étiquette",
+        "purpose": "Étiquettes de champ et légendes de groupes de choix, jamais en capitales."
       },
-      "price": {
+      "mention": {
+        "displayName": "Mention",
+        "purpose": "Mentions d'aperçu, notes, unités."
+      },
+      "prix": {
         "displayName": "Prix",
-        "purpose": "Montants en DH : 28 px sur la fiche, 14 px sur l’étagère."
-      },
-      "lettre-ronde": {
-        "displayName": "Lettres rondes (Baloo 2)",
-        "purpose": "Style de lettres choisi par le client dans le configurateur ; jamais dans l’interface."
-      },
-      "lettre-attachee": {
-        "displayName": "Lettres attachées (Pacifico)",
-        "purpose": "Style de lettres choisi par le client dans le configurateur ; jamais dans l’interface."
+        "purpose": "Prix de fiche ; tous les prix en graisse 650 et chiffres tabulaires, en DH."
       }
     },
     "shadows": [
       {
-        "name": "planche-enfants",
-        "value": "0 18px 24px -14px rgb(0 0 0 / 0.35)",
-        "purpose": "Sous chaque planche crème."
+        "name": "bouton-safran",
+        "value": "0 1px 0 rgb(255 255 255 / 0.4) inset, 0 8px 18px -10px rgb(120 80 0 / 0.7)",
+        "purpose": "Relief d'émail de l'action safran ; s'allonge au survol."
       },
       {
-        "name": "planche-auto-moto",
-        "value": "0 18px 26px -14px rgb(198 255 61 / 0.18)",
-        "purpose": "Lueur sous chaque planche d'acier."
+        "name": "bouton-safran-survol",
+        "value": "0 1px 0 rgb(255 255 255 / 0.4) inset, 0 14px 24px -12px rgb(120 80 0 / 0.7)",
+        "purpose": "Action safran au survol, avec une montée de 1 px."
       },
       {
-        "name": "contact-objet",
-        "value": "radial-gradient(closest-side, rgb(0 0 0 / 0.28), transparent)",
-        "purpose": "Ellipse sous un objet posé (néon à 22 % en Auto & Moto)."
+        "name": "porte",
+        "value": "0 1px 1px rgb(40 30 10 / 0.1), 0 10px 24px -16px rgb(40 30 10 / 0.5)",
+        "purpose": "Porte d'univers détachée du mur."
       },
       {
-        "name": "anneau-nuance-enfants",
-        "value": "0 0 0 3px #fff6dc, 0 0 0 6px #141414",
-        "purpose": "Nuance de filament sélectionnée."
+        "name": "porte-survol",
+        "value": "0 1px 1px rgb(40 30 10 / 0.1), 0 22px 34px -18px rgb(40 30 10 / 0.6)",
+        "purpose": "Porte au survol ou au focus, montée de 3 px."
       },
       {
-        "name": "anneau-nuance-auto-moto",
-        "value": "0 0 0 3px #15181c, 0 0 0 5px #c6ff3d",
-        "purpose": "Nuance de filament sélectionnée."
+        "name": "email-blanc",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.6), 0 22px 40px -34px rgb(40 30 10 / 0.5)",
+        "purpose": "Récapitulatif, reçu, états vides."
       },
       {
-        "name": "halo-champ",
-        "value": "0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent)",
-        "purpose": "Focus des champs."
+        "name": "menu-panneau",
+        "value": "0 18px 34px -18px rgb(40 30 10 / 0.45)",
+        "purpose": "Panneau du menu mobile."
       },
       {
-        "name": "focus",
-        "value": "outline: 3px solid var(--ring); outline-offset: 3px",
-        "purpose": "Focus visible partout, à la couleur de l'univers."
+        "name": "creux-arche",
+        "value": "inset 0 18px 30px -8px rgb(0 0 0 / 0.42), inset 14px 0 24px -14px rgb(0 0 0 / 0.38), inset -14px 0 24px -14px rgb(0 0 0 / 0.38)",
+        "purpose": "La niche creusée dans le mur."
       },
       {
-        "name": "voile",
-        "value": "rgb(20 20 20 / 0.45) | rgb(0 0 0 / 0.65)",
-        "purpose": "Fond derrière la fiche et le panier (Enfants | Auto & Moto)."
+        "name": "objet-niche",
+        "value": "drop-shadow(0 18px 18px rgb(0 0 0 / 0.28))",
+        "purpose": "L'objet posé dans la niche (12 px en alvéole, 6 px en vignette)."
       }
     ],
     "motion": [
       {
-        "name": "etat",
-        "value": "160ms ease-out",
-        "purpose": "Transitions d'état : fond, couleur, bordure, pression à 98 %."
-      },
-      {
-        "name": "ease-entree",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Entrées et gestes : soulever un objet (420 ms), feuille (480 ms mobile, 420 ms latérale), transition de vue (520 ms), compteur (320 ms)."
-      },
-      {
         "name": "ease-sortie",
-        "value": "cubic-bezier(0.4, 0, 1, 1) 180ms",
-        "purpose": "Sortie des feuilles et du tiroir."
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Courbe unique des transitions d'état (--ease-sortie)."
       },
       {
-        "name": "impression-couches",
-        "value": "clip-path inset 1600ms, linear() en escalier de 28 couches, ralenti exponentiel (k = 6)",
-        "purpose": "Signature : révélation de bas en haut, buse de 2 px au front, effacée en 240 ms. Jouée une fois ; attend d'être vue à 35 % hors écran."
+        "name": "ressort",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1) 0.9s",
+        "purpose": "Entrée de l'image dans la niche seulement (rotation et flou qui se dissipe)."
       },
       {
-        "name": "impression-trace",
-        "value": "stroke-dashoffset 1400–1600ms cubic-bezier(0.16, 1, 0.3, 1), +140ms par tracé",
-        "purpose": "Les contours se dessinent puis les cotes apparaissent (480 ms)."
+        "name": "impression-niche",
+        "value": "2.6s steps(56, end)",
+        "purpose": "L'objet de la niche s'imprime au chargement, buse safran au front."
       },
       {
-        "name": "reduction",
+        "name": "strates-alveole",
+        "value": "0.7s steps(20, end), cascade 140ms",
+        "purpose": "Remplissage d'une alvéole à son arrivée."
+      },
+      {
+        "name": "objet-alveole",
+        "value": "1.3s steps(40, end), délai 450ms + 140ms × rang",
+        "purpose": "Impression de l'objet dans l'alvéole."
+      },
+      {
+        "name": "couches-porte",
+        "value": "0.9s steps(24, end)",
+        "purpose": "Couches qui montent sur une porte au survol, levées sur la porte active."
+      },
+      {
+        "name": "bulle-email",
+        "value": "1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Le nouvel émail se répand depuis la porte survolée."
+      },
+      {
+        "name": "ligne-pose",
+        "value": "7s linear",
+        "purpose": "Temps de pose d'un objet dans la niche (lignes de progression)."
+      },
+      {
+        "name": "feuille-ouverture",
+        "value": "480ms mobile, 420ms côté",
+        "purpose": "Ouverture de la fiche et du tiroir."
+      },
+      {
+        "name": "feuille-sortie",
+        "value": "180ms cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Fermeture des feuilles."
+      },
+      {
+        "name": "objet-pris",
+        "value": "560ms ease-sortie (view transition)",
+        "purpose": "L'objet passe de l'alvéole à la niche de la fiche."
+      },
+      {
+        "name": "mouvement-reduit",
         "value": "prefers-reduced-motion: reduce → 0.01ms",
-        "purpose": "Toutes les animations et transitions s'annulent ; l'objet imprimé est montré entier, sans buse ; l'objet de l'étagère ne se soulève plus."
+        "purpose": "Toutes les surfaces sont montrées finies ; émaux immobiles, 3D tenue dans sa pose."
       }
     ],
     "breakpoints": [
       {
-        "name": "sm",
+        "name": "etroit",
+        "value": "560px"
+      },
+      {
+        "name": "tiroir",
         "value": "640px"
       },
       {
-        "name": "md",
-        "value": "768px"
+        "name": "mur-3",
+        "value": "700px"
       },
       {
-        "name": "lg",
+        "name": "frise",
+        "value": "900px"
+      },
+      {
+        "name": "feuille",
         "value": "1024px"
+      },
+      {
+        "name": "large",
+        "value": "1080px"
       }
     ]
   },
   "components": [
     {
-      "name": "Bouton plein",
+      "name": "Action safran",
       "kind": "button",
-      "refersTo": "bouton-plein-enfants",
-      "description": "L'unique action pleine d'un écran, à la couleur primaire de l'univers (encre en Enfants, néon en Auto & Moto).",
-      "html": "<div class=\"ds-row\" style=\"background:#fff6dc\"><button class=\"ds-btn ds-btn-plein\">Ajouter au panier</button></div><div class=\"ds-am ds-row\"><button class=\"ds-btn ds-btn-plein\">Ajouter au panier</button></div>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.15;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 160ms ease-out}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}.ds-row{display:flex;padding:16px}.ds-btn-plein{background:var(--primary);color:var(--primary-foreground);border:var(--border-width) solid var(--primary)}.ds-btn-plein:hover{background:color-mix(in srgb,var(--primary) 86%,var(--background))}"
+      "refersTo": "bouton-safran",
+      "description": "L'action principale : pilule d'émail safran, flèche qui avance au survol.",
+      "html": "<a class=\"ds-bouton-safran\" href=\"#\">Décrivez votre idée <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-bouton-safran { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 22px 0 24px; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 650; font-size: 16.5px; color: #1a1915; text-decoration: none; background: #e3a21a; border-radius: 999px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 8px 18px -10px rgb(120 80 0 / 0.7); transition: background-color 0.3s, transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s cubic-bezier(0.16,1,0.3,1); } .ds-bouton-safran svg { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); } .ds-bouton-safran:hover { background: #edb03a; transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 14px 24px -12px rgb(120 80 0 / 0.7); } .ds-bouton-safran:hover svg { transform: translateX(3px); } .ds-bouton-safran:active { transform: translateY(0); } .ds-bouton-safran:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; }"
     },
     {
       "name": "Bouton contour",
       "kind": "button",
       "refersTo": "bouton-contour",
-      "description": "Action secondaire neutre, bordure à l'épaisseur de l'univers.",
-      "html": "<div class=\"ds-row\"><a href=\"#\" class=\"ds-btn ds-btn-contour\">Voir l'étagère Enfants</a></div><div class=\"ds-am ds-row\"><a href=\"#\" class=\"ds-btn ds-btn-contour\">Voir l'étagère Auto &amp; Moto</a></div>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.15;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 160ms ease-out}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}.ds-row{display:flex;padding:16px}.ds-btn-contour{border:var(--border-width) solid var(--input);background:transparent;color:var(--foreground);font-size:16px;text-decoration:none}.ds-btn-contour:hover{background:var(--muted)}"
-    },
-    {
-      "name": "Bouton accent",
-      "kind": "button",
-      "refersTo": "bouton-contour",
-      "description": "Action secondaire de la fiche : contour d'encre et flèche rose en Enfants, contour et texte néon en Auto & Moto. Jamais un second aplat.",
-      "html": "<div class=\"ds-row\" style=\"background:#fff6dc\"><a href=\"#\" class=\"ds-btn ds-btn-accent\">Personnaliser sur WhatsApp <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div><div class=\"ds-am ds-row\"><a href=\"#\" class=\"ds-btn ds-btn-accent\">Adapter à mon véhicule <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.15;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 160ms ease-out}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}.ds-row{display:flex;padding:16px}.ds-btn-accent{background:transparent;color:#141414;border:2px solid #141414;font-size:16px;text-decoration:none}.ds-btn-accent svg{color:#ff5da2}.ds-btn-accent:hover{background:rgb(255 93 162 / .14)}.ds-am .ds-btn-accent{color:#c6ff3d;border:1px solid #c6ff3d}.ds-am .ds-btn-accent svg{color:currentColor}.ds-am .ds-btn-accent:hover{background:rgb(198 255 61 / .1)}"
+      "description": "Action secondaire : pilule transparente à filet d'encre.",
+      "html": "<button class=\"ds-bouton-contour\" type=\"button\">Continuer mes achats</button>",
+      "css": ".ds-bouton-contour { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid rgb(26 25 21 / 0.55); background: transparent; color: #1a1915; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer; transition: background-color 0.25s ease-out, border-color 0.25s ease-out, transform 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-bouton-contour:hover { border-color: #1a1915; background: rgb(26 25 21 / 0.05); } .ds-bouton-contour:active { transform: scale(0.98); } .ds-bouton-contour:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; }"
     },
     {
       "name": "Puces de filtre",
       "kind": "chip",
       "refersTo": "puce",
-      "description": "Filtres de l'étagère en pilules de 46 px ; la sélection prend l'aplat primaire, le compte est en Space Mono.",
-      "html": "<div class=\"ds-row\" style=\"background:#fff6dc\"><button class=\"ds-puce\" aria-pressed=\"true\">Tout</button><button class=\"ds-puce\" aria-pressed=\"false\">Jouets</button><button class=\"ds-puce\" aria-pressed=\"false\">Veilleuses</button><span class=\"ds-compte\">3 objets</span></div><div class=\"ds-am ds-row\"><button class=\"ds-puce\" aria-pressed=\"true\">Tous</button><button class=\"ds-puce\" aria-pressed=\"false\">Moto</button><button class=\"ds-puce\" aria-pressed=\"false\">Scooter</button></div>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px}.ds-puce{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}.ds-puce:hover{background:#f1e6c8}.ds-puce[aria-pressed=true]{background:#141414;color:#fff}.ds-puce:focus-visible{outline:3px solid var(--ring);outline-offset:3px}.ds-am .ds-puce{border:1px solid #3a4046;background:#15181c;color:#f2f2ee}.ds-am .ds-puce:hover{border-color:#6b737b}.ds-am .ds-puce[aria-pressed=true]{border-color:#c6ff3d;background:#c6ff3d;color:#0c0e11}.ds-compte{font-family:'Space Mono',ui-monospace,monospace;font-size:13px;color:#4a4740;font-variant-numeric:tabular-nums slashed-zero}"
+      "description": "Filtres de l'étagère ; l'active prend l'émail fort et un témoin (safran pour Enfants, néon pour Auto & Moto).",
+      "html": "<div class=\"ds-puces\"><button class=\"ds-puce\" aria-pressed=\"true\" type=\"button\">Tout</button><button class=\"ds-puce\" aria-pressed=\"false\" type=\"button\">Jouets</button><button class=\"ds-puce ds-puce-auto\" aria-pressed=\"true\" type=\"button\">Supports</button></div>",
+      "css": ".ds-puces { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; background: #eae3d6; } .ds-puce { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #8c8170; background: transparent; color: #1a1915; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 550; font-size: 15px; cursor: pointer; transition: background-color 0.25s ease-out, border-color 0.25s ease-out, color 0.25s ease-out; } .ds-puce:hover { background: rgb(26 25 21 / 0.06); } .ds-puce[aria-pressed=\"true\"] { border-color: #0e5a47; background: #0e5a47; color: #f5f1e8; padding-left: 14px; } .ds-puce[aria-pressed=\"true\"]::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: #e3a21a; } .ds-puce-auto[aria-pressed=\"true\"] { border-color: #1b2f45; background: #1b2f45; color: #e6ecf1; } .ds-puce-auto[aria-pressed=\"true\"]::before { background: #c6ff3d; } .ds-puce:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; }"
     },
     {
       "name": "Champ de saisie",
       "kind": "input",
       "refersTo": "champ",
-      "description": "Champ du formulaire de demande : 52 px, rayon 16 px, focus en couleur d'anneau avec halo.",
-      "html": "<div class=\"ds-row\" style=\"background:#fff6dc\"><label class=\"ds-lab\">Votre numéro WhatsApp<input class=\"ds-champ\" placeholder=\"06 12 34 56 78\"></label></div><div class=\"ds-am ds-row\"><label class=\"ds-lab\">Ville<input class=\"ds-champ\" aria-invalid=\"true\" value=\"\"></label></div>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-row{padding:16px}.ds-lab{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:16px;color:var(--foreground)}.ds-champ{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:var(--border-width) solid var(--input);background:var(--card);color:var(--foreground);font:400 17px/1.4 inherit;font-family:inherit;caret-color:var(--ring);transition:border-color 160ms ease-out,box-shadow 160ms ease-out}.ds-am .ds-champ{background:#0c0e11}.ds-champ::placeholder{color:var(--muted-foreground)}.ds-champ:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}.ds-champ[aria-invalid=true]{border-color:#ff6b6b;box-shadow:0 0 0 1px #ff6b6b}"
+      "description": "Champ d'émail blanc à angle de pierre ; focus à filet d'encre et halo de l'émail fort.",
+      "html": "<label class=\"ds-champ-groupe\"><span class=\"ds-champ-etiquette\">Ville</span><input class=\"ds-champ\" placeholder=\"Casablanca\" /></label>",
+      "css": ".ds-champ-groupe { display: grid; gap: 8px; max-width: 360px; padding: 16px; background: #eae3d6; } .ds-champ-etiquette { font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 15.5px; color: #1a1915; } .ds-champ { min-height: 52px; padding: 12px 16px; border-radius: 6px; border: 1px solid #8c8170; background: #f5f1e8; color: #1a1915; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.4; caret-color: #0e5a47; transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out; } .ds-champ::placeholder { color: #544d42; opacity: 1; } .ds-champ:focus-visible { outline: none; border-color: #1a1915; box-shadow: 0 0 0 3px rgb(14 90 71 / 0.3); } .ds-champ[aria-invalid=\"true\"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }"
     },
     {
-      "name": "En-tête d'univers",
+      "name": "En-tête",
       "kind": "nav",
-      "refersTo": "bouton-rond",
-      "description": "Logo, pastille de l'univers, retour en contour et panier en bouton rond de 46 px.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-logo\"><span class=\"ds-bars\"><i style=\"background:#ff5da2\"></i><i style=\"background:#ffc93c\"></i><i style=\"background:#141414\"></i></span>TIMI</span><span class=\"ds-pastille\">Univers Enfants</span><span class=\"ds-sp\"></span><a href=\"#\" class=\"ds-retour\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg>Retour</a><button class=\"ds-rond\" aria-label=\"Panier\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0\"/></svg></button></header>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-nav{display:flex;align-items:center;gap:12px;padding:16px;background:#fff6dc;color:#141414}.ds-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.5px}.ds-bars{display:flex;flex-direction:column;gap:3px}.ds-bars i{display:block;width:26px;height:5px;border-radius:3px}.ds-pastille{padding:8px 16px;border-radius:999px;border:2px solid #141414;background:#ffc93c;font-weight:700;font-size:15px}.ds-sp{flex:1}.ds-retour{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:2px solid #141414;color:#141414;text-decoration:none;font-weight:600;font-size:15px;transition:background-color 160ms ease-out}.ds-retour:hover,.ds-rond:hover{background:#f1e6c8}.ds-rond{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;cursor:pointer;transition:background-color 160ms ease-out}.ds-retour:focus-visible,.ds-rond:focus-visible{outline:3px solid #3d5afe;outline-offset:3px}"
+      "refersTo": "entete",
+      "description": "Logo khatam, liens soulignés au survol, panier en bouton rond avec compteur safran.",
+      "html": "<header class=\"ds-entete\"><span class=\"ds-logo\"><svg viewBox=\"0 0 40 40\" width=\"28\" height=\"28\" aria-hidden=\"true\"><path d=\"M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z\" fill=\"#0e5a47\"/></svg>TIMI</span><nav><a href=\"#\" aria-current=\"page\">Enfants</a><a href=\"#\">Auto &amp; Moto</a><a href=\"#\">Comment ça marche</a></nav><button class=\"ds-rond\" type=\"button\" aria-label=\"Panier\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7h12l-1 13H7L6 7Z\"/><path d=\"M9 7a3 3 0 0 1 6 0\"/></svg><span class=\"ds-compteur\">2</span></button></header>",
+      "css": ".ds-entete { display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 24px; background: #eae3d6; color: #1a1915; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; } .ds-logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 650; font-size: 22px; letter-spacing: -0.02em; } .ds-entete nav { display: flex; gap: 28px; } .ds-entete nav a { color: inherit; font-weight: 500; font-size: 15.5px; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s cubic-bezier(0.16,1,0.3,1); } .ds-entete nav a:hover, .ds-entete nav a[aria-current=\"page\"] { background-size: 100% 1px; } .ds-entete nav a:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; } .ds-rond { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px; border: 1px solid #8c8170; background: transparent; color: inherit; cursor: pointer; transition: background-color 0.2s ease-out; } .ds-rond:hover { background: rgb(26 25 21 / 0.08); } .ds-rond:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; } .ds-compteur { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: #e3a21a; color: #1a1915; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px #eae3d6; }"
     },
     {
-      "name": "Étagère et planche",
-      "kind": "custom",
-      "refersTo": "puce",
-      "description": "Signature : objets striés de couches posés sur une planche continue ; au survol l'objet se soulève et son ombre s'élargit. Nom en 700, prix en Space Mono.",
-      "html": "<div class=\"ds-et\"><a href=\"#\" class=\"ds-prendre\"><span class=\"ds-socle\"><span class=\"ds-ombre\"></span><svg class=\"ds-objet\" width=\"72\" height=\"110\" viewBox=\"0 0 72 110\" aria-hidden=\"true\"><defs><pattern id=\"ds-c\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><rect width=\"6\" height=\"2\" fill=\"rgba(0,0,0,.13)\"/></pattern></defs><path d=\"M36 4C54 22 58 50 54 80l14 22H4l14-22C14 50 18 22 36 4z\" fill=\"#3d5afe\"/><path d=\"M36 4C54 22 58 50 54 80l14 22H4l14-22C14 50 18 22 36 4z\" fill=\"url(#ds-c)\" stroke=\"#141414\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-planche\"></span><span class=\"ds-nom\">Fusée tirelire</span><span class=\"ds-prix\">129&#8239;DH</span></a></div>",
-      "css": ".ds-et{background:#fff6dc;padding:24px 16px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-prendre{display:flex;flex-direction:column;align-items:stretch;text-align:center;color:#141414;text-decoration:none;max-width:260px;margin:auto}.ds-socle{position:relative;height:150px;display:flex;align-items:flex-end;justify-content:center}.ds-objet{position:relative;z-index:1;transform-origin:50% 100%;transition:transform 420ms cubic-bezier(.16,1,.3,1)}.ds-ombre{position:absolute;bottom:-5px;left:50%;width:90px;height:12px;border-radius:50%;translate:-50% 0;background:radial-gradient(closest-side,rgb(0 0 0 / .28),transparent);transition:transform 420ms cubic-bezier(.16,1,.3,1),opacity 420ms,filter 420ms}.ds-planche{height:18px;background:linear-gradient(#fff,#f1e6c8);border:2px solid #141414;border-radius:6px;box-shadow:0 18px 24px -14px rgb(0 0 0 / .35)}.ds-nom{padding-top:16px;font-weight:700;font-size:17px;text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color 160ms ease-out}.ds-prix{font-family:'Space Mono',ui-monospace,monospace;font-size:14px;color:#4a4740;font-variant-numeric:tabular-nums}.ds-prendre:hover .ds-objet,.ds-prendre:focus-visible .ds-objet{transform:translateY(-14px) rotate(-3deg)}.ds-prendre:hover .ds-ombre,.ds-prendre:focus-visible .ds-ombre{transform:scaleX(1.3);opacity:.6;filter:blur(2px)}.ds-prendre:hover .ds-nom{text-decoration-color:currentColor}.ds-prendre:focus-visible{outline:3px solid #3d5afe;outline-offset:2px;border-radius:20px}@media (prefers-reduced-motion:reduce){.ds-objet,.ds-ombre{transition:none}.ds-prendre:hover .ds-objet,.ds-prendre:focus-visible .ds-objet{transform:none}}"
-    },
-    {
-      "name": "Cote coté",
-      "kind": "custom",
-      "refersTo": "puce",
-      "description": "Langage du dessin technique Auto & Moto : contour néon, cotes pointillées acier, valeurs en Space Mono à une décimale.",
-      "html": "<div class=\"ds-am ds-cote\"><svg width=\"220\" height=\"200\" viewBox=\"0 0 220 200\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"#C6FF3D\" stroke-width=\"2.5\"><rect x=\"70\" y=\"40\" width=\"100\" height=\"110\" rx=\"12\"/><path d=\"M110 150v18M95 168h30v12H95z\"/></g><g stroke=\"#6B737B\" stroke-width=\"1.2\" stroke-dasharray=\"4 5\"><path d=\"M70 22h100M70 16v12M170 16v12M48 40v110M42 40h12M42 150h12\"/></g><g fill=\"#B8BEC4\" stroke=\"none\" font-family=\"Space Mono, monospace\" font-size=\"13\"><text x=\"120\" y=\"14\" text-anchor=\"middle\">95.0</text><text x=\"38\" y=\"99\" text-anchor=\"end\">110.0</text></g></svg></div>",
-      "css": ".ds-am{--background:#0c0e11;--foreground:#f2f2ee;--primary:#c6ff3d;--primary-foreground:#0c0e11;--muted:#1e2227;--muted-foreground:#9aa3ab;--border:#2a2f35;--input:#3a4046;--ring:#c6ff3d;--card:#15181c;--border-width:1px;background:#0c0e11;color:#f2f2ee;padding:16px;background-image:linear-gradient(rgb(198 255 61 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(198 255 61 / .08) 1px,transparent 1px);background-size:32px 32px}.ds-cote{display:flex;justify-content:center;padding:24px}"
-    },
-    {
-      "name": "Carte du reçu",
+      "name": "Porte d'univers",
       "kind": "card",
-      "refersTo": "carte-recu",
-      "description": "Carte unique bordée (28 puis 36 px) : titre, étiquettes en Space Mono dans des pastilles de 10 px, blocs atténués, montants alignés.",
-      "html": "<article class=\"ds-recu\"><h3>Demande envoyée.</h3><ul class=\"ds-tags\"><li>N° 2611-4F</li><li>1 décembre 2026</li><li>Sans paiement en ligne</li></ul><dl class=\"ds-montant\"><div><dt>Sous-total</dt><dd>228&#8239;DH</dd></div><div><dt>Livraison</dt><dd>30&#8239;DH</dd></div><div class=\"ds-total\"><dt>Total indicatif</dt><dd>258&#8239;DH</dd></div></dl></article>",
-      "css": ":host{--background:#fff6dc;--foreground:#141414;--primary:#141414;--primary-foreground:#fff;--muted:#f1e6c8;--muted-foreground:#4a4740;--border:#141414;--input:#141414;--ring:#3d5afe;--card:#fff;--border-width:2px;font-family:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif}.ds-recu{margin:16px;padding:20px;border:2px solid #141414;border-radius:28px;background:#fff;color:#141414;display:flex;flex-direction:column;gap:16px}.ds-recu h3{margin:0;font-weight:800;font-size:40px;line-height:.98;letter-spacing:-1.5px}.ds-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;font-family:'Space Mono',ui-monospace,monospace;font-size:13px}.ds-tags li{border-radius:10px;background:#f1e6c8;padding:6px 12px}.ds-montant{margin:0;border:2px solid #141414;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}.ds-montant div{display:flex;justify-content:space-between;gap:16px}.ds-montant dt{color:#4a4740}.ds-montant dd{margin:0;font-family:'Space Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}.ds-total dt{color:#141414;font-weight:700}.ds-total dd{font-weight:700}"
+      "refersTo": "porte-zellige",
+      "description": "Porte d'émail plein ; un khatam fileté déborde du coin, les couches montent au survol.",
+      "html": "<div class=\"ds-portes\"><a class=\"ds-porte\" data-humeur=\"zellige\" href=\"#\"><svg class=\"ds-porte-marque\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg><span class=\"ds-porte-nom\">Enfants</span><span class=\"ds-porte-desc\">Jouets, veilleuses et déco de chambre, imprimés à la commande.</span><span class=\"ds-porte-pied\">Entrer <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a><a class=\"ds-porte\" data-humeur=\"nuit\" href=\"#\"><svg class=\"ds-porte-marque\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg><span class=\"ds-porte-nom\">Auto &amp; Moto</span><span class=\"ds-porte-desc\">Supports, clips et boîtiers pour votre véhicule.</span><span class=\"ds-porte-pied\">Entrer <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a></div>",
+      "css": ".ds-portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 24px; background: #eae3d6; } .ds-porte { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 150px; padding: 20px 22px 18px; text-decoration: none; border-radius: 4px; overflow: hidden; isolation: isolate; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; box-shadow: 0 1px 1px rgb(40 30 10 / 0.1), 0 10px 24px -16px rgb(40 30 10 / 0.5); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-porte::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 5px); clip-path: inset(100% 0 0 0); transition: clip-path 0.9s steps(24, end); } .ds-porte:hover, .ds-porte:focus-visible { transform: translateY(-3px); box-shadow: 0 1px 1px rgb(40 30 10 / 0.1), 0 22px 34px -18px rgb(40 30 10 / 0.6); } .ds-porte:hover::before, .ds-porte:focus-visible::before { clip-path: inset(0 0 0 0); } .ds-porte:focus-visible { outline: 2px solid #1a1915; outline-offset: 3px; } .ds-porte[data-humeur=\"zellige\"] { background: #0e5a47; color: #f5f1e8; } .ds-porte[data-humeur=\"zellige\"] .ds-porte-desc { color: #cfe1d9; } .ds-porte[data-humeur=\"nuit\"] { background: #1b2f45; color: #e6ecf1; } .ds-porte[data-humeur=\"nuit\"] .ds-porte-desc { color: #aeb5bb; } .ds-porte-nom { font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 650; font-size: 30px; letter-spacing: -0.025em; line-height: 1; } .ds-porte-desc { font-size: 15px; line-height: 1.45; max-width: 30ch; } .ds-porte-pied { display: flex; justify-content: space-between; align-items: end; font-size: 14px; font-weight: 600; } .ds-porte-pied svg { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-porte:hover .ds-porte-pied svg { transform: translateX(4px); } .ds-porte-marque { position: absolute; right: -34px; top: -34px; width: 104px; height: 104px; opacity: 0.2; z-index: -1; }"
+    },
+    {
+      "name": "Niche en arche dans son alfiz",
+      "kind": "custom",
+      "refersTo": "niche-champ-zellige",
+      "description": "Le champ d'émail, l'alfiz strié, l'arche creusée et le seuil d'émail blanc où l'objet s'imprime.",
+      "html": "<div class=\"ds-champ-email\"><div class=\"ds-alfiz\"><div class=\"ds-arche\"><span class=\"ds-objet\"></span><span class=\"ds-seuil\"></span></div></div><p class=\"ds-cartel\"><span class=\"ds-cartel-nom\">Veilleuse lune</span><span class=\"ds-cartel-prix\">180 DH</span></p></div>",
+      "css": ".ds-champ-email { display: grid; justify-items: center; padding: 32px 32px 16px; background: #0e5a47; color: #f5f1e8; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; } .ds-alfiz { position: relative; width: min(100%, 300px); height: 320px; padding: 24px 24px 0; border: 1px solid rgb(245 241 232 / 0.3); border-bottom: 0; background: repeating-linear-gradient(to bottom, rgb(245 241 232 / 0.12) 0 1px, transparent 1px 6px); } .ds-alfiz::after { content: ''; position: absolute; inset: 7px 7px 0; border: 1px solid rgb(245 241 232 / 0.15); border-bottom: 0; pointer-events: none; } .ds-arche { position: relative; height: 100%; border-radius: 9999px 9999px 0 0; overflow: hidden; outline: 1px solid rgb(245 241 232 / 0.34); outline-offset: 6px; background: radial-gradient(70% 45% at 50% 100%, rgb(255 240 210 / 0.2), transparent 70%), linear-gradient(to bottom, #083b2f, #0a4a3b 70%, #0d5544); box-shadow: inset 0 18px 30px -8px rgb(0 0 0 / 0.42), inset 14px 0 24px -14px rgb(0 0 0 / 0.38), inset -14px 0 24px -14px rgb(0 0 0 / 0.38); } .ds-objet { position: absolute; left: 30%; right: 30%; bottom: 28px; height: 46%; border-radius: 50% 50% 8px 8px; background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px), #e3a21a; filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.28)); animation: ds-imprime 2.6s steps(56, end) both; } .ds-seuil { position: absolute; left: -1px; right: -1px; bottom: 0; height: 28px; background: linear-gradient(to bottom, #fbf8f1, #e4ddcf); box-shadow: 0 -1px 0 rgb(255 255 255 / 0.6) inset; } .ds-cartel { display: flex; justify-content: space-between; width: min(100%, 300px); margin: 14px 0 0; } .ds-cartel-nom { font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; } .ds-cartel-prix { font-weight: 650; font-variant-numeric: tabular-nums; } @keyframes ds-imprime { from { clip-path: inset(100% -8% 0 -8%); } to { clip-path: inset(0 -8% 0 -8%); } } @media (prefers-reduced-motion: reduce) { .ds-objet { animation: none; } }"
+    },
+    {
+      "name": "Alvéole khatam",
+      "kind": "custom",
+      "refersTo": "mur-bande-enfants",
+      "description": "Alvéole en étoile à huit branches creusée dans la bande cobalt, remplie en strates, nom et prix dessous.",
+      "html": "<div class=\"ds-mur\"><button class=\"ds-alveole\" type=\"button\"><span class=\"ds-etoile\"><span class=\"ds-strates\"></span></span><span class=\"ds-alveole-nom\">Fusée tirelire</span><span class=\"ds-alveole-infos\">Jouets · <b>220 DH</b></span></button></div>",
+      "css": ".ds-mur { padding: 28px; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 6px), #1d3fa6; color: #f5f1e8; font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; } .ds-alveole { display: flex; flex-direction: column; align-items: center; width: 220px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; } .ds-etoile { position: relative; display: block; width: 100%; aspect-ratio: 1; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z'/%3E%3C/svg%3E\") center / contain no-repeat; background: #132b78; } .ds-strates { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 80%, rgb(255 255 255 / 0.16), transparent 70%), repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 5px), linear-gradient(to bottom, #132b78, #1a3794); animation: ds-strates 0.7s steps(20, end) backwards; } .ds-alveole-nom { margin-top: 14px; font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em; text-decoration: underline 1px transparent; text-underline-offset: 5px; transition: text-decoration-color 0.25s ease-out; } .ds-alveole:hover .ds-alveole-nom { text-decoration-color: currentColor; } .ds-alveole:focus-visible { outline: 2px solid #f5f1e8; outline-offset: 6px; } .ds-alveole-infos { font-size: 15px; color: #d3dbf5; } .ds-alveole-infos b { font-weight: 650; color: #f5f1e8; font-variant-numeric: tabular-nums; } @keyframes ds-strates { from { clip-path: inset(100% 0 0 0); } } @media (prefers-reduced-motion: reduce) { .ds-strates { animation: none; } }"
+    },
+    {
+      "name": "Surface d'émail blanc",
+      "kind": "card",
+      "refersTo": "email-blanc",
+      "description": "Récapitulatif, reçu, états vides : émail blanc à angle de pierre, filet léger, ombre chaude.",
+      "html": "<section class=\"ds-email-blanc\"><h3>Votre demande</h3><dl><div><dt>Sous-total</dt><dd>400 DH</dd></div><div class=\"ds-total\"><dt>Total indicatif</dt><dd>435 DH</dd></div></dl></section>",
+      "css": ".ds-email-blanc { max-width: 380px; padding: 24px; background: #f5f1e8; color: #1a1915; border: 1px solid rgb(140 129 112 / 0.45); border-radius: 6px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 22px 40px -34px rgb(40 30 10 / 0.5); font-family: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif; } .ds-email-blanc h3 { margin: 0 0 16px; font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 650; font-size: 24px; letter-spacing: -0.02em; } .ds-email-blanc dl { margin: 0; display: grid; gap: 10px; font-size: 16px; } .ds-email-blanc dl div { display: flex; justify-content: space-between; } .ds-email-blanc dt { color: #544d42; } .ds-email-blanc dd { margin: 0; font-variant-numeric: tabular-nums; } .ds-total { padding-top: 12px; border-top: 1px solid rgb(140 129 112 / 0.45); } .ds-total dt { color: #1a1915; font-weight: 650; font-size: 18px; } .ds-total dd { font-weight: 650; font-size: 24px; }"
     }
   ],
   "narrative": {
-    "northStar": "L'atelier qui imprime sous vos yeux",
-    "overview": "TIMI est une maison, deux ateliers. Le site se construit comme une impression : les objets montent couche après couche, les mesures se tracent, et chaque écran rappelle qu'une idée devient un objet réel. Le système est un **thème double appliqué par l'attribut `data-univers`** : `enfants` (crème, encre, contours de 2 px, aplats de filament saturés) et `auto-moto` (nuit sur grille fine, accent néon unique, langage du dessin coté). Hors univers, l'accueil et les pages neutres reposent sur un papier chaud (`papier`) qui accueille les deux mondes côte à côte. Les variables sémantiques (`--background`, `--primary`, `--border`, `--ring`, `--border-width`…) sont neutres sur `:root` et remappées par l'univers ; un composant placé dans un univers en prend le caractère sans variante dédiée.\n\nLa densité est généreuse sur mobile et sur desktop : de grands titres serrés en Bricolage Grotesque très gras, peu d'éléments par vue, des objets posés à leur échelle relative plutôt qu'une grille de vignettes. La vitrine e-commerce standard (bandeau héros, grille de cartes identiques, bloc d'avantages à icônes) est refusée. Le vrai objet, à sa vraie couleur de filament, est toujours le sujet ; l'interface lui sert de décor d'atelier.\n\nLe mouvement raconte la fabrication et rien d'autre : une révélation en escalier par `clip-path` (une couche à la fois, la buse en trait au front), un tracé de cotes, un objet qu'on soulève de l'étagère. Tout est visible par défaut, joué une seule fois, et réduit à zéro sous `prefers-reduced-motion`.",
+    "northStar": "Le mâalem numérique",
+    "overview": "L'imprimante est le mâalem d'aujourd'hui. Là où l'artisan taille le plâtre ligne par ligne et pose le zellige pièce par pièce, TIMI dépose la matière couche par couche. Le site a la tenue d'une maison de design marocaine contemporaine : un mur en enduit de chaux au grain très doux, sur lequel des émaux pleins (vert zellige, cobalt de Fès, bleu nuit) possèdent des régions entières, et un seul safran réservé à l'action. Ce monde remplace entièrement l'ancien monde « pop » des maquettes (fond crème, roses et jaunes, auto et moto noir et néon), qui est abandonné.\n\nDeux humeurs d'une même maison. **Enfants** : mur de chaux, champs zellige et cobalt, blanc d'émail. **Auto & Moto** : mur d'ardoise claire, émail bleu nuit, métal et lumière froide, le vert acide seulement pour l'état actif. Les deux restent claires (`color-scheme: light`) : la consigne d'Hamza, « pas trop de noir », est une loi du système. Le noir n'est qu'un trait ou un texte.\n\nLa densité est celle d'une vitrine, pas d'un catalogue : un objet dans une niche en arche, des portes, des alvéoles en étoile. Le vrai objet est toujours le sujet ; tout le reste (arche, alfiz, stries, alvéoles) est l'architecture qui le présente. Le mouvement raconte une seule chose, la fabrication : l'objet s'imprime en couches, puis repose. Le site est pensé d'abord pour un téléphone moyen en 4G : image fixe d'abord, 3D ensuite, et seulement si l'appareil la porte.",
     "keyCharacteristics": [
-      "Deux thèmes complets (Enfants, Auto & Moto) et un terrain neutre (papier), commutés par `data-univers` sur un conteneur.",
-      "Signature « impression couche par couche » et motif des fines lignes de couches (2 px pleins, 4 px vides).",
-      "Langage coté : mesures réelles en millimètres, Space Mono, traits fins à extrémités.",
-      "Bricolage Grotesque pour la voix ; Space Mono réservée aux mesures, cotes, comptes et prix.",
-      "Formes en pilule pour toute action, grands rayons pour les panneaux, contours plutôt qu'ombres.",
-      "Texte en français, au vouvoiement, avec espaces fines insécables (« 99 DH »)."
+      "Mur de chaux (Enfants) ou d'ardoise claire (Auto & Moto), avec grain fixe, jamais une surface sombre.",
+      "Émaux pleins qui possèdent des régions entières : champ de la niche, bande de l'étagère, portes.",
+      "L'arche en plein cintre dans son alfiz, les alvéoles khatam (étoile à huit branches), les stries au pas de 6 px.",
+      "Safran pour l'action, et rien d'autre ; néon pour l'état actif d'Auto & Moto, et rien d'autre.",
+      "Familjen Grotesk serrée pour les titres, Hanken Grotesk pour le texte, chiffres tabulaires pour les prix en DH.",
+      "Une seule orchestration de mouvement, l'impression couche par couche ; tout est montré fini avec `prefers-reduced-motion`."
     ],
     "rules": [
       {
-        "name": "The Un Seul Néon Rule",
-        "body": "Dans l'univers Auto & Moto, `neon` est la seule couleur saturée. Aucun aplat de filament Enfants n'y entre, sauf la couleur réelle d'un objet choisie par le client.",
+        "name": "The Black-Is-a-Line Rule",
+        "body": "Le noir (l'encre) n'est qu'un trait ou un texte, jamais une grande surface. Les régions sombres sont des émaux colorés (zellige, cobalt, bleu nuit) et même le fond de l'arche « nuit » descend vers un bleu, jamais vers le noir.",
         "section": "colors"
       },
       {
-        "name": "The Aplat Possède Sa Région Rule",
-        "body": "Une couleur de filament Enfants remplit une forme entière (une lettre, un objet, un panneau) ; elle n'est jamais un dégradé, un liseré décoratif ou une teinte de fond diluée.",
+        "name": "The Owned-Region Rule",
+        "body": "Un émail possède une région entière et pleine (le champ de la niche, la bande de l'étagère, une porte) ; il ne se dilue pas en teintes pâles ni en fondus délavés. Deux émaux qui se touchent sont séparés par un joint de chaux.",
         "section": "colors"
       },
       {
-        "name": "The Univers Ne Se Mélangent Pas Rule",
-        "body": "Une surface appartient à un seul univers. Seul l'accueil montre les deux, côte à côte, chacun dans son propre panneau ; le panier et la demande reprennent l'univers d'où vient le visiteur.",
+        "name": "The Saffron-Is-Action Rule",
+        "body": "Le safran signale ce qu'on peut faire, et la buse qui imprime. Aucun titre, fond de section ou décoration n'est safran, sauf la goutte d'émail de « Idée », placée sous le mot.",
         "section": "colors"
       },
       {
-        "name": "The Mono Mesure Rule",
-        "body": "Space Mono est réservée à ce qui se mesure ou se compte : millimètres, prix, quantités, téléphone, dates du reçu. Elle ne porte jamais un titre, une phrase ou une étiquette décorative.",
+        "name": "The Neon-Is-State Rule",
+        "body": "Le vert acide ne marque qu'un état actif dans Auto & Moto, en témoin de 7 à 9 px. Il n'est jamais un fond, une bordure, un texte ni une lueur.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "Aucun surtitre, aucune étiquette en capitales espacées au-dessus d'un titre. Un état se dit dans une note sous le titre (comme l'état du reçu), jamais dans une pastille au-dessus du H1.",
         "section": "typography"
       },
       {
-        "name": "The Lettres Du Configurateur Rule",
-        "body": "Baloo 2 et Pacifico sont des styles de lettres que le client choisit pour son objet (configurateur de prénom). Elles n'entrent jamais dans l'interface elle-même. Les fichiers sont chargés seulement quand un texte les utilise.",
+        "name": "The Tabular-Price Rule",
+        "body": "Prix, quantités, cotes et numéros de poste sont en chiffres tabulaires (`font-variant-numeric: tabular-nums`), et tout montant s'écrit en dirhams, « DH ».",
         "section": "typography"
       },
       {
-        "name": "The Titre Ponctué Rule",
-        "body": "Les titres de page sont des phrases ou des noms courts terminés par un point, très gras et serrés. Rien ne se pose au-dessus d'eux.",
-        "section": "typography"
-      },
-      {
-        "name": "The Ombre Physique Rule",
-        "body": "Une ombre se justifie par un objet posé sur une planche. Cartes, boutons et panneaux restent plats ; leur relief est leur contour.",
+        "name": "The Warm-Shadow Rule",
+        "body": "Une ombre de surface est brune et diffuse, avec un décalage négatif (spread) qui la garde sous l'élément. Aucune ombre dure décalée, aucune lueur colorée.",
         "section": "elevation"
+      },
+      {
+        "name": "The Stone-Cut Rule",
+        "body": "Un panneau ou une carte ne dépasse jamais 6 px d'angle ; seules l'arche et les pilules sont rondes.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** poser `data-univers=\"enfants\"` ou `data-univers=\"auto-moto\"` sur le conteneur et utiliser les variables sémantiques (`--primary`, `--border`, `--ring`, `--border-width`) pour qu'un composant suive son univers.",
-      "**Do** montrer le vrai objet à sa vraie couleur de filament, strié du motif des couches (2 px de trait, 4 px de vide).",
-      "**Do** écrire mesures, prix, quantités et téléphones en Space Mono avec chiffres tabulaires, et séparer le nombre de « DH » ou « mm » par une espace fine insécable.",
-      "**Do** garder une seule action pleine par écran ; l'action secondaire est un contour (accent).",
-      "**Do** jouer la signature d'impression une seule fois par objet, contenu visible par défaut, et la couper sous `prefers-reduced-motion`.",
-      "**Do** écrire tout le texte en français, au vouvoiement, avec des titres courts terminés par un point.",
-      "**Do** garder des cibles tactiles d'au moins 44 px (puces et boutons ronds à 46 px, boutons à 52 px) et des champs à 16 px minimum."
+      "**Do** poser chaque page sur un mur clair : chaux (`#eae3d6`) pour Enfants, l'accueil et la commande, ardoise (`#d9dcdc`) pour Auto & Moto, avec le grain d'enduit fixe.",
+      "**Do** donner à chaque émail une région entière et pleine : le champ de la niche, la bande de l'étagère, une porte.",
+      "**Do** réserver le safran (`#e3a21a`) à l'action et à la buse, et le néon (`#c6ff3d`) au témoin d'état actif d'Auto & Moto.",
+      "**Do** présenter un objet dans une arche, une alvéole khatam ou un losange, jamais dans une vignette rectangulaire nue.",
+      "**Do** afficher l'image fixe d'abord, puis la 3D en différé, seulement si `peutLancerLa3D()` l'autorise ; sinon proposer « Faire tourner en 3D ».",
+      "**Do** étiqueter tout aperçu procédural tant que le rendu final n'est pas publié.",
+      "**Do** montrer chaque surface finie avec `prefers-reduced-motion` et faire attendre hors écran ce qui s'imprime.",
+      "**Do** écrire au vouvoiement, en français, et chaque montant en dirhams avec des chiffres tabulaires (« 1 500 DH »).",
+      "**Do** garder 44 px de cible au moins, un focus visible de 2 px, et des contrastes AA (texte secondaire de l'univers sur son émail : émail 2, cobalt texte, métal)."
     ],
     "donts": [
-      "**Don't** poser de surtitre, de kicker ou de numéro de section au-dessus d'un titre ; seuls les 5 postes de « Comment ça marche » sont numérotés, parce que la séquence est l'information.",
-      "**Don't** utiliser Space Mono pour un titre, une phrase ou une étiquette décorative.",
-      "**Don't** faire entrer un aplat de filament Enfants (rose, soleil, bleu, vert, orange, lilas) dans l'univers Auto & Moto, ni un second accent à côté du néon.",
-      "**Don't** utiliser Baloo 2 ou Pacifico dans l'interface ; elles sont réservées aux lettres choisies par le client.",
-      "**Don't** ajouter d'ombre portée aux cartes, boutons ou panneaux ; l'ombre appartient à la planche et à l'objet posé.",
-      "**Don't** construire une grille de vignettes identiques, un bandeau héros ou un bloc d'avantages à icônes.",
-      "**Don't** afficher de témoignage, de chiffre de ventes, de délai garanti ou de photo inventée."
+      "**Don't** poser une grande surface noire ou presque noire : pas de fond `#0c0e11`, `#15181c` ni `#1e2227`, pas de fond d'arche qui descend au noir. Le noir n'est qu'un trait ou un texte.",
+      "**Don't** utiliser le néon en fond, en bordure, en texte ou en lueur, ni dans l'univers Enfants.",
+      "**Don't** revenir à l'ancien monde pop : fond crème `#fff6dc`, roses, jaunes, oranges et lilas, bordures noires de 2 px, rayons de 24 à 40 px, Space Mono.",
+      "**Don't** arrondir un panneau ou une carte au-delà de 6 px ; la pilule est réservée à ce qu'on actionne.",
+      "**Don't** mettre un surtitre, une étiquette en capitales espacées ou une pastille au-dessus d'un titre.",
+      "**Don't** utiliser d'ombre dure décalée, de lueur colorée ou d'ombre d'un noir neutre sur une surface.",
+      "**Don't** mélanger les émaux en fondus délavés ou en dégradés entre deux émaux ; ils se touchent par un joint de chaux.",
+      "**Don't** montrer un objet embelli, inventé ou recoloré hors des filaments en stock ; une IA peut générer le décor, jamais l'objet.",
+      "**Don't** utiliser d'image stock, de personnage sous licence ni de logo de marque.",
+      "**Don't** charger une police, un script ou un décodeur depuis un CDN : tout est auto-hébergé pour l'export statique.",
+      "**Don't** inventer de chiffre (avis, délais, nombre de commandes, jauges) pour habiller un composant."
     ]
   }
 }

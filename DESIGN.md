@@ -1,119 +1,114 @@
 ---
 name: TIMI
-description: "ThinkIt MakeIt : objets imprimés en 3D au Maroc, deux univers sous une même maison."
+description: "ThinkIt MakeIt : objets imprimés en 3D au Maroc. Le mâalem numérique, un mur de chaux et des régions d'émail."
 colors:
-  papier: "#faf7f0"
-  blanc: "#ffffff"
-  encre: "#141414"
-  encre-douce: "#4a4740"
-  creme: "#fff6dc"
-  creme-fonce: "#f1e6c8"
-  rose: "#ff5da2"
-  rose-ombre: "#c93a7c"
-  soleil: "#ffc93c"
-  soleil-ombre: "#d9a400"
-  bleu: "#3d5afe"
-  bleu-ombre: "#2236b0"
-  vert: "#1fb57a"
-  vert-ombre: "#11845a"
-  orange: "#ff8a3d"
-  lilas: "#b69cff"
-  erreur: "#c62828"
-  nuit: "#0c0e11"
-  surface: "#15181c"
-  surface-2: "#1e2227"
-  trait: "#2a2f35"
-  trait-fort: "#3a4046"
+  chaux: "#eae3d6"
+  chaux-2: "#e1d8c8"
+  chaux-filet: "#c9beac"
+  chaux-trait: "#8c8170"
+  encre: "#1a1915"
+  encre-2: "#544d42"
+  zellige: "#0e5a47"
+  zellige-profond: "#083b2f"
+  cobalt: "#1d3fa6"
+  cobalt-profond: "#132b78"
+  cobalt-texte: "#d3dbf5"
+  email: "#f5f1e8"
+  email-2: "#cfe1d9"
+  safran: "#e3a21a"
+  safran-clair: "#edb03a"
+  safran-fonce: "#c98a0b"
+  ardoise: "#d9dcdc"
+  ardoise-2: "#c9ced1"
+  ardoise-email: "#eef1f2"
+  ardoise-texte: "#4a535a"
+  ardoise-trait: "#6f7a83"
+  nuit: "#1b2f45"
+  nuit-profonde: "#13233a"
+  nuit-claire: "#2a4560"
+  nuit-filet: "#3d5470"
+  petrole: "#1e4652"
+  petrole-profond: "#143540"
+  metal: "#aeb5bb"
+  givre: "#e6ecf1"
   neon: "#c6ff3d"
-  acier: "#9aa3ab"
-  acier-clair: "#b8bec4"
-  acier-fonce: "#6b737b"
-  craie: "#f2f2ee"
-  erreur-nuit: "#ff6b6b"
+  brique: "#b3261e"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 4.75vw, 5.5rem)"
-    fontWeight: 800
-    lineHeight: 0.95
+    fontFamily: "Familjen Grotesk Variable, Familjen Grotesk, Hanken Grotesk Variable, system-ui, sans-serif"
+    fontSize: "clamp(2.9rem, 6.2vw, 5.6rem)"
+    fontWeight: 650
+    lineHeight: 0.94
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "2.5rem"
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.035em"
-  title:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "2.5rem"
-    fontWeight: 800
+    fontFamily: "Familjen Grotesk Variable, Familjen Grotesk, Hanken Grotesk Variable, system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 4.4vw, 4rem)"
+    fontWeight: 650
     lineHeight: 0.98
-    letterSpacing: "-1.5px"
-  title-section:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.5px"
+    letterSpacing: "-0.035em"
+  title-porte:
+    fontFamily: "Familjen Grotesk Variable, Familjen Grotesk, Hanken Grotesk Variable, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 650
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Familjen Grotesk Variable, Familjen Grotesk, Hanken Grotesk Variable, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   body:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.45
-  button:
-    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 700
-    lineHeight: 1.15
+    lineHeight: 1.55
+  body-chapo:
+    fontFamily: "Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(17px, 1.3vw, 19px)"
+    fontWeight: 400
+    lineHeight: 1.55
   label:
-    fontFamily: "Space Mono, ui-monospace, monospace"
-    fontSize: "13px"
+    fontFamily: "Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 600
+    lineHeight: 1.3
+  mention:
+    fontFamily: "Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "13.5px"
     fontWeight: 400
+    lineHeight: 1.4
+  prix:
+    fontFamily: "Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 650
     lineHeight: 1
     fontFeature: "\"tnum\" 1, \"zero\" 1"
-  price:
-    fontFamily: "Space Mono, ui-monospace, monospace"
-    fontSize: "28px"
-    fontWeight: 700
-    lineHeight: 1
-    fontFeature: "\"tnum\" 1, \"zero\" 1"
-  lettre-ronde:
-    fontFamily: "Baloo 2 Variable, Baloo 2, system-ui, sans-serif"
-    fontWeight: 700
-  lettre-attachee:
-    fontFamily: "Pacifico, cursive"
-    fontWeight: 400
 rounded:
-  planche: "6px"
-  etiquette: "10px"
-  champ: "16px"
-  carte: "24px"
-  panneau-mobile: "28px"
-  tiroir: "32px"
-  panneau: "36px"
-  geant: "40px"
+  couche: "2px"
+  porte: "4px"
+  pierre: "6px"
   pilule: "999px"
+  arche: "9999px 9999px 0 0"
 spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "20px"
-  xl: "24px"
-  2xl: "40px"
-  gouttiere-mobile: "16px"
-  gouttiere-desktop: "40px"
+  strie: "6px"
+  cible: "44px"
+  gouttiere: "clamp(16px, 3.4vw, 56px)"
+  section: "clamp(64px, 8vw, 120px)"
+  entete: "72px"
 components:
-  bouton-plein-enfants:
-    backgroundColor: "{colors.encre}"
-    textColor: "{colors.blanc}"
-    typography: "{typography.button}"
+  bouton-safran:
+    backgroundColor: "{colors.safran}"
+    textColor: "{colors.encre}"
     rounded: "{rounded.pilule}"
-    padding: "0 24px"
-    height: "52px"
-  bouton-plein-auto-moto:
-    backgroundColor: "{colors.neon}"
-    textColor: "{colors.nuit}"
-    typography: "{typography.button}"
+    padding: "0 22px 0 24px"
+    height: "54px"
+  bouton-safran-hover:
+    backgroundColor: "{colors.safran-clair}"
+    textColor: "{colors.encre}"
+  bouton-plein:
+    backgroundColor: "{colors.safran}"
+    textColor: "{colors.encre}"
     rounded: "{rounded.pilule}"
     padding: "0 24px"
     height: "52px"
@@ -123,245 +118,268 @@ components:
     rounded: "{rounded.pilule}"
     padding: "0 24px"
     height: "52px"
-  bouton-contour-hover:
-    backgroundColor: "{colors.creme-fonce}"
   bouton-rond:
-    backgroundColor: "{colors.blanc}"
+    backgroundColor: "transparent"
     textColor: "{colors.encre}"
     rounded: "{rounded.pilule}"
     size: "46px"
   puce:
-    backgroundColor: "{colors.blanc}"
+    backgroundColor: "transparent"
     textColor: "{colors.encre}"
     rounded: "{rounded.pilule}"
-    padding: "0 20px"
-    height: "46px"
-  puce-active:
-    backgroundColor: "{colors.encre}"
-    textColor: "{colors.blanc}"
-  puce-auto-moto:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.craie}"
-  puce-auto-moto-active:
-    backgroundColor: "{colors.neon}"
-    textColor: "{colors.nuit}"
+    padding: "0 18px"
+    height: "44px"
+  puce-active-enfants:
+    backgroundColor: "{colors.zellige}"
+    textColor: "{colors.email}"
+  puce-active-auto-moto:
+    backgroundColor: "{colors.nuit}"
+    textColor: "{colors.givre}"
+  pastille-choix:
+    backgroundColor: "transparent"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.pierre}"
+    padding: "8px 16px 8px 14px"
+    height: "48px"
   champ:
-    backgroundColor: "{colors.blanc}"
+    backgroundColor: "{colors.email}"
     textColor: "{colors.encre}"
-    rounded: "{rounded.champ}"
-    padding: "12px 16px"
-    height: "52px"
-  champ-auto-moto:
+    rounded: "{rounded.pierre}"
+    typography: "{typography.body}"
+  email-blanc:
+    backgroundColor: "{colors.email}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.pierre}"
+  porte-zellige:
+    backgroundColor: "{colors.zellige}"
+    textColor: "{colors.email}"
+    rounded: "{rounded.porte}"
+    padding: "20px 22px 18px"
+  porte-cobalt:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.email}"
+    rounded: "{rounded.porte}"
+    padding: "20px 22px 18px"
+  porte-nuit:
     backgroundColor: "{colors.nuit}"
-    textColor: "{colors.craie}"
-  carte-recu:
-    backgroundColor: "{colors.blanc}"
-    textColor: "{colors.encre}"
-    rounded: "{rounded.panneau}"
-    padding: "40px"
-  panneau-univers-enfants:
-    backgroundColor: "{colors.soleil}"
-    textColor: "{colors.encre}"
-    rounded: "{rounded.geant}"
-    padding: "40px"
-  panneau-univers-auto-moto:
+    textColor: "{colors.givre}"
+    rounded: "{rounded.porte}"
+    padding: "20px 22px 18px"
+  niche-champ-zellige:
+    backgroundColor: "{colors.zellige}"
+    textColor: "{colors.email}"
+  niche-champ-nuit:
     backgroundColor: "{colors.nuit}"
-    textColor: "{colors.craie}"
-    rounded: "{rounded.geant}"
-    padding: "40px"
+    textColor: "{colors.givre}"
+  mur-bande-enfants:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.email}"
+  mur-bande-auto-moto:
+    backgroundColor: "{colors.nuit-claire}"
+    textColor: "{colors.givre}"
 ---
 
 # Design System: TIMI
 
 ## Overview
 
-**Creative North Star: "L'atelier qui imprime sous vos yeux"**
+**Creative North Star: "Le mâalem numérique"**
 
-TIMI est une maison, deux ateliers. Le site se construit comme une impression : les objets montent couche après couche, les mesures se tracent, et chaque écran rappelle qu'une idée devient un objet réel. Le système est un **thème double appliqué par l'attribut `data-univers`** : `enfants` (crème, encre, contours de 2 px, aplats de filament saturés) et `auto-moto` (nuit sur grille fine, accent néon unique, langage du dessin coté). Hors univers, l'accueil et les pages neutres reposent sur un papier chaud (`papier`) qui accueille les deux mondes côte à côte. Les variables sémantiques (`--background`, `--primary`, `--border`, `--ring`, `--border-width`…) sont neutres sur `:root` et remappées par l'univers ; un composant placé dans un univers en prend le caractère sans variante dédiée.
+L'imprimante est le mâalem d'aujourd'hui. Là où l'artisan taille le plâtre ligne par ligne et pose le zellige pièce par pièce, TIMI dépose la matière couche par couche. Le site a la tenue d'une maison de design marocaine contemporaine : un mur en enduit de chaux au grain très doux, sur lequel des émaux pleins (vert zellige, cobalt de Fès, bleu nuit) possèdent des régions entières, et un seul safran réservé à l'action. Ce monde remplace entièrement l'ancien monde « pop » des maquettes (fond crème, roses et jaunes, auto et moto noir et néon), qui est abandonné.
 
-La densité est généreuse sur mobile et sur desktop : de grands titres serrés en Bricolage Grotesque très gras, peu d'éléments par vue, des objets posés à leur échelle relative plutôt qu'une grille de vignettes. La vitrine e-commerce standard (bandeau héros, grille de cartes identiques, bloc d'avantages à icônes) est refusée. Le vrai objet, à sa vraie couleur de filament, est toujours le sujet ; l'interface lui sert de décor d'atelier.
+Deux humeurs d'une même maison. **Enfants** : mur de chaux, champs zellige et cobalt, blanc d'émail. **Auto & Moto** : mur d'ardoise claire, émail bleu nuit, métal et lumière froide, le vert acide seulement pour l'état actif. Les deux restent claires (`color-scheme: light`) : la consigne d'Hamza, « pas trop de noir », est une loi du système. Le noir n'est qu'un trait ou un texte.
 
-Le mouvement raconte la fabrication et rien d'autre : une révélation en escalier par `clip-path` (une couche à la fois, la buse en trait au front), un tracé de cotes, un objet qu'on soulève de l'étagère. Tout est visible par défaut, joué une seule fois, et réduit à zéro sous `prefers-reduced-motion`.
+La densité est celle d'une vitrine, pas d'un catalogue : un objet dans une niche en arche, des portes, des alvéoles en étoile. Le vrai objet est toujours le sujet ; tout le reste (arche, alfiz, stries, alvéoles) est l'architecture qui le présente. Le mouvement raconte une seule chose, la fabrication : l'objet s'imprime en couches, puis repose. Le site est pensé d'abord pour un téléphone moyen en 4G : image fixe d'abord, 3D ensuite, et seulement si l'appareil la porte.
 
 **Key Characteristics:**
-- Deux thèmes complets (Enfants, Auto & Moto) et un terrain neutre (papier), commutés par `data-univers` sur un conteneur.
-- Signature « impression couche par couche » et motif des fines lignes de couches (2 px pleins, 4 px vides).
-- Langage coté : mesures réelles en millimètres, Space Mono, traits fins à extrémités.
-- Bricolage Grotesque pour la voix ; Space Mono réservée aux mesures, cotes, comptes et prix.
-- Formes en pilule pour toute action, grands rayons pour les panneaux, contours plutôt qu'ombres.
-- Texte en français, au vouvoiement, avec espaces fines insécables (« 99 DH »).
+- Mur de chaux (Enfants) ou d'ardoise claire (Auto & Moto), avec grain fixe, jamais une surface sombre.
+- Émaux pleins qui possèdent des régions entières : champ de la niche, bande de l'étagère, portes.
+- L'arche en plein cintre dans son alfiz, les alvéoles khatam (étoile à huit branches), les stries au pas de 6 px.
+- Safran pour l'action, et rien d'autre ; néon pour l'état actif d'Auto & Moto, et rien d'autre.
+- Familjen Grotesk serrée pour les titres, Hanken Grotesk pour le texte, chiffres tabulaires pour les prix en DH.
+- Une seule orchestration de mouvement, l'impression couche par couche ; tout est montré fini avec `prefers-reduced-motion`.
 
 ## Colors
 
-Deux palettes complètes qui ne se mélangent jamais dans une même surface, réunies par l'encre et le papier de la maison.
+Une palette de matières : un mur minéral clair, des émaux profonds et saturés qui possèdent des régions, un safran chaud pour l'action.
 
 ### Primary
-- **Encre d'atelier** (`encre`) : couleur d'action de l'univers Enfants et de l'accueil (bouton plein, puce active, contours de 2 px, texte). C'est aussi le trait de buse et le contour des objets dessinés.
-- **Néon filament** (`neon`) : l'unique accent de l'univers Auto & Moto. Bouton plein, puce active, prix sur l'étagère, contours des objets dessinés, focus, liseré de la fiche latérale. Il ne sert jamais de fond de grande région, sauf l'action « Entrer dans l'univers » de l'accueil.
+- **Vert zellige** (`zellige`) : l'émail de l'univers Enfants et la couleur primaire du site. Il possède le champ pleine hauteur de la niche sur l'accueil, la porte « Enfants », les filtres et choix cochés (`--email-fort`), le défilement et le logo. Sa variante **zellige profond** (`zellige-profond`) creuse l'intérieur de l'arche.
+- **Cobalt de Fès** (`cobalt`) : le second émail Enfants. Il possède la bande de l'étagère (aperçu de l'accueil, mur d'alvéoles), la surface de l'atelier sur « Comment ça marche » et la porte « Étagère » d'Enfants. **Cobalt profond** (`cobalt-profond`) remplit le creux des alvéoles ; **cobalt texte** (`cobalt-texte`) est le texte secondaire posé sur le cobalt.
 
 ### Secondary
-- **Soleil** (`soleil`) : la couleur de l'univers Enfants vu de l'extérieur. Il possède le panneau Enfants de l'accueil, la pastille « Univers Enfants » et la sélection de texte sur papier.
-- **Rose bonbon** (`rose`) : soulignés de liens sur papier, flèche du bouton accent, sélection de texte dans l'univers Enfants.
+- **Safran** (`safran`) : l'action, seulement. Bouton « Décrivez votre idée », « Ajouter au panier », « Envoyer la demande », compteur du panier, sélection de texte, buse au front de la couche en cours et barre d'impression du cartel. **Safran clair** (`safran-clair`) au survol ; **safran foncé** (`safran-fonce`) pour l'icône d'état démo du reçu, quand le safran doit se lire sur l'émail blanc.
 
-### Tertiary
-- **Aplats de filament** (`bleu`, `vert`, `orange`, `lilas`, avec `rose` et `soleil`) : réservés aux objets eux-mêmes (lettres du prénom, silhouettes de l'étagère, dessins). Chacun possède sa région entière ; ils ne décorent pas l'interface. `bleu` sert aussi d'anneau de focus et de ligne de métadonnées sur la fiche Enfants.
-- **Ombres de filament** (`rose-ombre`, `soleil-ombre`, `bleu-ombre`, `vert-ombre`) : la face ombrée d'un objet dessiné, pour son volume. `vert-ombre` marque aussi l'état réussi du reçu.
+### Tertiary (Auto & Moto)
+- **Émail bleu nuit** (`nuit`) : l'émail d'Auto & Moto. Il possède le champ de la niche, la porte « Étagère », les filtres et choix cochés. **Nuit profonde** (`nuit-profonde`) remplit le creux des alvéoles et le fond de l'arche ; **nuit claire** (`nuit-claire`) est la bande du mur d'alvéoles ; **nuit filet** (`nuit-filet`) est le cadre de l'alfiz en humeur nuit.
+- **Pétrole** (`petrole`, `petrole-profond`) : déclaré comme seconde alvéole d'Auto & Moto. Aucune surface livrée ne le pose encore ; le premier usage doit rester une région d'émail pleine, comme le bleu nuit.
+- **Métal** (`metal`) et **givre** (`givre`) : le texte secondaire et le texte fort posés sur le bleu nuit. Le métal brossé donne aussi la tablette du seuil en humeur nuit.
+- **Néon** (`neon`) : le témoin de l'état actif d'Auto & Moto (le point de la puce de filtre active, le témoin du choix coché). Jamais une surface, jamais du texte, jamais un trait de bordure.
 
 ### Neutral
-- **Papier** (`papier`) : fond de l'accueil et des pages neutres (404), couleur de thème du navigateur.
-- **Crème** (`creme`) : fond de l'univers Enfants. **Crème foncé** (`creme-fonce`) : survol des contours et des puces, fonds atténués, piste de défilement.
-- **Blanc** (`blanc`) : cartes, champs et puces au repos dans l'univers Enfants.
-- **Encre douce** (`encre-douce`) : texte secondaire sur crème et papier.
-- **Nuit** (`nuit`) : fond de l'univers Auto & Moto, posé sous une grille néon à 8 % au pas de 32 px. Fond des champs et des boutons ronds dans cet univers.
-- **Surface / Surface 2** (`surface`, `surface-2`) : cartes, fiche, puces au repos ; état sélectionné d'une ligne.
-- **Trait / Trait fort** (`trait`, `trait-fort`) : bordures (1 px) et contours de champs de l'univers Auto & Moto.
-- **Acier** (`acier`, `acier-clair`, `acier-fonce`) : texte secondaire, valeurs de cote, traits de cote pointillés.
-- **Craie** (`craie`) : texte principal sur nuit.
-- **Erreur** (`erreur`, `erreur-nuit`) : champ invalide et message d'erreur, une teinte par univers.
+- **Chaux** (`chaux`) : le mur et le fond du document de l'univers Enfants, de l'accueil et du parcours de commande. Également la `theme-color` du navigateur.
+- **Chaux 2** (`chaux-2`) : le fond discret (`--muted`), le survol des éléments du menu et des boutons du sélecteur de mode.
+- **Filet de chaux** (`chaux-filet`) : les filets fins entre lignes d'une liste de définitions sur le mur.
+- **Trait de chaux** (`chaux-trait`) : la bordure porteuse de sens (champs, puces, bouton rond), à 3:1 sur la chaux.
+- **Encre** (`encre`) : le texte et le focus. C'est le seul « noir » du système.
+- **Encre 2** (`encre-2`) : le texte secondaire sur la chaux (chapô, notes).
+- **Blanc d'émail** (`email`) : la surface des feuilles (fiche, panier), des champs, des récapitulatifs et du reçu ; le texte posé sur le zellige et le cobalt. **Émail 2** (`email-2`) est le texte secondaire sur le zellige.
+- **Ardoise** (`ardoise`, `ardoise-2`, `ardoise-email`, `ardoise-texte`, `ardoise-trait`) : les mêmes rôles que la chaux (mur, fond discret, surface, texte secondaire, bordure) pour Auto & Moto.
+- **Brique** (`brique`) : l'erreur (champ invalide, encart d'erreur), lisible sur la chaux et sur l'émail blanc.
 
 ### Named Rules
-**The Un Seul Néon Rule.** Dans l'univers Auto & Moto, `neon` est la seule couleur saturée. Aucun aplat de filament Enfants n'y entre, sauf la couleur réelle d'un objet choisie par le client.
+**The Black-Is-a-Line Rule.** Le noir (l'encre) n'est qu'un trait ou un texte, jamais une grande surface. Les régions sombres sont des émaux colorés (zellige, cobalt, bleu nuit) et même le fond de l'arche « nuit » descend vers un bleu, jamais vers le noir.
 
-**The Aplat Possède Sa Région Rule.** Une couleur de filament Enfants remplit une forme entière (une lettre, un objet, un panneau) ; elle n'est jamais un dégradé, un liseré décoratif ou une teinte de fond diluée.
+**The Owned-Region Rule.** Un émail possède une région entière et pleine (le champ de la niche, la bande de l'étagère, une porte) ; il ne se dilue pas en teintes pâles ni en fondus délavés. Deux émaux qui se touchent sont séparés par un joint de chaux.
 
-**The Univers Ne Se Mélangent Pas Rule.** Une surface appartient à un seul univers. Seul l'accueil montre les deux, côte à côte, chacun dans son propre panneau ; le panier et la demande reprennent l'univers d'où vient le visiteur.
+**The Saffron-Is-Action Rule.** Le safran signale ce qu'on peut faire, et la buse qui imprime. Aucun titre, fond de section ou décoration n'est safran, sauf la goutte d'émail de « Idée », placée sous le mot.
+
+**The Neon-Is-State Rule.** Le vert acide ne marque qu'un état actif dans Auto & Moto, en témoin de 7 à 9 px. Il n'est jamais un fond, une bordure, un texte ni une lueur.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque Variable (avec system-ui)
-**Body Font:** Bricolage Grotesque Variable (avec system-ui)
-**Label/Mono Font:** Space Mono (avec ui-monospace)
-**Configurator Fonts:** Baloo 2 Variable (lettres rondes) et Pacifico (lettres attachées)
+**Display Font:** Familjen Grotesk (variable, auto-hébergée via `@fontsource-variable/familjen-grotesk`, avec repli Hanken Grotesk puis `system-ui`)
+**Body Font:** Hanken Grotesk (variable, auto-hébergée via `@fontsource-variable/hanken-grotesk`, avec repli `system-ui`)
 
-**Character:** Une grotesque expressive, très grasse et serrée, qui parle avec chaleur ; une mono d'atelier qui ne sert qu'à mesurer et à compter. Toutes les polices sont auto-hébergées (@fontsource), sans appel réseau.
+**Character:** une grotesque serrée et légèrement excentrique pour les titres, tenue très serrée (−0,04 em) et interlignage sous 1, contre une grotesque calme et ouverte pour le texte. Aucune police n'est chargée depuis un CDN. Baloo 2 et Pacifico restent importées pour les styles de lettres du futur configurateur (lampe prénom) ; elles n'appartiennent pas à la typographie du site.
 
 ### Hierarchy
-- **Display** (800, 44 px sur mobile jusqu'à 76 px, ou `clamp(4rem, 4.75vw, 5.5rem)` sur l'accueil desktop, interligne 0,95, approche −0,04em) : le titre unique de chaque page, court et ponctué (« Votre idée devient un objet. », « L'étagère. »).
-- **Headline** (800, 40 px jusqu'à 80 px, interligne 0,95, approche −0,035em) : titres des panneaux d'univers et des grands choix (étagère ou sur-mesure).
-- **Title** (800, 40 à 56 px, interligne 0,98, approche −1,5 px) : nom du produit sur la fiche, titre du reçu.
-- **Title section** (800, 20 à 28 px, approche −0,3 à −0,8 px) : titres de section du reçu, de la demande et du panier.
-- **Body** (400, 17 px, 16 px minimum, interligne 1,45 à 1,6) : descriptions, aides. Lignes limitées à 52–62ch. `text-wrap: pretty` sur les paragraphes, `balance` sur les titres.
-- **Button** (700, 17 px, 16 px pour les contours, interligne 1,15) : toutes les actions.
-- **Label** (Space Mono 400 ou 700, 13 px, chiffres tabulaires et zéro barré) : cotes, comptes (« 3 objets »), métadonnées de la fiche, étiquettes du reçu. En casse normale.
-- **Price** (Space Mono 700, 28 px sur la fiche, 14 px sur l'étagère, chiffres tabulaires) : tout montant en DH.
+- **Display** (`display`) : le titre du premier écran (« Votre idée devient un objet. »), des pages univers (légèrement réduit, `clamp(2.7rem, 5.4vw, 5rem)`), de « Comment ça marche », de l'étagère et de la 404. Sur mobile étroit, `clamp(2.3rem, 11.2vw, 3.1rem)`.
+- **Headline** (`headline`) : les titres de section (étagère, sur-mesure), bornés à 14 ch. Le titre de fiche descend à `clamp(2.1rem, 4.2vw, 3.2rem)`, le reçu à `clamp(2.2rem, 5vw, 3.4rem)`.
+- **Title de porte** (`title-porte`) : le nom d'une porte d'univers (22 px sous 560 px).
+- **Title** (`title`) : les noms d'objets dans le cartel et les alvéoles, les termes d'une liste de définitions, les noms de postes de l'atelier (20 px). Toujours en Familjen Grotesk.
+- **Body** (`body`) : le texte courant, 17 px, interligne 1,55. Descriptions bornées à 60 ch, chapôs à 46-52 ch. Les champs de formulaire sont à 17 px (au-dessus de 16 px, pas de zoom iOS).
+- **Chapô** (`body-chapo`) : l'introduction sous un titre, en encre 2 (ou texte secondaire de l'univers).
+- **Label** (`label`) : étiquettes de champ, légendes de groupes de choix, titres d'options. Graisse 600, jamais en capitales.
+- **Mention** (`mention`) : mentions d'aperçu, notes de bas de liste, unités. 13,5 à 14,5 px.
+- **Prix** (`prix`) : prix de fiche ; partout ailleurs (cartel, alvéoles, totaux), les prix sont en graisse 650 et en chiffres tabulaires, au format « 1 500 DH » (espace fine insécable).
 
 ### Named Rules
-**The Mono Mesure Rule.** Space Mono est réservée à ce qui se mesure ou se compte : millimètres, prix, quantités, téléphone, dates du reçu. Elle ne porte jamais un titre, une phrase ou une étiquette décorative.
+**The No-Kicker Rule.** Aucun surtitre, aucune étiquette en capitales espacées au-dessus d'un titre. Un état se dit dans une note sous le titre (comme l'état du reçu), jamais dans une pastille au-dessus du H1.
 
-**The Lettres Du Configurateur Rule.** Baloo 2 et Pacifico sont des styles de lettres que le client choisit pour son objet (configurateur de prénom). Elles n'entrent jamais dans l'interface elle-même. Les fichiers sont chargés seulement quand un texte les utilise.
-
-**The Titre Ponctué Rule.** Les titres de page sont des phrases ou des noms courts terminés par un point, très gras et serrés. Rien ne se pose au-dessus d'eux.
+**The Tabular-Price Rule.** Prix, quantités, cotes et numéros de poste sont en chiffres tabulaires (`font-variant-numeric: tabular-nums`), et tout montant s'écrit en dirhams, « DH ».
 
 ## Layout
 
-Mobile d'abord, à 390 px. Gouttière de 16 px sur mobile, 40 px sur desktop ; conteneur de 1360 px pour les étagères et les en-têtes, 860 px pour le reçu et la demande, 1000 px pour la fiche latérale, 460 px pour le tiroir du panier. Le rythme suit une base de 4 px (espacements courants 8, 12, 16, 20, 24 et 40 px), avec de grands écarts verticaux entre les rangées de l'étagère (44 px, 56 px puis 64 px).
+Mobile d'abord. Le système repose sur une gouttière fluide (`gouttiere`) appliquée par l'en-tête, les sections et le pied de page, et sur des régions d'émail qui débordent de cette gouttière jusqu'aux bords de l'écran (marges négatives de la valeur de la gouttière).
 
-Points de rupture : 640 px (tiroir latéral), 768 px (3 colonnes d'étagère), 1024 px (4 colonnes, fiche latérale, accueil en deux panneaux côte à côte).
-
-L'accueil empile deux panneaux d'environ 40 svh sur mobile, Enfants d'abord, puis les place côte à côte sur desktop. L'étagère pose les objets en rangées continues : le nombre de colonnes vaut le plus petit entre le nombre d'objets et la capacité du point de rupture (2, 3, 4), la dernière rangée incomplète est centrée sur sa propre planche, plus courte. Les objets ont une hauteur proportionnelle à leur taille réelle, calés sur la planche dans un socle de 150, 190 puis 220 px.
-
-Les filtres sont une rangée de puces défilant horizontalement sur mobile et qui passe à la ligne sur desktop. Les actions principales de la fiche se collent en bas de l'écran sur mobile, au-dessus de la zone sûre.
+- **Premier écran (accueil, univers, comment ça marche)** : sur grand écran, une grille de deux colonnes, le mur à gauche (titre, chapô, actions, portes, seuil) et à droite un champ d'émail pleine hauteur (`minmax(540px, 46vw)`) qui porte la niche et son cartel. Hauteur minimale `max(740px, 100svh - 72px)`. Le seuil d'émail blanc traverse le mur jusqu'à la niche. Sous 1080 px, une seule colonne : titre, niche pleine largeur, portes côte à côte, action, chapô.
+- **En-tête** : 72 px (64 px sous 560 px). Navigation en ligne au-dessus de 1080 px, bouton « Menu » en pilule et panneau d'émail blanc en dessous.
+- **Sections** : rythme vertical `section` (environ 64 à 120 px). La bande de l'étagère et l'atelier sont des régions d'émail pleine largeur.
+- **Mur d'alvéoles** : 2 colonnes sous 700 px, 3 de 700 à 1079 px, puis 1 à 4 colonnes de 420 px au plus, centrées, selon le nombre d'objets, sans case vide. Écart horizontal 14, 28 puis 40 px ; écart vertical 30, 44 puis 56 px.
+- **Feuilles** : la fiche s'ouvre en feuille plein écran sur mobile, en panneau latéral de `min(1080px, 96vw)` à partir de 1024 px ; le tiroir du panier en panneau de 460 px à partir de 640 px. Sur mobile, la barre d'action de la fiche reste collée en bas.
+- **Parcours de commande** : la lecture est bornée à 1180 px, alignée sur la gouttière de l'en-tête.
+- **Points de rupture observés** : 560, 640, 700, 900, 1024, 1080 px.
+- **Cibles tactiles** : 44 px au moins (puces, liens d'action, quantité), 46 px pour le bouton rond, 52 à 54 px pour les boutons d'action.
 
 ## Elevation & Depth
 
-Système plat, structuré par contours : la profondeur vient de la bordure (2 px d'encre en Enfants, 1 px de trait en Auto & Moto) et du changement de surface, pas de l'ombre. L'ombre n'existe que là où l'atelier en aurait une physiquement : sous une planche et sous un objet posé. Les feuilles et tiroirs se séparent de la page par un voile, pas par une ombre portée.
+Hybride, et toujours chaud. Les régions d'émail sont plates ; la profondeur vient de la matière (grain de l'enduit, glaçure de l'émail, stries) et de trois gestes précis : le creux de l'arche (ombres internes), le seuil d'émail blanc qui avance (dégradé et ombre portée courte), et des ombres portées douces teintées de brun (`rgb(40 30 10)` ou `rgb(120 80 0)` sous le safran), jamais d'un noir neutre. L'objet seul porte une ombre portée neutre (`drop-shadow`) pour se poser dans sa niche ou son alvéole.
 
 ### Shadow Vocabulary
-- **Ombre de planche Enfants** (`box-shadow: 0 18px 24px -14px rgb(0 0 0 / 0.35)`) : sous chaque planche crème.
-- **Lueur de planche Auto & Moto** (`box-shadow: 0 18px 26px -14px rgb(198 255 61 / 0.18)`) : sous chaque planche d'acier.
-- **Ombre de contact** (`radial-gradient(closest-side, rgb(0 0 0 / 0.28), transparent)`, néon à 22 % en Auto & Moto) : l'ellipse sous un objet ; elle s'élargit et s'adoucit quand on le soulève.
-- **Anneau de nuance** (`box-shadow: 0 0 0 3px <fond>, 0 0 0 6px #141414`, ou `0 0 0 5px #c6ff3d` en Auto & Moto) : nuance de filament sélectionnée sur la fiche.
-- **Halo de focus de champ** (`box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent)`).
-- **Voile** (`rgb(20 20 20 / 0.45)`, `rgb(0 0 0 / 0.65)` en Auto & Moto) : derrière la fiche et le panier.
+- **Bouton safran** (`0 1px 0 rgb(255 255 255 / 0.4) inset, 0 8px 18px -10px rgb(120 80 0 / 0.7)`) : relief d'émail de l'action ; s'allonge au survol (`0 14px 24px -12px`).
+- **Porte** (`0 1px 1px rgb(40 30 10 / 0.1), 0 10px 24px -16px rgb(40 30 10 / 0.5)`) : la porte se détache du mur ; au survol, elle monte de 3 px et l'ombre s'allonge (`0 22px 34px -18px rgb(40 30 10 / 0.6)`).
+- **Émail blanc** (`inset 0 1px 0 rgb(255 255 255 / 0.6), 0 22px 40px -34px rgb(40 30 10 / 0.5)`) : récapitulatif, reçu, états vides.
+- **Panneau de menu** (`0 18px 34px -18px rgb(40 30 10 / 0.45)`) : le menu mobile.
+- **Creux de l'arche** (`inset 0 18px 30px -8px rgb(0 0 0 / 0.42)` et ombres latérales internes) : la niche est creusée dans le mur.
+- **Objet posé** (`drop-shadow(0 18px 18px rgb(0 0 0 / 0.28))` dans la niche, `0 12px 12px` dans les alvéoles, `0 6px 6px` en vignette).
 
 ### Named Rules
-**The Ombre Physique Rule.** Une ombre se justifie par un objet posé sur une planche. Cartes, boutons et panneaux restent plats ; leur relief est leur contour.
+**The Warm-Shadow Rule.** Une ombre de surface est brune et diffuse, avec un décalage négatif (spread) qui la garde sous l'élément. Aucune ombre dure décalée, aucune lueur colorée.
 
 ## Shapes
 
-Toute action est une pilule (999 px) : boutons pleins, contours, puces, boutons ronds de 46 px. Les conteneurs prennent de grands rayons qui grandissent avec l'écran : 16 px pour un champ, 24 px pour une carte ou un bloc du reçu, 28 px pour un panneau sur mobile, 36 à 40 px sur desktop ; feuille et tiroir n'arrondissent que leur bord intérieur (36 px et 32 px). Les petites étiquettes mono du reçu prennent 10 px, les extrémités de planche 6 px.
+La pierre est taillée, pas arrondie. Les panneaux, champs, choix et cartes ont un angle de 6 px (`pierre`) ; les portes 4 px (`porte`) ; les couches du suivi de commande 2 px (`couche`). La pilule (`pilule`) est réservée à ce qu'on actionne : boutons, puces de filtre, bouton rond, sélecteur de mode, quantité, compteur.
 
-Les bordures portent l'univers : `--border-width` vaut 2 px en Enfants et sur l'accueil, 1 px en Auto & Moto. Les objets dessinés ont un contour d'encre épais et arrondi (3 à 4 px) en Enfants, un contour néon de 2,5 px en Auto & Moto.
+Trois formes signatures portent le monde :
 
-**Le motif des lignes de couches** : un dégradé répété de 2 px de trait et 4 px de vide (`--couches-trait`, noir à 12 % sur clair, blanc à 6 % sur nuit), ou le motif SVG équivalent de 6 px, strie l'intérieur de chaque objet. Il rappelle la couche d'impression ; il appartient aux objets et aux panneaux de démonstration, pas au fond des pages.
+- **L'arche dans son alfiz.** Une arche en plein cintre (`arche`), cernée d'un filet d'émail décalé de 8 px, posée dans un cadre rectangulaire (l'alfiz) à double filet dont les écoinçons sont striés au pas de 6 px. L'arche est le creux où l'objet s'imprime ; un seuil d'émail blanc (métal brossé en humeur nuit) la ferme en bas. On la retrouve sur l'accueil, les pages univers, « Comment ça marche », la fiche et la 404.
+- **L'alvéole khatam.** L'étoile à huit branches (deux carrés croisés, `components/timi/Khatam.tsx`) est la topologie du monde : alvéoles de l'étagère en alternance avec des carrés tournés (losanges) reliés par de petits losanges filetés, postes de l'atelier, vignettes du panier et du reçu, états vides, marque des portes (débordant du coin haut droit, à 20 % d'opacité) et logo (khatam dont la moitié basse est imprimée).
+- **Les stries.** Un même pas de 6 px (1 px de trait, 5 px de vide) dit à la fois le plâtre taillé et les couches d'impression : écoinçons de l'alfiz, « objet. » strié du titre et son prolongement jusqu'à l'alfiz, filet du pied de page, bord du reçu, bande d'émail de l'étagère, couches levées d'une porte active. Les alvéoles en portent une version plus fine (5 px).
 
-**La grille fine** : deux réseaux de lignes de 1 px en néon à 8 %, au pas de 32 px, sur le fond nuit de l'univers Auto & Moto et sur son panneau d'accueil.
+**The Stone-Cut Rule.** Un panneau ou une carte ne dépasse jamais 6 px d'angle ; seules l'arche et les pilules sont rondes.
 
 ## Components
 
 ### Buttons
-Tactiles, francs, toujours en pilule.
-- **Shape:** pilule (999 px), hauteur minimale de 52 px (48 à 56 px sur l'accueil), marge horizontale de 24 px.
-- **Plein :** `--primary` de l'univers (encre sur crème ou papier, néon sur nuit), texte en `--primary-foreground`. Une seule action pleine par écran ou par fiche.
-- **Hover / Active :** le fond se mélange à 14 % avec le fond de page en 160 ms ease-out ; pression à 98 %. Désactivé à 55 % d'opacité.
-- **Contour :** bordure à l'épaisseur de l'univers en `--input`, fond transparent, survol en `--muted`.
-- **Accent (action secondaire de la fiche) :** contour d'encre de 2 px avec flèche rose en Enfants, contour néon de 1 px et texte néon en Auto & Moto. Jamais un second aplat.
-- **Rond :** 46 px, fond carte (nuit en Auto & Moto), pour fermer et pour le panier.
-- **Focus :** contour de 3 px à la couleur `--ring` (bleu en Enfants, néon en Auto & Moto), décalé de 3 px. Sur un panneau néon posé sur papier, l'anneau passe à l'encre pour rester visible.
+Tactiles et chauds : une pilule d'émail safran qui se soulève d'un pixel.
+- **Shape :** pilule (`pilule`).
+- **Action safran** (`bouton-safran`, `bouton-plein`) : safran, texte encre, graisse 650 à 16,5 px, hauteur 52 à 54 px, flèche SVG de 18 px à droite. Au survol, safran clair, montée de 1 px, ombre allongée, flèche qui avance de 3 px. À l'appui, `scale(0.98)`. Désactivé : opacité 0,6 et curseur de progression.
+- **Contour** (`bouton-contour`) : transparent, filet d'encre à 55 %, texte encre en graisse 600 ; au survol, filet plein et voile d'encre à 5 %.
+- **Rond** (`bouton-rond`) : 46 px, filet de bordure de l'univers, transparent ; panier, fermer.
+- **Lien d'action** (`lien-trait`) : texte souligné à 6 px de la ligne, soulignement à 45 % qui se fonce au survol. Hauteur 44 px.
+- **Bouton de niche** (`bouton-niche`) : pilule à filet d'émail blanc sur le champ d'émail, « Faire tourner en 3D ».
+- **Focus :** contour de 2 px à la couleur de l'anneau de l'univers (encre), décalé de 3 px ; blanc d'émail sur une région d'émail.
 
 ### Chips
-- **Style :** puces de filtre en pilule de 46 px, contour d'encre de 2 px sur blanc (Enfants) ou contour de 1 px `trait-fort` sur `surface` (Auto & Moto), 600 à 15 px. Le compte associé est en Space Mono 13 px à 70 %.
-- **State :** sélectionnée = aplat `--primary` (encre ou néon) via `aria-pressed`. Survol : crème foncé, ou contour acier foncé.
+- **Style** (`puce`) : pilule de 44 px, filet de bordure de l'univers, transparente, texte en graisse 550. Au survol, voile d'encre à 6 %.
+- **État actif** : la puce prend l'émail fort de l'univers (zellige pour Enfants, bleu nuit pour Auto & Moto) et gagne un témoin rond de 7 px à gauche, safran pour Enfants, néon pour Auto & Moto. Sur mobile, la rangée de filtres défile à l'horizontale jusqu'aux bords.
 
 ### Cards / Containers
-- **Corner Style :** 24 px pour les blocs, 28 px puis 36 px pour la carte du reçu.
-- **Background :** blanc en Enfants, `surface` en Auto & Moto ; blocs internes en `--muted` (nuit en Auto & Moto).
-- **Shadow Strategy :** aucune (voir Elevation & Depth).
-- **Border :** `--border-width` en `--border`.
-- **Internal Padding :** 20 px sur mobile, 40 px sur desktop.
+- **Émail blanc** (`email-blanc`) : surface d'émail (`--card`), filet léger, angle de 6 px, ombre « Émail blanc ». Récapitulatif de commande, reçu, états vides.
+- **Feuille** : `<dialog>` modal, fond d'émail, voile d'encre à 42 % (bleu nuit à 45 % pour Auto & Moto). Monte de bas en haut en 480 ms sur mobile, glisse de côté en 420 ms sur grand écran, sort en 180 ms.
+- **Choix** (`pastille-choix`) : case de 48 px, angle de 6 px, filet de bordure ; cochée, elle prend l'émail fort et son témoin s'allume.
+- **Nuance de filament** (`nuance`) : rond de la vraie couleur de filament ; choisi, un anneau d'émail de 3 px puis un anneau d'encre de 1,5 px.
 
 ### Inputs / Fields
-- **Style :** 52 px de haut, rayon de 16 px, bordure à l'épaisseur de l'univers en `--input`, fond carte (nuit en Auto & Moto), texte à 17 px pour éviter le zoom d'iOS, placeholder en `--muted-foreground`.
-- **Focus :** la bordure prend `--ring` et un halo à 35 % de 3 px ; le curseur de saisie est à la couleur `--ring`.
-- **Error :** bordure et liseré de 1 px en `--destructive`, message en clair sous le champ.
+- **Style** (`champ`) : fond d'émail, filet de 1 px (`--input`), angle de 6 px, texte à 17 px, caret à l'émail fort.
+- **Focus :** filet d'encre et halo de 3 px de l'émail fort à 30 %.
+- **Erreur :** filet et liseré brique, message en brique graisse 600 sous le champ ; encart d'erreur en tête de formulaire, filet brique sur émail teinté à 6 %.
+- **Consentement** : case de 6 px d'angle ; cochée, fond légèrement teinté de l'émail fort et case à l'émail fort.
 
 ### Navigation
-- **En-tête d'univers :** logo TIMI, pastille de l'univers (soleil ou néon), puis à droite un bouton contour « Retour » (réduit à un rond de 46 px avec flèche sur mobile) et le bouton rond du panier avec son compteur.
-- **Accueil :** logo et signature « ThinkIt MakeIt » en encre douce, lien « Comment ça marche » souligné de rose (épaisseur 2 px, décalage 0,22em), qui passe à l'encre au survol.
-- **Bandeau de réassurance :** pilule bordée en pied de page, trois engagements réels séparés par de courts tirets à 35 %.
+- **En-tête** : logo à gauche, liens Hanken 500 à 15,5 px, soulignement de 1 px qui se trace de gauche à droite au survol et reste pour la page courante. Panier en bouton rond avec compteur safran.
+- **Mobile** : bouton « Menu » en pilule de 46 px ; panneau d'émail blanc de 232 px au moins, liens de 48 px, page courante sur chaux 2.
+- **Pied de page** : filet de plâtre strié de 13 px en tête, liens de 44 px.
 
-### Étagère et planche (signature)
-Une vraie étagère d'atelier. Les objets sont posés à leur échelle relative sur une planche continue : crème dégradée vers crème foncé, bordée de 2 px d'encre dessus et dessous, extrémités arrondies à 6 px (Enfants) ; acier sombre dégradé avec un fil clair au-dessus (Auto & Moto). Sous chaque objet, le nom en 700 (souligné au survol) et le prix en Space Mono.
+### Signature : la niche et son cartel
+Le champ d'émail (zellige ou nuit) porte l'alfiz, l'arche et l'objet. L'image fixe s'affiche d'abord (LCP) ; elle s'imprime au chargement par un découpage en 56 couches avec la buse safran au front. La 3D (react-three-fiber) prend ensuite sa place, en différé. Sous l'arche, le cartel : nom en Familjen 600 (animé lettre par lettre), prix tabulaire, pastilles de couleurs de filament, barre d'impression safran et lignes de progression (une couche par objet) qui avancent seules et s'arrêtent au survol, au focus ou hors écran. Au survol ou au focus d'une porte, une bulle d'émail se répand depuis la porte, la niche change d'objet et d'émail, puis réimprime.
 
-**Prendre un objet :** au survol, au focus ou au toucher, l'objet se soulève de 14 px et pivote de −3°, son ombre de contact s'élargit de 30 % et s'adoucit (420 ms, `cubic-bezier(0.16, 1, 0.3, 1)`). À l'ouverture, une transition de vue fait passer l'objet de la planche à la fiche (520 ms), en amélioration progressive.
+### Signature : les portes d'univers
+Deux portes d'émail côte à côte sur le seuil (`porte-zellige`, `porte-cobalt`, `porte-nuit`) : nom en `title-porte`, description, pied avec action et flèche. Un khatam fileté déborde du coin haut droit. La porte active (son objet est dans la niche) garde ses couches levées : des stries d'émail qui montent au survol en 24 pas.
 
-### Cotes (signature)
-Le langage du dessin technique. Sur l'étagère, un trait fin de 1 px à extrémités (encre à 55 %, ou acier foncé) et la mesure en Space Mono 11 px (« 100 mm ») suivent l'axe qui fixe la taille de l'objet. Sur la fiche Auto & Moto et l'accueil, les cotes sont pointillées en acier foncé avec des valeurs à une décimale (« 95.0 ») en Space Mono 13 px acier clair, et se tracent après l'objet.
+### Signature : le mur d'alvéoles
+Une bande d'émail pleine largeur (cobalt pour Enfants, nuit claire pour Auto & Moto) striée au pas de 6 px, où les alvéoles khatam et losange sont creusées en frise. À l'arrivée, chaque alvéole se remplit en strates (20 pas), puis l'objet s'imprime (40 pas) avec la buse safran, en cascade de 140 ms. Une mention « Aperçus 3D, rendus finaux à venir » coiffe la bande tant que les objets sont des aperçus. À l'ouverture de la fiche, l'objet passe de l'alvéole à la niche par une transition de vue (560 ms).
 
-### Fiche produit
-Feuille `<dialog>` qui monte en plein écran sur mobile (480 ms) et glisse depuis la droite sur desktop (1000 px, bord intérieur arrondi à 36 px, liseré néon en Auto & Moto). Grand visuel de l'objet à gauche, puis nom (Title), métadonnées en Space Mono 13 px (bleu ou néon), prix en Space Mono 28 px, description, choix du matériau en cartes bordées, nuances de filament en pastilles rondes avec anneau, quantité et « Ajouter au panier » en bouton plein, puis l'action accent WhatsApp.
+### Mouvement
+Une seule courbe de sortie (`cubic-bezier(0.16, 1, 0.3, 1)`) pour les transitions d'état ; les révélations d'impression sont en marches (`steps()`), une couche à la fois. Un ressort (`cubic-bezier(0.34, 1.4, 0.64, 1)`) seulement pour l'entrée de l'image dans la niche. Ce qui est sous la ligne de flottaison attend d'être vu. Avec `prefers-reduced-motion`, une règle globale ramène animations et transitions à 0,01 ms, et chaque surface est montrée finie : objet entier, alvéoles remplies, lignes de progression pleines, buse masquée, émaux en fusion immobiles, 3D tenue dans sa pose.
 
-### Panier
-Tiroir `<dialog>` plein écran sur mobile, latéral de 460 px dès 640 px. En-tête bordé avec le titre et le nombre d'articles en Space Mono, liste des lignes, pied bordé avec sous-total, livraison et total en Space Mono alignés à droite. État vide : pastille ronde (soleil ou surface 2), une phrase, deux liens contour vers les étagères.
+### 3D et aperçus
+- **Garde WebGL** (`lib/webgl.ts`) : la 3D ne se lance d'elle-même que si WebGL est présent, que le visiteur n'a pas demandé l'économie de données et que le rendu n'est pas logiciel (SwiftShader, llvmpipe…). Sinon, l'image fixe reste et le bouton « Faire tourner en 3D » la lance à la demande. Le filament qui suit le curseur obéit à la même garde.
+- **Poses** (`lib/poses3d.ts`) : les objets qui ne se lisent que sous un angle sont tenus dans leur pose (fusée de face, lune presque de face) sur un plateau immobile ; les autres tournent lentement depuis le trois-quarts.
+- **Stries de couches** (`lib/couches3d.ts`) : le matériau porte des sillons horizontaux au pas réel de 0,2 mm, relevé pour qu'une strie mesure au moins environ 3 px à l'écran (anti-moiré).
+- **Aperçus procéduraux étiquetés** : tant que les rendus Blender et les GLB des fichiers d'impression ne sont pas publiés, chaque objet est un aperçu procédural, toujours étiqueté (« Aperçu 3D, rendu final à venir » dans la niche, « Aperçus 3D, rendus finaux à venir » sur le mur, « Vignettes : aperçus 3D, rendus finaux à venir » dans le panier et le reçu).
 
-### Formulaire de demande
-Une colonne de 860 px : récapitulatif puis coordonnées (nom, WhatsApp, ville, adresse), champs du système, consentement explicite, envoi en bouton plein. Les erreurs se signalent sur le champ et dans un message ; le repli WhatsApp reste toujours proposé.
-
-### Reçu
-Carte unique bordée (28 px puis 36 px), statut avec icône, titre en Title, étiquettes en Space Mono dans des pastilles de 10 px, suivi en 5 étapes (étapes sautées barrées), objets dans un bloc bordé, livraison et contact en blocs atténués, montants en Space Mono.
-
-### Impression couche par couche (signature)
-L'objet se construit sous les yeux. En mode « couches », une révélation de bas en haut par `clip-path` avance d'une couche à la fois (28 couches par défaut, en escalier calculé par `linear()`, avec un ralenti exponentiel en fin d'impression) pendant 1600 ms, un trait de buse de 2 px au front, qui s'efface en 240 ms. En mode « trace », les contours se dessinent (`stroke-dashoffset`, décalage de 140 ms par tracé) puis les cotes apparaissent en 480 ms. L'objet est visible par défaut ; hors écran, il attend d'être vu à 35 % ; il ne joue qu'une fois.
-
-### Mouvement et réduction
-Les transitions d'état durent 160 ms ease-out ; les entrées utilisent `cubic-bezier(0.16, 1, 0.3, 1)` (320 à 520 ms), les sorties `cubic-bezier(0.4, 0, 1, 1)` en 180 ms. Sous `prefers-reduced-motion: reduce`, toutes les animations et transitions tombent à 0,01 ms, l'impression montre l'objet entier sans buse, et l'objet de l'étagère ne se soulève plus.
+### Composants 21st.dev adaptés
+Chaque fichier garde en tête la mention « Adapté de <nom> (21st.dev) ». On garde la mécanique, pas les habits : ni fond noir, ni néon, ni image stock, ni chiffre inventé, ni script de CDN.
+- **Bascule d'univers** (`components/ui/bascule-univers.tsx`, d'après Spatial Product Showcase) : les portes ; l'indicateur actif est la porte elle-même.
+- **Lignes de progression** (`components/ui/lignes-progression.tsx`, d'après Lumina Interactive List) : une couche par objet de la niche ; la bulle d'émail et le titre lettre par lettre vivent dans la niche.
+- **Mosaïque d'alvéoles** (`components/ui/mosaique-alveoles.tsx`, d'après Ultra Quality Showcase Grid) : l'aperçu de l'étagère de l'accueil, une grande alvéole sur 2 × 2 et une bascule en `rotateX` au défilement.
+- **Émaux en fusion** (`components/ui/emaux-fusion.tsx`, d'après Animated Blobs) : trois émaux pleins (zellige, cobalt, safran) séparés par un joint de chaux de 4 px, derrière le mot « Idée » ; usage unique, ne tourne qu'à l'écran.
+- **Filament qui suit le curseur** (`components/ui/filament-curseur.tsx`, d'après Neon Flow) : trois tubes mats aux couleurs des bobines en stock, sur ordinateur seulement, chargé en différé ; un clic change de bobine.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** poser `data-univers="enfants"` ou `data-univers="auto-moto"` sur le conteneur et utiliser les variables sémantiques (`--primary`, `--border`, `--ring`, `--border-width`) pour qu'un composant suive son univers.
-- **Do** montrer le vrai objet à sa vraie couleur de filament, strié du motif des couches (2 px de trait, 4 px de vide).
-- **Do** écrire mesures, prix, quantités et téléphones en Space Mono avec chiffres tabulaires, et séparer le nombre de « DH » ou « mm » par une espace fine insécable.
-- **Do** garder une seule action pleine par écran ; l'action secondaire est un contour (accent).
-- **Do** jouer la signature d'impression une seule fois par objet, contenu visible par défaut, et la couper sous `prefers-reduced-motion`.
-- **Do** écrire tout le texte en français, au vouvoiement, avec des titres courts terminés par un point.
-- **Do** garder des cibles tactiles d'au moins 44 px (puces et boutons ronds à 46 px, boutons à 52 px) et des champs à 16 px minimum.
+- **Do** poser chaque page sur un mur clair : chaux (`#eae3d6`) pour Enfants, l'accueil et la commande, ardoise (`#d9dcdc`) pour Auto & Moto, avec le grain d'enduit fixe.
+- **Do** donner à chaque émail une région entière et pleine : le champ de la niche, la bande de l'étagère, une porte.
+- **Do** réserver le safran (`#e3a21a`) à l'action et à la buse, et le néon (`#c6ff3d`) au témoin d'état actif d'Auto & Moto.
+- **Do** présenter un objet dans une arche, une alvéole khatam ou un losange, jamais dans une vignette rectangulaire nue.
+- **Do** afficher l'image fixe d'abord, puis la 3D en différé, seulement si `peutLancerLa3D()` l'autorise ; sinon proposer « Faire tourner en 3D ».
+- **Do** étiqueter tout aperçu procédural tant que le rendu final n'est pas publié.
+- **Do** montrer chaque surface finie avec `prefers-reduced-motion` et faire attendre hors écran ce qui s'imprime.
+- **Do** écrire au vouvoiement, en français, et chaque montant en dirhams avec des chiffres tabulaires (« 1 500 DH »).
+- **Do** garder 44 px de cible au moins, un focus visible de 2 px, et des contrastes AA (texte secondaire de l'univers sur son émail : émail 2, cobalt texte, métal).
 
 ### Don't:
-- **Don't** poser de surtitre, de kicker ou de numéro de section au-dessus d'un titre ; seuls les 5 postes de « Comment ça marche » sont numérotés, parce que la séquence est l'information.
-- **Don't** utiliser Space Mono pour un titre, une phrase ou une étiquette décorative.
-- **Don't** faire entrer un aplat de filament Enfants (rose, soleil, bleu, vert, orange, lilas) dans l'univers Auto & Moto, ni un second accent à côté du néon.
-- **Don't** utiliser Baloo 2 ou Pacifico dans l'interface ; elles sont réservées aux lettres choisies par le client.
-- **Don't** ajouter d'ombre portée aux cartes, boutons ou panneaux ; l'ombre appartient à la planche et à l'objet posé.
-- **Don't** construire une grille de vignettes identiques, un bandeau héros ou un bloc d'avantages à icônes.
-- **Don't** afficher de témoignage, de chiffre de ventes, de délai garanti ou de photo inventée.
+- **Don't** poser une grande surface noire ou presque noire : pas de fond `#0c0e11`, `#15181c` ni `#1e2227`, pas de fond d'arche qui descend au noir. Le noir n'est qu'un trait ou un texte.
+- **Don't** utiliser le néon en fond, en bordure, en texte ou en lueur, ni dans l'univers Enfants.
+- **Don't** revenir à l'ancien monde pop : fond crème `#fff6dc`, roses, jaunes, oranges et lilas, bordures noires de 2 px, rayons de 24 à 40 px, Space Mono.
+- **Don't** arrondir un panneau ou une carte au-delà de 6 px ; la pilule est réservée à ce qu'on actionne.
+- **Don't** mettre un surtitre, une étiquette en capitales espacées ou une pastille au-dessus d'un titre.
+- **Don't** utiliser d'ombre dure décalée, de lueur colorée ou d'ombre d'un noir neutre sur une surface.
+- **Don't** mélanger les émaux en fondus délavés ou en dégradés entre deux émaux ; ils se touchent par un joint de chaux.
+- **Don't** montrer un objet embelli, inventé ou recoloré hors des filaments en stock ; une IA peut générer le décor, jamais l'objet.
+- **Don't** utiliser d'image stock, de personnage sous licence ni de logo de marque.
+- **Don't** charger une police, un script ou un décodeur depuis un CDN : tout est auto-hébergé pour l'export statique.
+- **Don't** inventer de chiffre (avis, délais, nombre de commandes, jauges) pour habiller un composant.
