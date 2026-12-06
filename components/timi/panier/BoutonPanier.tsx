@@ -17,13 +17,13 @@ export function BoutonPanier({ univers }: { univers?: Univers }) {
       data-testid="bouton-panier"
       className="bouton-rond relative"
     >
-      <ShoppingBag aria-hidden="true" className="size-5" strokeWidth={2.25} />
+      <ShoppingBag aria-hidden="true" className="size-5" strokeWidth={1.75} />
       {n > 0 && (
         <span
           key={n}
           aria-hidden="true"
           data-testid="compteur-panier"
-          className="compteur absolute -top-1.5 -right-1.5 grid h-[22px] min-w-[22px] place-items-center rounded-full border-2 border-encre bg-rose px-1 text-xs font-bold text-encre tabular-nums auto-moto:border-0 auto-moto:bg-neon auto-moto:text-nuit"
+          className="compteur"
         >
           {n}
         </span>

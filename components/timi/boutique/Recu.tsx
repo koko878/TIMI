@@ -7,7 +7,7 @@ import { CLE_DERNIERE_DEMANDE, demandeSchema, lienWhatsApp, messageWhatsApp } fr
 import { formatPrix } from "@/lib/format";
 import { totaux } from "@/lib/panier";
 import { universSchema } from "@/lib/schemas/produit";
-import { cn } from "@/lib/utils";
+import { Khatam } from "../Khatam";
 import { universDesLignes } from "../panier/FournisseurPanier";
 import { CadreBoutique } from "./CadreBoutique";
 import { LigneArticle } from "./LigneArticle";
@@ -60,9 +60,9 @@ export function Recu() {
 
   return (
     <CadreBoutique univers={univers} source="demande">
-      <main className="px-4 pt-2 sm:px-10 sm:pt-4">
+      <main>
         {enregistree === undefined ? (
-          <p role="status" className="mx-auto max-w-[860px] py-10 text-lg text-muted-foreground">
+          <p role="status" className="boutique-chargement">
             Chargement du récapitulatif…
           </p>
         ) : enregistree === null ? (
@@ -78,8 +78,7 @@ export function Recu() {
 function Ticket({ e }: { e: DemandeEnregistree }) {
   const { demande, envoi } = e;
   const u = universDesLignes(demande.articles);
-  const autoMoto = u === "auto-moto";
-  const enfants = !autoMoto;
+  const enfants = u !== "auto-moto";
   const { sous_total } = totaux(demande.articles, 0);
   const livraison = Math.max(0, demande.total_affiche_dh - sous_total);
   const demo = envoi.mode === "demo";
@@ -95,162 +94,126 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
   ];
 
   return (
-    <article
-      className="bordure mx-auto max-w-[860px] overflow-hidden rounded-[28px] bg-card sm:rounded-[36px] auto-moto:border-trait"
-      aria-labelledby="titre-recu"
-      data-testid="recu"
-    >
-      <div className="flex flex-col gap-8 p-5 sm:gap-9 sm:p-10">
-        <div className="flex flex-col gap-4">
-          <span
-            className={cn(
-              "inline-flex items-center gap-2 self-start rounded-full px-4 py-2 text-[15px] font-bold",
-              demo
-                ? "bordure bg-soleil text-encre auto-moto:border-0"
-                : "bordure bg-[#DDF6EA] text-encre auto-moto:border-0 auto-moto:bg-neon auto-moto:text-nuit"
-            )}
-          >
-            {demo ? (
-              <Info aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
-            ) : (
-              <CircleCheck aria-hidden="true" className="size-[18px] text-vert-ombre auto-moto:text-nuit" strokeWidth={2.5} />
-            )}
-            {demo ? "Démonstration : demande non transmise" : "Demande reçue"}
-          </span>
-          <h1 id="titre-recu" className="text-[40px] leading-[0.98] font-extrabold tracking-[-1.5px] text-balance sm:text-[56px] sm:tracking-[-2px]">
-            {demo ? "Votre demande est prête." : "Merci, votre demande est bien arrivée."}
-          </h1>
-          <ul className="flex flex-wrap gap-2 font-mono text-[13px]">
-            {!demo && (
-              <li className="rounded-[10px] bg-muted px-3 py-1.5 auto-moto:bg-nuit">
-                Demande n° {envoi.id.slice(0, 8).toUpperCase()}
-              </li>
-            )}
-            <li className="rounded-[10px] bg-muted px-3 py-1.5 auto-moto:bg-nuit">{dateLongue.format(new Date(e.le))}</li>
-            <li className="rounded-[10px] bg-muted px-3 py-1.5 auto-moto:bg-nuit">Sans paiement en ligne</li>
-          </ul>
-          <p className="max-w-[62ch] text-[17px] leading-relaxed text-muted-foreground sm:text-lg">
-            {demo ? (
-              <>
-                Ce site est une démonstration : votre demande n&apos;a été transmise à personne. Pour que TIMI la reçoive,
-                envoyez-la par WhatsApp, le récapitulatif est déjà rédigé.
-              </>
-            ) : (
-              <>
-                Demande sans paiement : TIMI vous rappelle au{" "}
-                <strong className="text-foreground">{formatTelephone(demande.client.telephone)}</strong> pour confirmer les
-                couleurs, le prix et la livraison. Rien n&apos;est imprimé avant votre accord.
-              </>
-            )}
-          </p>
-          {demo && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="bouton-plein self-start">
-              Envoyer la demande par WhatsApp
-              <ArrowUpRight aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
-              <span className="masque"> (nouvel onglet)</span>
-            </a>
+    <article className="recu email-blanc" aria-labelledby="titre-recu" data-testid="recu">
+      <div className="recu-tete">
+        <p className="recu-etat" data-demo={demo || undefined}>
+          {demo ? (
+            <Info aria-hidden="true" className="size-[18px]" strokeWidth={2} />
+          ) : (
+            <CircleCheck aria-hidden="true" className="size-[18px]" strokeWidth={2} />
           )}
-        </div>
+          {demo ? "Démonstration : demande non transmise" : "Demande reçue"}
+        </p>
+        <h1 id="titre-recu" className="recu-titre">
+          {demo ? "Votre demande est prête." : "Merci, votre demande est bien arrivée."}
+        </h1>
+        <ul className="recu-references">
+          {!demo && <li>Demande n° {envoi.id.slice(0, 8).toUpperCase()}</li>}
+          <li>{dateLongue.format(new Date(e.le))}</li>
+          <li>Sans paiement en ligne</li>
+        </ul>
+        <p className="recu-texte">
+          {demo ? (
+            <>
+              Ce site est une démonstration : votre demande n&apos;a été transmise à personne. Pour que TIMI la reçoive,
+              envoyez-la par WhatsApp, le récapitulatif est déjà rédigé.
+            </>
+          ) : (
+            <>
+              Demande sans paiement : TIMI vous rappelle au <strong>{formatTelephone(demande.client.telephone)}</strong>{" "}
+              pour confirmer les couleurs, le prix et la livraison. Rien n&apos;est imprimé avant votre accord.
+            </>
+          )}
+        </p>
+        {demo && (
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="bouton-plein recu-whatsapp">
+            Envoyer la demande par WhatsApp
+            <ArrowUpRight aria-hidden="true" className="size-[18px]" strokeWidth={2.25} />
+            <span className="masque"> (nouvel onglet)</span>
+          </a>
+        )}
+      </div>
 
-        <section aria-labelledby="titre-suivi" className="flex flex-col gap-3.5">
-          <h2 id="titre-suivi" className="text-xl font-extrabold tracking-[-0.3px]">
-            Où en est votre demande
-          </h2>
-          <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-5 sm:gap-2">
-            {etapes.map((s, i) => (
-              <li
-                key={s.nom}
-                aria-current={i === 0 && !demo ? "step" : undefined}
-                className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-2"
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "h-2.5 w-12 shrink-0 rounded-[5px] sm:w-auto",
-                    enfants ? "border-2 border-encre" : "border border-trait-fort",
-                    s.etat === "fait" && (enfants ? "bg-vert" : "border-neon bg-neon"),
-                    s.etat === "a-venir" && "bg-card auto-moto:bg-nuit",
-                    s.etat === "saute" && "border-dashed bg-transparent opacity-50"
-                  )}
-                />
-                <span className={cn("text-[14px] leading-tight", s.etat === "fait" ? "font-bold" : "text-muted-foreground")}>
-                  <span className={cn(s.etat === "saute" && "line-through decoration-1")}>{s.nom}</span>
-                  {s.note && <span className="block text-[13px] font-normal">{s.note}</span>}
-                  <span className="masque">
-                    {s.etat === "fait" ? " : terminé" : s.etat === "saute" ? " : sans objet pour un produit de l'étagère" : " : à venir"}
-                  </span>
+      <section aria-labelledby="titre-suivi" className="recu-section">
+        <h2 id="titre-suivi" className="boutique-h2">
+          Où en est votre demande
+        </h2>
+        <ol className="suivi" data-email={enfants ? "zellige" : "nuit"}>
+          {etapes.map((s, i) => (
+            <li key={s.nom} aria-current={i === 0 && !demo ? "step" : undefined} data-etat={s.etat}>
+              <span aria-hidden="true" className="suivi-couche" />
+              <span className="suivi-texte">
+                <span className="suivi-nom">{s.nom}</span>
+                {s.note && <span className="suivi-note">{s.note}</span>}
+                <span className="masque">
+                  {s.etat === "fait" ? " : terminé" : s.etat === "saute" ? " : sans objet pour un produit de l'étagère" : " : à venir"}
                 </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="titre-objets" className="flex flex-col gap-4">
-          <h2 id="titre-objets" className="text-xl font-extrabold tracking-[-0.3px]">
-            Vos objets
-          </h2>
-          <ul className="bordure space-y-5 rounded-[24px] p-4 sm:p-5 auto-moto:border-trait">
-            {demande.articles.map((l) => (
-              <LigneArticle key={`${l.slug}|${l.couleur.slug}|${l.materiau}`} ligne={l} />
-            ))}
-          </ul>
-        </section>
-
-        <dl className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5 rounded-[24px] bg-muted p-5 auto-moto:bg-nuit">
-            <dt className="text-[15px] font-bold">Livraison</dt>
-            <dd className="flex flex-col gap-0.5">
-              <strong>{demande.client.nom}</strong>
-              <span className="text-muted-foreground">
-                {demande.client.adresse}, {demande.client.ville}
               </span>
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5 rounded-[24px] bg-muted p-5 auto-moto:bg-nuit">
-            <dt className="text-[15px] font-bold">Contact WhatsApp</dt>
-            <dd>
-              <strong className="font-mono tabular-nums">{formatTelephone(demande.client.telephone)}</strong>
-            </dd>
-          </div>
-        </dl>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <section aria-labelledby="titre-montant" className="bordure flex flex-col gap-3 rounded-[24px] p-5 text-base sm:p-6 auto-moto:border-trait">
-          <h2 id="titre-montant" className="masque">
-            Montant
-          </h2>
-          <div className="flex justify-between gap-4">
-            <span className="text-muted-foreground">Sous-total</span>
-            <span className="font-mono tabular-nums">{formatPrix(sous_total)}</span>
-          </div>
-          <div className="flex justify-between gap-4">
-            <span className="text-muted-foreground">Livraison</span>
-            <span className="font-mono tabular-nums">{formatPrix(livraison)}</span>
-          </div>
-          <div aria-hidden="true" className="h-0.5 bg-foreground auto-moto:h-px auto-moto:bg-trait-fort" />
-          <div className="flex items-baseline justify-between gap-4">
-            <span className="text-lg leading-tight font-extrabold sm:text-xl">
-              À payer à la livraison
-              <span className="block text-[14px] font-normal text-muted-foreground">montant indicatif</span>
-            </span>
-            <span className="font-mono text-[30px] font-bold tabular-nums auto-moto:text-neon" data-testid="total-recu">
-              {formatPrix(demande.total_affiche_dh)}
-            </span>
-          </div>
-          <p className="rounded-xl bg-muted px-3.5 py-3 text-[14px] leading-snug text-muted-foreground auto-moto:bg-nuit">
-            TIMI recalcule le montant d&apos;après le catalogue et vous le confirme au téléphone avant d&apos;imprimer.
-          </p>
-        </section>
+      <section aria-labelledby="titre-objets" className="recu-section">
+        <h2 id="titre-objets" className="boutique-h2">
+          Vos objets
+        </h2>
+        <ul className="lignes">
+          {demande.articles.map((l) => (
+            <LigneArticle key={`${l.slug}|${l.couleur.slug}|${l.materiau}`} ligne={l} />
+          ))}
+        </ul>
+      </section>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          {u && (
-            <Link href={retour} className={cn(demo ? "bouton-contour" : "bouton-plein", "flex-1")}>
-              Retour à l&apos;étagère
-            </Link>
-          )}
-          <Link href="/" className="bouton-contour flex-1">
-            Retour à l&apos;accueil
-          </Link>
+      <dl className="recu-coordonnees">
+        <div>
+          <dt>Livraison</dt>
+          <dd>
+            <strong>{demande.client.nom}</strong>
+            <span>
+              {demande.client.adresse}, {demande.client.ville}
+            </span>
+          </dd>
         </div>
+        <div>
+          <dt>Contact WhatsApp</dt>
+          <dd>
+            <strong className="tabular-nums">{formatTelephone(demande.client.telephone)}</strong>
+          </dd>
+        </div>
+      </dl>
+
+      <section aria-labelledby="titre-montant" className="recu-section">
+        <h2 id="titre-montant" className="masque">
+          Montant
+        </h2>
+        <dl className="totaux totaux-filet">
+          <dt>Sous-total</dt>
+          <dd>{formatPrix(sous_total)}</dd>
+          <dt>Livraison</dt>
+          <dd>{formatPrix(livraison)}</dd>
+          <dt className="totaux-total">
+            À payer à la livraison
+            <span className="totaux-precision">montant indicatif</span>
+          </dt>
+          <dd className="totaux-total" data-testid="total-recu">
+            {formatPrix(demande.total_affiche_dh)}
+          </dd>
+        </dl>
+        <p className="boutique-note">
+          TIMI recalcule le montant d&apos;après le catalogue et vous le confirme au téléphone avant d&apos;imprimer.
+        </p>
+      </section>
+
+      <div className="recu-actions">
+        {u && (
+          <Link href={retour} className={demo ? "bouton-contour" : "bouton-plein"}>
+            Retour à l&apos;étagère
+          </Link>
+        )}
+        <Link href="/" className="bouton-contour">
+          Retour à l&apos;accueil
+        </Link>
       </div>
     </article>
   );
@@ -258,21 +221,22 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
 
 function AucuneDemande() {
   return (
-    <div className="bordure mx-auto flex max-w-[860px] flex-col items-start gap-5 rounded-[28px] bg-card p-6 sm:p-10" data-testid="recu-vide">
-      <h1 className="text-[36px] leading-none font-extrabold tracking-[-1.2px] sm:text-[48px]">
-        Aucune demande à afficher.
-      </h1>
-      <p className="max-w-[56ch] text-[17px] leading-normal text-muted-foreground">
-        Le récapitulatif apparaît juste après l&apos;envoi d&apos;une demande, dans le même onglet. Si vous venez d&apos;en
-        envoyer une, TIMI vous rappelle pour la confirmer.
-      </p>
-      <div className="flex flex-wrap gap-3">
-        <Link href="/enfants/etagere/" className="bouton-plein">
-          Étagère Enfants
-        </Link>
-        <Link href="/auto-moto/etagere/" className="bouton-contour">
-          Étagère Auto &amp; Moto
-        </Link>
+    <div className="boutique-vide email-blanc" data-testid="recu-vide">
+      <Khatam className="boutique-vide-khatam" epaisseur={0.9} />
+      <div className="boutique-vide-texte">
+        <h1 className="boutique-h2 boutique-vide-h1">Aucune demande à afficher.</h1>
+        <p>
+          Le récapitulatif apparaît juste après l&apos;envoi d&apos;une demande, dans le même onglet. Si vous venez
+          d&apos;en envoyer une, TIMI vous rappelle pour la confirmer.
+        </p>
+        <div className="boutique-vide-actions">
+          <Link href="/enfants/etagere/" className="bouton-plein">
+            Étagère Enfants
+          </Link>
+          <Link href="/auto-moto/etagere/" className="bouton-contour">
+            Étagère Auto &amp; Moto
+          </Link>
+        </div>
       </div>
     </div>
   );

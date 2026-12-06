@@ -26,6 +26,37 @@ function libelleVehicule(v: CompatVehicule): string {
   return base;
 }
 
+const DOSSIER_PRODUITS = path.join(process.cwd(), "public", "products");
+
+/**
+ * Image fixe : le rendu WebP de l'Atelier (1200 px et sa variante -600) quand
+ * il est publié, sinon la première image du produit (silhouette SVG provisoire).
+ */
+function visuel(p: Produit): ProduitVue["visuel"] {
+  const existe = (f: string) => fs.existsSync(path.join(DOSSIER_PRODUITS, p.slug, f));
+  const webp = p.medias.rendus.find((r) => r.endsWith(".webp") && !/-\d+\.webp$/.test(r) && existe(r));
+  if (webp) {
+    const petit = webp.replace(/\.webp$/, "-600.webp");
+    return existe(petit)
+      ? {
+          src: mediaProduit(p.slug, petit),
+          srcSet: `${mediaProduit(p.slug, petit)} 600w, ${mediaProduit(p.slug, webp)} 1200w`,
+          rendu: true,
+        }
+      : { src: mediaProduit(p.slug, webp), srcSet: null, rendu: true };
+  }
+  return { src: mediaProduit(p.slug, p.medias.rendus[0] ?? "apercu.svg"), srcSet: null, rendu: false };
+}
+
+/**
+ * Couleur de l'aperçu, comme atelier/apercus/generer.mjs : la première couleur
+ * du produit ; côté Auto & Moto, la première qui n'est pas noire.
+ */
+function couleurApercu(p: Produit): string {
+  if (p.univers === "auto-moto") return p.couleurs.find((c) => c !== "noir") ?? p.couleurs[0];
+  return p.couleurs[0];
+}
+
 /** Face avant d'un objet : la plus grande de sa largeur et de sa hauteur. */
 function encombrement(p: Produit): number {
   const [l, , h] = p.dimensions_mm;
@@ -65,6 +96,9 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
     echelle: taille > 0 && reference > 0 ? Math.max(ECHELLE_MIN, Math.min(1, taille / reference)) : 1,
     agrandi: taille > 0 && reference > 0 && taille / reference < ECHELLE_MIN,
     personnalisable: p.personnalisable,
+    visuel: visuel(p),
+    couleurApercu: couleurApercu(p),
+    options: p.options.map((o) => ({ label: o.label, supplement_dh: o.type === "texte" ? o.supplement_dh : 0 })),
   };
 }
 

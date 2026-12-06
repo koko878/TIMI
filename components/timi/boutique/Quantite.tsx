@@ -22,18 +22,12 @@ export function Quantite({
   className?: string;
 }) {
   const de = nom ? ` ${nom}` : "";
-  const bouton = cn(
-    "grid shrink-0 place-items-center rounded-full transition-colors outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent",
-    taille === "md" ? "size-[50px]" : "size-11"
-  );
+  const bouton = cn("quantite-bouton", taille === "md" ? "size-[50px]" : "size-11");
   return (
     <div
       role="group"
       aria-label={`Quantité${de}`}
-      className={cn(
-        "bordure inline-flex shrink-0 items-center rounded-full enfants:bg-card auto-moto:[--border:#3a4046] auto-moto:bg-nuit",
-        className
-      )}
+      className={cn("quantite", className)}
     >
       <button
         type="button"
@@ -42,9 +36,9 @@ export function Quantite({
         disabled={valeur <= min}
         onClick={() => onChange(Math.max(min, valeur - 1))}
       >
-        <Minus aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
+        <Minus aria-hidden="true" className="size-[18px]" strokeWidth={2} />
       </button>
-      <output aria-live="polite" className="min-w-7 text-center text-lg font-bold tabular-nums">
+      <output aria-live="polite" className="quantite-valeur">
         {valeur}
       </output>
       <button
@@ -54,7 +48,7 @@ export function Quantite({
         disabled={valeur >= QUANTITE_MAX}
         onClick={() => onChange(Math.min(QUANTITE_MAX, valeur + 1))}
       >
-        <Plus aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
+        <Plus aria-hidden="true" className="size-[18px]" strokeWidth={2} />
       </button>
     </div>
   );

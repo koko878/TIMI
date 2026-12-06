@@ -14,10 +14,9 @@
  * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs du mur
  *    de chaux sur :root, remappées par l'attribut data-univers="enfants" |
  *    "auto-moto" posé sur un conteneur.
- * 3. Alias de compatibilité : les anciens noms (creme, papier, nuit, surface,
- *    neon, rose…) restent définis pour les écrans de la boutique, refaits
- *    dans un second passage. Ils pointent vers le nouveau monde quand un
- *    équivalent existe (creme et papier → chaux, nuit et surface → bleu nuit).
+ * 3. Boutique (étagère, fiche, panier, demande, reçu) : même monde, mêmes
+ *    tokens. Auto & Moto y est un mur d'ardoise claire porté par l'émail bleu
+ *    nuit et pétrole ; le vert acide n'y marque que l'état actif.
  */
 
 @custom-variant enfants (&:where([data-univers="enfants"], [data-univers="enfants"] *));
@@ -27,7 +26,6 @@
   /* Polices auto-hébergées (@fontsource, importées dans app/layout.tsx). */
   --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
   --font-titre: "Familjen Grotesk Variable", "Familjen Grotesk", "Hanken Grotesk Variable", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
   --font-ronde: "Baloo 2 Variable", "Baloo 2", system-ui, sans-serif;
   --font-attachee: "Pacifico", cursive;
 
@@ -64,31 +62,19 @@
   /* Vert acide : réservé aux états actifs de l'univers Auto & Moto. */
   --color-neon: #c6ff3d;
 
-  /* Alias de compatibilité (écrans de la boutique, second passage à venir) */
-  --color-papier: #eae3d6;
-  --color-creme: #eae3d6;
-  --color-creme-fonce: #e1d8c8;
-  --color-encre-douce: #544d42;
-  --color-surface: #22384f;
-  --color-surface-2: #2a4560;
-  --color-trait: #3d5470;
-  --color-trait-fort: #536b86;
-  --color-acier: #aeb5bb;
-  --color-acier-clair: #c4cbd1;
-  --color-acier-fonce: #7d8a97;
-  --color-craie: #f2f2ee;
-  /* Aplats de filament de l'ancien monde pop : à retirer avec le second passage. */
-  --color-rose: #ff5da2;
-  --color-rose-ombre: #c93a7c;
-  --color-soleil: #ffc93c;
-  --color-soleil-ombre: #d9a400;
-  --color-bleu: #1d3fa6; /* alias : cobalt (lisible sur la chaux) */
-  --color-bleu-ombre: #2236b0;
-  --color-bleu-pale: #e3e8ff;
-  --color-vert: #1fb57a;
-  --color-vert-ombre: #0e5a47; /* alias : zellige */
-  --color-orange: #ff8a3d;
-  --color-lilas: #b69cff;
+  /* Émail pétrole : la seconde alvéole d'Auto & Moto */
+  --color-petrole: #1e4652;
+  --color-petrole-profond: #143540;
+
+  /* Mur d'ardoise claire (Auto & Moto) */
+  --color-ardoise: #d9dcdc;
+  --color-ardoise-2: #c9ced1;
+  --color-ardoise-email: #eef1f2;
+  --color-ardoise-texte: #4a535a;
+  --color-ardoise-trait: #6f7a83;
+
+  /* Erreur : brique, lisible sur la chaux et l'émail blanc */
+  --color-brique: #b3261e;
 
   --radius-panneau: 2.25rem;
   --radius-geant: 2.5rem;
@@ -123,9 +109,6 @@
 
   /* Motif signature : stries de plâtre taillé, couches d'impression */
   --couches-trait: rgb(26 25 21 / 0.1);
-  /* Compatibilité : ancienne grille Auto & Moto, désormais des filets d'émail */
-  --grille-trait: rgb(174 181 187 / 0.07);
-  --grille-pas: 32px;
 
   /* Surfaces du navigateur */
   --selection: #e3a21a;
@@ -162,34 +145,35 @@
   color-scheme: light;
 }
 
+/* Auto & Moto : mur d'ardoise claire, émail bleu nuit, métal. Pas de grande
+   surface sombre : le bleu nuit possède les alvéoles et la niche. */
 [data-univers="auto-moto"] {
   --radius: 0.375rem;
   --border-width: 1px;
-  --background: #1b2f45;
-  --foreground: #e6ecf1;
-  --card: #22384f;
-  --card-foreground: #e6ecf1;
-  --popover: #22384f;
-  --popover-foreground: #e6ecf1;
-  --primary: #e3a21a;
-  --primary-foreground: #1a1915;
-  --secondary: #2a4560;
-  --secondary-foreground: #e6ecf1;
-  --muted: #2a4560;
-  --muted-foreground: #aeb5bb;
+  --background: #d9dcdc;
+  --foreground: #1a1915;
+  --card: #eef1f2;
+  --card-foreground: #1a1915;
+  --popover: #eef1f2;
+  --popover-foreground: #1a1915;
+  --primary: #1b2f45;
+  --primary-foreground: #e6ecf1;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #c9ced1;
+  --muted-foreground: #4a535a;
   --accent: #c6ff3d;
   --accent-foreground: #1a1915;
-  --destructive: #ff8a80;
-  --border: #3d5470;
-  --input: #6b819a;
-  --ring: #c6ff3d;
-  --couches-trait: rgb(230 236 241 / 0.07);
-  --grille-trait: rgb(174 181 187 / 0.06);
-  --selection: #c6ff3d;
+  --destructive: #b3261e;
+  --border: #6f7a83;
+  --input: #6f7a83;
+  --ring: #1a1915;
+  --couches-trait: rgb(26 25 21 / 0.08);
+  --selection: #aeb5bb;
   --selection-texte: #1a1915;
-  --defilement-pouce: #6b819a;
-  --defilement-piste: #13233a;
-  color-scheme: dark;
+  --defilement-pouce: #5e6e7b;
+  --defilement-piste: #c9ced1;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -222,14 +206,6 @@
 /* Motif signature : fines lignes horizontales des couches d'impression. */
 @utility couches {
   background-image: repeating-linear-gradient(0deg, var(--couches-trait) 0 2px, transparent 2px 6px);
-}
-
-/* Grille fine de l'univers Auto & Moto. */
-@utility grille {
-  background-image:
-    linear-gradient(var(--grille-trait) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grille-trait) 1px, transparent 1px);
-  background-size: var(--grille-pas) var(--grille-pas);
 }
 
 /* Bordure à l'épaisseur et à la couleur de l'univers (2 px noire / 1 px acier). */
@@ -267,10 +243,9 @@
     --defilement-pouce: #0e5a47;
   }
   html:has(body [data-univers="auto-moto"]:not(a)) {
-    --background: #1b2f45;
-    --defilement-pouce: #6b819a;
-    --defilement-piste: #13233a;
-    color-scheme: dark;
+    --background: #d9dcdc;
+    --defilement-pouce: #5e6e7b;
+    --defilement-piste: #c9ced1;
   }
 
   ::selection {
@@ -290,7 +265,6 @@
   }
 
   /* Prix, cotes et mesures : chiffres de même largeur. */
-  .font-mono,
   data,
   time {
     font-variant-numeric: tabular-nums slashed-zero;

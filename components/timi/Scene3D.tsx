@@ -9,6 +9,7 @@ import {
   Color,
   Group,
   Mesh,
+  MeshStandardMaterial,
   PMREMGenerator,
   Vector3,
   type DirectionalLight,
@@ -37,6 +38,10 @@ const LARGEUR = 1.7;
  *
  * `progres` (0 à 1) est la hauteur imprimée, pilotée par la niche : la scène
  * la lit à chaque image et coupe l'objet à cette hauteur.
+ *
+ * `couleur` (fiche produit) : la couleur de filament choisie. Seules les
+ * mailles imprimées la prennent ; les creux (fentes, gravures) sont assombris ;
+ * les composants (inserts, vis) gardent leur matière.
  */
 export default function Scene3D({
   glb,
@@ -45,6 +50,7 @@ export default function Scene3D({
   reduit,
   actif,
   onPret,
+  couleur,
 }: {
   glb: string | null;
   humeur: Humeur;
@@ -53,6 +59,8 @@ export default function Scene3D({
   /** false quand la niche est hors de l'écran : la scène ne se redessine plus. */
   actif: boolean;
   onPret: (glb: string) => void;
+  /** Couleur de filament (hex) appliquée aux mailles imprimées. */
+  couleur?: string;
 }) {
   return (
     <Canvas
@@ -73,7 +81,7 @@ export default function Scene3D({
       <Lumieres humeur={humeur} />
       <Cadrage />
       <Plateau reduit={reduit}>
-        <Suspense fallback={null}>{glb && <Modele key={glb} url={glb} progres={progres} onPret={onPret} />}</Suspense>
+        <Suspense fallback={null}>{glb && <Modele key={glb} url={glb} progres={progres} onPret={onPret} couleur={couleur} />}</Suspense>
       </Plateau>
     </Canvas>
   );
@@ -202,10 +210,20 @@ function montrer(maille: Mesh, visible: boolean) {
   maille.visible = visible;
 }
 
-function Modele({ url, progres, onPret }: { url: string; progres: RefObject<number>; onPret: (glb: string) => void }) {
+function Modele({
+  url,
+  progres,
+  onPret,
+  couleur,
+}: {
+  url: string;
+  progres: RefObject<number>;
+  onPret: (glb: string) => void;
+  couleur?: string;
+}) {
   const { scene } = useGLTF(url, DECODEUR_DRACO);
 
-  const { objet, materiaux, composants, h } = useMemo(() => {
+  const { objet, materiaux, teintables, composants, h } = useMemo(() => {
     const objet = scene.clone(true);
     // Pose : centré en x/z, sur y = 0, à l'échelle de la niche (le GLB est en mètres).
     const boite = new Box3().setFromObject(objet);
@@ -217,6 +235,8 @@ function Modele({ url, progres, onPret }: { url: string; progres: RefObject<numb
     objet.updateMatrixWorld(true);
     const h = taille.y * ech;
     const materiaux: Material[] = [];
+    /** Matériaux des mailles imprimées, et si la maille est un creux (fente, gravure). */
+    const teintables: { m: MeshStandardMaterial; creux: boolean }[] = [];
     /** Composants non imprimés (inserts, vis, presse-étoupe) : posés quand la couche les atteint. */
     const composants: { maille: Mesh; y: number }[] = [];
     objet.traverse((o) => {
@@ -235,12 +255,20 @@ function Modele({ url, progres, onPret }: { url: string; progres: RefObject<numb
         // Stries de couches : environ 110 couches visibles sur la hauteur de la niche.
         appliquerCouches(copie, { pas: h / 110, force: 0.16 });
         materiaux.push(copie);
+        if (copie instanceof MeshStandardMaterial) teintables.push({ m: copie, creux: o.userData.role === "creux" });
         return copie;
       };
       o.material = Array.isArray(o.material) ? o.material.map(cloner) : cloner(o.material);
     });
-    return { objet, materiaux, composants, h };
+    return { objet, materiaux, teintables, composants, h };
   }, [scene]);
+
+  useEffect(() => {
+    if (!couleur) return;
+    const teinte = new Color(couleur);
+    const creux = teinte.clone().multiplyScalar(0.55);
+    for (const { m, creux: estCreux } of teintables) m.color.copy(estCreux ? creux : teinte);
+  }, [teintables, couleur]);
 
   useFrame(() => {
     const p = progres.current ?? 1;

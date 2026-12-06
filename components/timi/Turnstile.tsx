@@ -142,7 +142,7 @@ export function Turnstile({
         aria-label="Vérification anti-robot"
         className="min-h-[65px] w-full"
       />
-      <p role="status" aria-live="polite" className={cn("mt-2 text-sm", !echec && "sr-only")}>
+      <p role="status" aria-live="polite" className={cn("turnstile-etat", !echec && "sr-only")}>
         {echec
           ? "La vérification anti-robot n'a pas abouti. Vérifiez votre connexion, réessayez, ou écrivez-nous sur WhatsApp."
           : ""}

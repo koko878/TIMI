@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Check, LoaderCircle, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import { Khatam } from "../Khatam";
 import { Turnstile, TURNSTILE_ACTIF, type TurnstileHandle } from "../Turnstile";
 import {
   CLE_DERNIERE_DEMANDE,
@@ -16,7 +17,6 @@ import {
   type ResultatEnvoi,
 } from "@/lib/commande";
 import { formatPrix } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import { universDesLignes, usePanier } from "../panier/FournisseurPanier";
 import { CadreBoutique } from "./CadreBoutique";
 import { LigneArticle } from "./LigneArticle";
@@ -147,33 +147,31 @@ export function PageCommande() {
 
   return (
     <CadreBoutique univers={univers} source="panier">
-      <main className="mx-auto max-w-[1180px] px-4 pt-2 sm:px-10 sm:pt-4">
-        <h1 className="mb-3 text-[48px] leading-[0.95] font-extrabold tracking-[-2px] sm:text-[68px] sm:tracking-[-2.5px]">
-          Votre demande.
-        </h1>
-        <p className="mb-8 max-w-[60ch] text-lg leading-[1.45] text-muted-foreground sm:mb-12 sm:text-xl">
+      <main>
+        <h1 className="boutique-titre">Votre demande.</h1>
+        <p className="boutique-chapo">
           Vérifiez vos objets et laissez vos coordonnées : TIMI vous rappelle pour confirmer. Aucun paiement en ligne, vous
           payez à la livraison.
         </p>
 
         {!pret || etat === "envoye" ? (
-          <p role="status" className="flex items-center gap-3 py-10 text-lg text-muted-foreground">
+          <p role="status" className="boutique-chargement">
             <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
             {etat === "envoye" ? "Demande envoyée, préparation du récapitulatif…" : "Chargement de votre panier…"}
           </p>
         ) : lignes.length === 0 ? (
           <PanierVide />
         ) : (
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="commande">
             {/* Récapitulatif : en premier sur mobile, à droite et collé sur desktop. */}
             <section
               aria-labelledby={`${id}-recap`}
-              className="bordure order-1 self-start rounded-[28px] bg-card p-5 sm:p-7 lg:sticky lg:top-6 lg:order-2"
+              className="commande-recap email-blanc"
             >
-              <h2 id={`${id}-recap`} className="mb-5 text-2xl font-extrabold tracking-[-0.5px]">
+              <h2 id={`${id}-recap`} className="boutique-h2">
                 Vos objets
               </h2>
-              <ul className="space-y-5">
+              <ul className="lignes">
                 {lignes.map((l) => (
                   <LigneArticle
                     key={`${l.slug}|${l.couleur.slug}|${l.materiau}`}
@@ -183,20 +181,17 @@ export function PageCommande() {
                   />
                 ))}
               </ul>
-              <dl className="mt-6 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 border-t-(length:--border-width) border-border pt-4 text-base">
-                <dt className="text-muted-foreground">Sous-total</dt>
-                <dd className="text-right font-mono tabular-nums">{formatPrix(totaux.sous_total)}</dd>
-                <dt className="text-muted-foreground">Livraison</dt>
-                <dd className="text-right font-mono tabular-nums">{formatPrix(totaux.livraison)}</dd>
-                <dt className="pt-2 text-lg font-extrabold">Total indicatif</dt>
-                <dd
-                  className="pt-2 text-right font-mono text-2xl font-bold tabular-nums auto-moto:text-neon"
-                  data-testid="total-commande"
-                >
+              <dl className="totaux totaux-filet">
+                <dt>Sous-total</dt>
+                <dd>{formatPrix(totaux.sous_total)}</dd>
+                <dt>Livraison</dt>
+                <dd>{formatPrix(totaux.livraison)}</dd>
+                <dt className="totaux-total">Total indicatif</dt>
+                <dd className="totaux-total" data-testid="total-commande">
                   {formatPrix(totaux.total)}
                 </dd>
               </dl>
-              <p className="mt-4 rounded-2xl bg-muted px-4 py-3 text-[15px] leading-snug text-muted-foreground auto-moto:bg-nuit">
+              <p className="boutique-note">
                 Le montant est confirmé par TIMI au téléphone, d&apos;après le catalogue. Vous le payez au livreur.
               </p>
             </section>
@@ -217,10 +212,10 @@ export function PageCommande() {
                 window.addEventListener("pointercancel", relacher);
               }}
               aria-labelledby={`${id}-coord`}
-              className="order-2 flex flex-col gap-5 lg:order-1"
+              className="commande-formulaire"
               data-testid="formulaire-commande"
             >
-              <h2 id={`${id}-coord`} className="text-2xl font-extrabold tracking-[-0.5px]">
+              <h2 id={`${id}-coord`} className="boutique-h2">
                 Vos coordonnées
               </h2>
 
@@ -230,18 +225,18 @@ export function PageCommande() {
                   tabIndex={-1}
                   role="alert"
                   aria-labelledby={`${id}-resume`}
-                  className="rounded-[20px] border-2 border-destructive bg-card p-5 outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring"
+                  className="encart-erreur"
                   data-testid="resume-erreurs"
                 >
-                  <p id={`${id}-resume`} className="mb-2 font-bold">
+                  <p id={`${id}-resume`} className="encart-erreur-titre">
                     {listeErreurs.length > 1
                       ? `${listeErreurs.length} champs sont à compléter :`
                       : "Un champ est à compléter :"}
                   </p>
-                  <ul className="list-disc space-y-1 pl-5">
+                  <ul>
                     {listeErreurs.map((c) => (
                       <li key={c}>
-                        <a href={`#${id}-${c}`} className="underline underline-offset-4 hover:no-underline">
+                        <a href={`#${id}-${c}`}>
                           {ETIQUETTES[c]} : {erreurs[c]?.replace(/^(Nom|Ville|Adresse) : /, "")}
                         </a>
                       </li>
@@ -308,14 +303,11 @@ export function PageCommande() {
                 }}
               />
 
-              <div className="flex flex-col gap-2">
+              <div className="champ-groupe">
                 <label
                   htmlFor={`${id}-consentement`}
-                  className={cn(
-                    "flex cursor-pointer gap-3.5 rounded-[20px] border-(length:--border-width) p-4 transition-colors",
-                    erreurs.consentement ? "border-destructive" : "border-input",
-                    "has-[:checked]:bg-muted"
-                  )}
+                  className="consentement"
+                  data-erreur={erreurs.consentement ? "" : undefined}
                 >
                   <input
                     id={`${id}-consentement`}
@@ -327,13 +319,10 @@ export function PageCommande() {
                     aria-describedby={erreurs.consentement ? `${id}-consentement-err` : undefined}
                     className="peer masque"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[7px] border-(length:--border-width) border-input bg-card text-transparent transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring auto-moto:bg-nuit"
-                  >
-                    <Check className="size-4" strokeWidth={3.5} />
+                  <span aria-hidden="true" className="case-a-cocher">
+                    <Check className="size-4" strokeWidth={3} />
                   </span>
-                  <span className="text-[15px] leading-normal">
+                  <span>
                     J&apos;accepte que TIMI utilise ces coordonnées uniquement pour me rappeler, confirmer et livrer cette
                     commande, conformément à la loi 09-08 sur la protection des données personnelles. Je peux demander
                     leur consultation, leur correction ou leur suppression à tout moment sur WhatsApp.
@@ -345,44 +334,44 @@ export function PageCommande() {
               <Turnstile
                 ref={turnstile}
                 action="commande"
-                theme={univers === "auto-moto" ? "dark" : "light"}
+                theme="light"
                 onToken={setJeton}
                 onExpire={() => setJeton(null)}
               />
 
               {erreurs.envoi && (
-                <div role="alert" className="rounded-[20px] border-2 border-destructive bg-card p-5" data-testid="erreur-envoi">
-                  <p className="font-bold">La demande n&apos;est pas partie.</p>
-                  <p className="mt-1 text-[15px] leading-normal">{erreurs.envoi}</p>
-                  <button type="button" onClick={parWhatsApp} className="bouton-plein mt-4 w-full sm:w-auto">
+                <div role="alert" className="encart-erreur" data-testid="erreur-envoi">
+                  <p className="encart-erreur-titre">La demande n&apos;est pas partie.</p>
+                  <p>{erreurs.envoi}</p>
+                  <button type="button" onClick={parWhatsApp} className="bouton-plein encart-erreur-action">
                     Envoyer par WhatsApp à la place
                   </button>
                 </div>
               )}
 
-              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+              <div className="commande-actions">
                 <button
                   type="submit"
-                  className="bouton-plein flex-1"
+                  className="bouton-plein"
                   aria-disabled={etat === "envoi" || undefined}
                   data-testid="envoyer-demande"
                 >
                   {etat === "envoi" ? (
                     <>
-                      <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
+                      <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
                       Envoi en cours…
                     </>
                   ) : (
                     "Envoyer ma demande"
                   )}
                 </button>
-                <button type="button" onClick={parWhatsApp} className="bouton-contour flex-1" data-testid="envoyer-whatsapp">
+                <button type="button" onClick={parWhatsApp} className="bouton-contour" data-testid="envoyer-whatsapp">
                   Envoyer par WhatsApp
-                  <ArrowUpRight aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
+                  <ArrowUpRight aria-hidden="true" className="size-[18px]" strokeWidth={2.25} />
                   <span className="masque"> (nouvel onglet)</span>
                 </button>
               </div>
-              <p className="text-[14px] leading-snug text-muted-foreground">
+              <p className="boutique-note-simple">
                 Aucun paiement maintenant. Vos coordonnées servent seulement à traiter cette demande.
               </p>
             </form>
@@ -395,7 +384,7 @@ export function PageCommande() {
 
 function MessageErreur({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <p id={id} className="flex items-start gap-2 text-[15px] font-semibold text-destructive">
+    <p id={id} className="champ-erreur">
       <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7.5v5.5M12 16.5v.01" />
@@ -429,12 +418,12 @@ function Champ({
     className: "champ",
   };
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-base font-bold">
+    <div className="champ-groupe">
+      <label htmlFor={id} className="champ-etiquette">
         {label}
       </label>
       {aide && (
-        <p id={`${id}-aide`} className="-mt-1 text-[14px] leading-snug text-muted-foreground">
+        <p id={`${id}-aide`} className="champ-aide">
           {aide}
         </p>
       )}
@@ -446,21 +435,21 @@ function Champ({
 
 function PanierVide() {
   return (
-    <div className="bordure flex flex-col items-start gap-5 rounded-[28px] bg-card p-6 sm:p-10" data-testid="commande-vide">
-      <span aria-hidden="true" className="bordure grid size-16 place-items-center rounded-full bg-soleil text-encre">
-        <ShoppingBag className="size-7" strokeWidth={2} />
-      </span>
-      <p className="text-2xl font-extrabold tracking-[-0.5px]">Votre panier est vide.</p>
-      <p className="max-w-[52ch] text-[17px] leading-normal text-muted-foreground">
-        Choisissez d&apos;abord un objet sur l&apos;une des étagères, puis revenez ici pour envoyer votre demande.
-      </p>
-      <div className="flex flex-wrap gap-3">
-        <Link href="/enfants/etagere/" className="bouton-plein">
-          Étagère Enfants
-        </Link>
-        <Link href="/auto-moto/etagere/" className="bouton-contour">
-          Étagère Auto &amp; Moto
-        </Link>
+    <div className="boutique-vide email-blanc" data-testid="commande-vide">
+      <Khatam className="boutique-vide-khatam" epaisseur={0.9} />
+      <div className="boutique-vide-texte">
+        <p className="boutique-h2">Votre panier est vide.</p>
+        <p>
+          Choisissez d&apos;abord un objet sur l&apos;une des étagères, puis revenez ici pour envoyer votre demande.
+        </p>
+        <div className="boutique-vide-actions">
+          <Link href="/enfants/etagere/" className="bouton-plein">
+            Étagère Enfants
+          </Link>
+          <Link href="/auto-moto/etagere/" className="bouton-contour">
+            Étagère Auto &amp; Moto
+          </Link>
+        </div>
       </div>
     </div>
   );

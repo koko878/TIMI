@@ -1,17 +1,15 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { lienWhatsApp } from "@/lib/commande";
 import { formatPrix, LIBELLE_UNIVERS } from "@/lib/format";
 import { MARQUE } from "@/lib/marque";
 import type { Univers } from "@/lib/schemas/produit";
-import { cn } from "@/lib/utils";
+import { Khatam } from "../Khatam";
 import { fermerAvecSortie, mouvementReduit } from "./dialogue";
-import { CoteObjet } from "./Cotes";
 import { FicheProduit } from "./FicheProduit";
-import { ObjetVisuel } from "./ObjetVisuel";
 import type { ProduitVue } from "./types";
 import "./boutique.css";
 
@@ -45,9 +43,9 @@ const NOM_TRANSITION = "objet-pris";
 type Filtre = { cle: string; label: string };
 
 /**
- * L'étagère d'un univers (maquettes EnfantsEtagere et MotoEtagere) : filtres
- * en puces, objets posés sur des planches à leur échelle relative, fiche en
- * surimpression ouverte depuis l'objet lui-même.
+ * L'étagère d'un univers : filtres en pastilles, mur d'alvéoles où les objets
+ * s'impriment à leur arrivée, fiche ouverte depuis l'objet lui-même (feuille
+ * plein écran sur mobile, dialogue latéral sur grand écran).
  */
 export function Etagere({
   univers,
@@ -75,18 +73,18 @@ export function Etagere({
   const affiche = produits.find((p) => p.slug === (selection ?? dernier));
 
   const dialogue = useRef<HTMLDialogElement>(null);
-  const rayon = useRef<HTMLDivElement>(null);
+  const mur = useRef<HTMLUListElement>(null);
   const aPousse = useRef(false);
 
-  const objetSurPlanche = useCallback(
-    (slug: string) => rayon.current?.querySelector<HTMLElement>(`[data-objet="${CSS.escape(slug)}"] .objet`) ?? null,
+  const objetDansAlveole = useCallback(
+    (slug: string) => mur.current?.querySelector<HTMLElement>(`[data-objet="${CSS.escape(slug)}"] .alveole-objet`) ?? null,
     []
   );
 
   const transition = useCallback(
     (maj: () => void, slug: string, sens: "ouvrir" | "fermer") => {
       const d = dialogue.current;
-      const el = objetSurPlanche(slug);
+      const el = objetDansAlveole(slug);
       if (!d || !el || !document.startViewTransition || mouvementReduit()) return false;
       if (sens === "ouvrir") {
         el.style.viewTransitionName = NOM_TRANSITION;
@@ -104,7 +102,7 @@ export function Etagere({
       });
       return true;
     },
-    [objetSurPlanche]
+    [objetDansAlveole]
   );
 
   /** Prendre un objet : l'URL change, la fiche s'ouvre depuis l'objet. */
@@ -155,12 +153,8 @@ export function Etagere({
 
   return (
     <>
-      <div className="mb-9 flex flex-col gap-3 sm:mb-14 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <div
-          role="group"
-          aria-label={libelleFiltres}
-          className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pt-1 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
-        >
+      <div className="etagere-outils">
+        <div role="group" aria-label={libelleFiltres} className="filtres">
           <button type="button" className="puce" aria-pressed={filtre === null} onClick={() => setFiltre(null)}>
             {enfants ? "Tout" : "Tous"}
           </button>
@@ -177,13 +171,13 @@ export function Etagere({
             </button>
           ))}
         </div>
-        <p aria-live="polite" className="font-mono text-[13px] text-muted-foreground tabular-nums" data-testid="compte-etagere">
+        <p aria-live="polite" className="etagere-compte" data-testid="compte-etagere">
           {nombre === 0 ? (enfants ? "Aucun objet" : "Aucune pièce") : `${nombre} ${unite}`}
         </p>
       </div>
 
       {nombre > 0 ? (
-        <Rayon produits={visibles} univers={univers} onPrendre={prendre} refRayon={rayon} />
+        <MurAlveoles produits={visibles} univers={univers} onPrendre={prendre} refMur={mur} />
       ) : (
         <EtatVide univers={univers} filtre={filtreActif?.label ?? ""} onToutVoir={() => setFiltre(null)} />
       )}
@@ -194,7 +188,7 @@ export function Etagere({
         data-boutique=""
         aria-labelledby="titre-fiche"
         data-testid="fiche-produit"
-        className="feuille enfants:bg-background auto-moto:bg-card text-foreground"
+        className="feuille"
         onCancel={(e) => {
           e.preventDefault();
           fermer();
@@ -212,12 +206,12 @@ export function Etagere({
           type="button"
           onClick={fermer}
           aria-label="Fermer la fiche"
-          className="bouton-rond absolute top-6 right-6 z-10 lg:top-5 lg:right-5"
+          className="bouton-rond feuille-fermer"
           data-testid="fermer-fiche"
         >
-          <X aria-hidden="true" className="size-5" strokeWidth={2.5} />
+          <X aria-hidden="true" className="size-5" strokeWidth={2} />
         </button>
-        <div className="h-full overflow-y-auto overscroll-contain">
+        <div className="feuille-defilement">
           {affiche && (
             <FicheProduit
               key={affiche.slug}
@@ -235,116 +229,137 @@ export function Etagere({
 
 /* ------------------------------------------------------------------ */
 
-const COLONNES = [2, 3, 4] as const;
+/** Objets déjà imprimés pendant la visite : un filtre qui les fait revenir ne rejoue pas l'impression. */
+const IMPRIMES = new Set<string>();
+
+/** Émaux des alvéoles, en alternance : jamais deux voisines identiques. */
+const EMAUX = { enfants: ["cobalt", "zellige"], "auto-moto": ["nuit", "petrole"] } as const;
 
 /**
- * Le rayon : une planche par rangée, qui épouse ses objets. Chaque rangée
- * prend min(nombre d'objets, colonnes du point de rupture) colonnes, et la
- * dernière rangée incomplète est centrée sur sa propre planche, plus courte.
+ * Le mur d'alvéoles : khatam et carrés tournés en alternance, posés en
+ * quinconce ; sur grand écran, le premier objet occupe une grande alvéole.
+ * Chaque objet s'imprime en strates à son arrivée, une seule fois.
  */
-function Rayon({
+function MurAlveoles({
   produits,
   univers,
   onPrendre,
-  refRayon,
+  refMur,
 }: {
   produits: ProduitVue[];
   univers: Univers;
   onPrendre: (slug: string) => void;
-  refRayon: React.RefObject<HTMLDivElement | null>;
+  refMur: React.RefObject<HTMLUListElement | null>;
 }) {
-  const n = produits.length;
-  // Colonnes effectives par point de rupture ; un objet seul garde une demi-largeur.
-  const colonnes = Object.fromEntries(COLONNES.map((c) => [c, Math.min(n, c)])) as Record<2 | 3 | 4, number>;
-  const style = Object.fromEntries(
-    COLONNES.map((c) => [`--c${c}`, String(Math.max(colonnes[c], 2))])
-  ) as React.CSSProperties;
-  // Extrémités de planche : début et fin de chaque rangée, dernière rangée comprise.
-  const attributs = (i: number) =>
-    Object.fromEntries(
-      COLONNES.flatMap((c) => {
-        const k = colonnes[c];
-        return [
-          [`data-d${c}`, i % k === 0 ? "" : undefined],
-          [`data-f${c}`, i % k === k - 1 || i === n - 1 ? "" : undefined],
-        ];
-      })
-    );
-
+  const emaux = EMAUX[univers];
   return (
-    <div ref={refRayon} className="rayon mb-14 sm:mb-20" style={style} data-testid="etagere">
+    <ul ref={refMur} className="mur" data-n={Math.min(produits.length, 3)} data-testid="etagere">
       {produits.map((p, i) => (
-        <div key={p.slug} className="case" {...attributs(i)}>
-          <ObjetSurPlanche produit={p} univers={univers} onPrendre={onPrendre} prioritaire={i < 4} />
-        </div>
+        <Alveole
+          key={p.slug}
+          produit={p}
+          i={i}
+          phare={i === 0 && produits.length > 1}
+          forme={i % 2 === 0 ? "khatam" : "losange"}
+          email={emaux[i % 2]}
+          onPrendre={onPrendre}
+        />
       ))}
-    </div>
+    </ul>
   );
 }
 
-function ObjetSurPlanche({
+function Alveole({
   produit: p,
-  univers,
+  i,
+  phare,
+  forme,
+  email,
   onPrendre,
-  prioritaire,
 }: {
   produit: ProduitVue;
-  univers: Univers;
+  i: number;
+  phare: boolean;
+  forme: "khatam" | "losange";
+  email: string;
   onPrendre: (slug: string) => void;
-  prioritaire: boolean;
 }) {
-  const enfants = univers === "enfants";
-  const couleur = p.materiaux[0]?.couleurs[0]?.hex;
-  // L'objet garde sa taille relative ; sa boîte reste carrée (viewBox des aperçus).
-  // Plancher d'affichage : une petite pièce reste lisible, sa cote dit sa vraie taille.
-  const taille = `max(${Math.round(p.echelle * 92)}%, 76px)`;
-  // Cote sur l'axe qui fixe la taille : toujours côté Auto & Moto, pour une petite pièce côté Enfants.
-  const cote =
-    p.cotes_mm && (!enfants || p.agrandi)
-      ? p.cotes_mm[2] >= p.cotes_mm[0]
-        ? ({ axe: "h", valeur: p.cotes_mm[2] } as const)
-        : ({ axe: "l", valeur: p.cotes_mm[0] } as const)
-      : null;
+  const ref = useRef<HTMLLIElement>(null);
+  const onImprime = () => IMPRIMES.add(p.slug);
+
+  // Une alvéole sous la ligne de flottaison attend d'être vue pour s'imprimer ;
+  // un objet déjà imprimé (retour par un filtre) ne se réimprime pas.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (IMPRIMES.has(p.slug)) {
+      el.dataset.fait = "";
+      return;
+    }
+    if (mouvementReduit() || typeof IntersectionObserver === "undefined") {
+      IMPRIMES.add(p.slug);
+      return;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    el.dataset.etat = "attente";
+    const io = new IntersectionObserver(
+      (entrees) => {
+        if (entrees.some((e) => e.isIntersecting)) {
+          el.dataset.etat = "joue";
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [p.slug]);
+
   return (
-    <button
-      type="button"
-      data-objet={p.slug}
-      data-testid={`objet-${p.slug}`}
-      onClick={() => onPrendre(p.slug)}
-      aria-haspopup="dialog"
-      className="prendre group flex w-full cursor-pointer flex-col text-center"
+    <li
+      ref={ref}
+      className="alveole-mur"
+      data-forme={forme}
+      data-email={email}
+      data-phare={phare || undefined}
+      style={{ "--i": i } as React.CSSProperties}
     >
-      <span className="socle w-full px-3 sm:px-5">
-        <span className="relative flex h-full w-full items-end justify-center">
-          <span aria-hidden="true" className="ombre" style={{ width: `calc(${taille} * 0.8)` }} />
-          <span className="relative flex aspect-square items-end justify-center" style={{ height: taille }}>
-            <span className="objet flex size-full items-end justify-center">
-              <ObjetVisuel
-                slug={p.slug}
-                univers={univers}
-                image={p.image}
-                couleur={couleur}
-                prioritaire={prioritaire}
-                className="size-full"
-              />
-            </span>
-            {cote && <CoteObjet slug={p.slug} axe={cote.axe} valeur={cote.valeur} />}
+      <button
+        type="button"
+        data-objet={p.slug}
+        data-testid={`objet-${p.slug}`}
+        onClick={() => onPrendre(p.slug)}
+        aria-haspopup="dialog"
+        className="alveole-bouton"
+      >
+        <span className="alveole-forme" aria-hidden="true">
+          <span className="alveole-strates" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- export statique, image déjà dimensionnée par l'Atelier */}
+          <img
+            src={p.visuel.src}
+            srcSet={p.visuel.srcSet ?? undefined}
+            sizes={phare ? "(max-width: 1079px) 45vw, 560px" : "(max-width: 1079px) 45vw, 300px"}
+            alt=""
+            loading={i < 4 ? "eager" : "lazy"}
+            fetchPriority={i < 2 ? "high" : undefined}
+            decoding="async"
+            draggable={false}
+            className="alveole-objet"
+            onAnimationEnd={(e) => {
+              if (e.animationName === "alveole-objet") onImprime();
+            }}
+          />
+          <span className="alveole-buse" />
+        </span>
+        <span className="alveole-legende">
+          <span className="alveole-titre">{p.nom}</span>
+          <span className="alveole-infos">
+            <span>{p.etiquette}</span>
+            <b>{formatPrix(p.prix_dh)}</b>
           </span>
         </span>
-      </span>
-      <span aria-hidden="true" className="planche w-full" />
-      <span className="flex flex-col gap-0.5 px-2 pt-4 sm:px-4">
-        <span className="nom text-[15px] leading-tight font-bold text-balance sm:text-[17px]">{p.nom}</span>
-        {enfants ? (
-          <span className="font-mono text-[14px] text-muted-foreground tabular-nums">{formatPrix(p.prix_dh)}</span>
-        ) : (
-          <span className="font-mono text-[13px] text-muted-foreground tabular-nums">
-            <span className="hidden sm:inline">{p.etiquette} · </span>
-            <span className="text-neon">{formatPrix(p.prix_dh)}</span>
-          </span>
-        )}
-      </span>
-    </button>
+      </button>
+    </li>
   );
 }
 
@@ -352,30 +367,25 @@ function EtatVide({ univers, filtre, onToutVoir }: { univers: Univers; filtre: s
   const enfants = univers === "enfants";
   const message = `Bonjour ${MARQUE.nom}, j'ai un projet sur-mesure pour l'univers ${LIBELLE_UNIVERS[univers]} (${filtre.toLowerCase()}) : `;
   return (
-    <div className="mb-14 sm:mb-20" data-testid="etagere-vide">
-      <div className="flex min-h-[150px] flex-col items-start justify-end gap-3 pb-6 sm:min-h-[220px] sm:items-center sm:text-center">
-        <p className="text-[26px] leading-tight font-extrabold tracking-[-0.6px] text-balance sm:text-[32px]">
-          {enfants ? "Cette planche attend ses premiers objets." : "Ce rayon attend ses premières pièces."}
+    <div className="etagere-vide" data-testid="etagere-vide">
+      <Khatam className="etagere-vide-khatam" epaisseur={0.8} />
+      <div className="etagere-vide-texte">
+        <p className="etagere-vide-titre">
+          {enfants ? "Cette alvéole attend ses premiers objets." : "Ce rayon attend ses premières pièces."}
         </p>
-        <p className="max-w-[52ch] text-[17px] leading-normal text-muted-foreground">
-          Rien pour « {filtre} » sur l&apos;étagère pour l&apos;instant. Décrivez-nous ce qu&apos;il vous faut : nous pouvons le
-          concevoir et l&apos;imprimer sur-mesure.
+        <p>
+          Rien pour « {filtre} » sur l&apos;étagère pour l&apos;instant. Décrivez-nous ce qu&apos;il vous faut : nous
+          pouvons le concevoir et l&apos;imprimer sur-mesure.
         </p>
-      </div>
-      <div aria-hidden="true" className={cn("planche", enfants ? "rounded-md border-x-2" : "")} />
-      <div className="flex flex-wrap gap-3 pt-6 sm:justify-center">
-        <a
-          href={lienWhatsApp(message)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bouton-plein"
-        >
-          Décrire mon idée sur WhatsApp
-          <span className="masque"> (nouvel onglet)</span>
-        </a>
-        <button type="button" onClick={onToutVoir} className="bouton-contour">
-          Voir toute l&apos;étagère
-        </button>
+        <div className="etagere-vide-actions">
+          <a href={lienWhatsApp(message)} target="_blank" rel="noopener noreferrer" className="bouton-plein">
+            Décrire mon idée sur WhatsApp
+            <span className="masque"> (nouvel onglet)</span>
+          </a>
+          <button type="button" onClick={onToutVoir} className="bouton-contour">
+            Voir toute l&apos;étagère
+          </button>
+        </div>
       </div>
     </div>
   );

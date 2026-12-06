@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 import { CLE_PANIER } from "@/lib/panier";
 import { CLE_DERNIERE_DEMANDE } from "@/lib/commande";
 import type { Univers } from "@/lib/schemas/produit";
-import { cn } from "@/lib/utils";
+import { EnTete } from "../EnTete";
 import { Fleche } from "../Fleche";
-import { Logo } from "../Logo";
+import { PiedDePage } from "../PiedDePage";
 import "./boutique.css";
 
 /**
@@ -37,22 +37,18 @@ export function CadreBoutique({
       data-univers={univers}
       data-boutique=""
       suppressHydrationWarning
-      className="cadre-boutique min-h-dvh bg-background pb-16 text-foreground sm:pb-20"
+      className="vitrine enduit cadre-boutique"
     >
       <script dangerouslySetInnerHTML={{ __html: pose }} />
-      <header className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-4 sm:px-10 sm:py-[22px]">
-        <Logo univers={univers} />
-        <Link
-          href={retour}
-          className={cn(
-            "inline-flex h-[46px] items-center gap-2 rounded-full border-(length:--border-width) border-input px-4 text-[15px] font-semibold transition-colors hover:bg-muted sm:px-[18px]"
-          )}
-        >
+      <EnTete univers={univers} />
+      <div className="boutique-page boutique-page-commande">
+        <Link href={retour} className="lien-retour">
           <Fleche sens="gauche" className="size-4" />
           {univers ? "Retour à l'étagère" : "Accueil"}
         </Link>
-      </header>
-      {children}
+        {children}
+      </div>
+      <PiedDePage />
     </div>
   );
 }

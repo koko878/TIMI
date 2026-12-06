@@ -3,9 +3,6 @@ import type { Metadata, Viewport } from "next";
 // Familjen Grotesk pour les titres, Hanken Grotesk pour le texte.
 import "@fontsource-variable/familjen-grotesk/wght.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
-// Space Mono : prix et cotes des écrans de la boutique (second passage à venir).
-import "@fontsource/space-mono/latin-400.css";
-import "@fontsource/space-mono/latin-700.css";
 // Styles de lettres du configurateur : les fichiers ne sont téléchargés
 // que lorsqu'un texte les utilise.
 import "@fontsource-variable/baloo-2/index.css";

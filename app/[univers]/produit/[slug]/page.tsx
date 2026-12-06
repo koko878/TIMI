@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BandeauReassurance } from "@/components/timi/BandeauReassurance";
-import { EnTeteUnivers } from "@/components/timi/EnTeteUnivers";
+import { EnTete } from "@/components/timi/EnTete";
 import { Fleche } from "@/components/timi/Fleche";
+import { PiedDePage } from "@/components/timi/PiedDePage";
 import { FicheProduit } from "@/components/timi/boutique/FicheProduit";
 import { vuesProduits } from "@/components/timi/boutique/vue.server";
 import { lireSettings, produitsPublies } from "@/lib/catalogue";
@@ -48,28 +49,26 @@ export default async function PageProduit({ params }: PageProps<"/[univers]/prod
   const enfants = p.univers === "enfants";
 
   return (
-    <div data-boutique="">
-      <EnTeteUnivers univers={p.univers} retour={{ href: `/${p.univers}/etagere/`, label: "L'étagère" }} />
-      <main className="mx-auto max-w-[1360px] px-4 pt-1 sm:px-10 sm:pt-4">
-        <Link
-          href={`/${p.univers}/etagere/`}
-          className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-semibold underline-offset-4 hover:underline sm:mb-6"
-        >
+    <div className={enfants ? "vitrine enduit" : "vitrine enduit mur-ardoise"} data-boutique="">
+      <EnTete univers={p.univers} courante={p.univers} />
+      <main className="boutique-page boutique-page-produit">
+        <Link href={`/${p.univers}/etagere/`} className="lien-retour">
           <Fleche sens="gauche" className="size-4" />
-          {enfants ? "Tous les objets de l'étagère" : "Toutes les pièces de l'atelier"}
+          {enfants ? "Tous les objets de l'étagère" : "Toutes les pièces de l'étagère"}
         </Link>
-        <article className="mb-12 sm:mb-16">
+        <article>
           <FicheProduit produit={p} mode="page" titreId="titre-produit" />
         </article>
-        <BandeauReassurance
-          encadre
-          elements={
-            enfants
-              ? ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison partout au Maroc"]
-              : ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Aucune pièce de sécurité"]
-          }
-        />
       </main>
+      <BandeauReassurance
+        className="univers-reassurance"
+        elements={
+          enfants
+            ? ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison partout au Maroc"]
+            : ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Aucune pièce de sécurité"]
+        }
+      />
+      <PiedDePage />
     </div>
   );
 }
