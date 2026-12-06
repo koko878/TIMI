@@ -1,129 +1,101 @@
 import Link from "next/link";
-import { BandeauReassurance } from "@/components/timi/BandeauReassurance";
-import { EtoileImprimee, LINA, PrenomStrie, SupportGuidonCote } from "@/components/timi/Dessins";
+import { EmauxFusion } from "@/components/ui/emaux-fusion";
+import { MosaiqueAlveoles } from "@/components/ui/mosaique-alveoles";
+import { EnTete } from "@/components/timi/EnTete";
 import { Fleche } from "@/components/timi/Fleche";
-import { Impression } from "@/components/timi/Impression";
-import { Logo } from "@/components/timi/Logo";
-import { trouverProduit } from "@/lib/catalogue";
-import { formatPrix } from "@/lib/format";
+import { HerosAccueil } from "@/components/timi/HerosAccueil";
+import { PiedDePage } from "@/components/timi/PiedDePage";
+import { objetsVitrine } from "@/components/timi/vitrine.server";
+import { lienWhatsApp } from "@/lib/commande";
 import { MARQUE } from "@/lib/marque";
 
+/** Objets de la niche, dans l'ordre du défilement automatique. */
+const NICHE = ["fusee-tirelire", "support-telephone-guidon", "veilleuse-lune", "boitier-electronique-etanche"];
+/** Aperçu de l'étagère : l'objet phare, puis les autres. */
+const PHARE = "dragon-articule";
+const ETAGERE = ["veilleuse-lune", "support-telephone-guidon", "fusee-tirelire", "boitier-electronique-etanche"];
+
 /**
- * Accueil : la thèse, puis les deux univers (maquette design/maquettes/Main.dc.html).
- * Chaque panneau montre un objet qui se fabrique sous les yeux : le prénom LINA
- * s'imprime couche par couche, le support guidon se trace et se cote.
+ * Accueil, direction « mâalem numérique » (.impeccable/surfaces/app-page-tsx.md) :
+ * la niche d'atelier où l'objet s'imprime, les deux portes d'univers, l'étagère
+ * en alvéoles, puis le sur-mesure.
  */
 export default function Accueil() {
-  // Le support guidon dessiné est le vrai produit du catalogue : son prix en vient.
-  const support = trouverProduit("auto-moto", "support-telephone-guidon");
+  const niche = objetsVitrine(NICHE);
+  const [phare] = objetsVitrine([PHARE]);
+  const etagere = objetsVitrine(ETAGERE);
+  const idee = lienWhatsApp(`Bonjour ${MARQUE.nom}, j'ai une idée d'objet à vous décrire.`);
+  const montreRendus = [phare, ...etagere, ...niche].some((o) => o?.rendu);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-papier text-encre">
-      <header className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-8 sm:pt-6 lg:px-10">
-        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <Logo />
-          <span className="truncate pt-0.5 text-[13px] font-semibold text-encre-douce sm:text-base">{MARQUE.signature}</span>
-        </div>
-        <nav aria-label="Informations">
-          <Link
-            href="/comment-ca-marche/"
-            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-1 text-sm font-semibold underline decoration-rose hover:decoration-encre sm:text-base"
-          >
-            Comment ça marche
-          </Link>
-        </nav>
-      </header>
+    <div className="vitrine enduit">
+      <EnTete />
+      <main>
+        <HerosAccueil objets={niche} lienIdee={idee} />
 
-      <main className="flex flex-1 flex-col gap-5 px-3 pt-5 pb-3 sm:gap-6 sm:px-5 sm:pt-8 sm:pb-5">
-        <div className="flex flex-col gap-3 px-1 sm:px-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-5">
-          <h1 className="text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[4rem] lg:text-[clamp(4rem,4.75vw,5.5rem)]">
-            Votre idée devient un objet.
-          </h1>
-          <p className="max-w-[36ch] text-[17px] leading-snug text-encre-douce sm:text-lg lg:max-w-none lg:pb-1 lg:text-right">
-            <span className="lg:block">Imprimé en 3D à la commande, au Maroc.</span>{" "}
-            <span className="lg:block">Vous payez à la livraison.</span>
+        <section id="etagere" className="etagere-apercu glacure" aria-labelledby="titre-etagere">
+          <div className="etagere-tete">
+            <h2 id="titre-etagere">Sur l&apos;étagère, prêts à imprimer.</h2>
+            <div className="etagere-intro">
+              <p>Des objets à prix fixe, dans la couleur de filament de votre choix.</p>
+              <ul className="etagere-liens">
+                <li>
+                  <Link href="/enfants/etagere/">
+                    Étagère Enfants
+                    <Fleche className="size-4" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/auto-moto/etagere/">
+                    Étagère Auto &amp; Moto
+                    <Fleche className="size-4" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+          {phare && <MosaiqueAlveoles phare={phare} objets={etagere} />}
+          <p className="mention-apercu">
+            {montreRendus ? "Aperçus 3D, rendus finaux à venir." : "Silhouettes provisoires, rendus à venir."}
           </p>
-        </div>
+        </section>
 
-        <div className="flex flex-1 flex-col gap-3 sm:gap-4 lg:min-h-[30rem] lg:flex-row">
-          {/* Univers Enfants */}
-          <Link
-            href="/enfants/"
-            data-univers="enfants"
-            className="group relative isolate flex min-h-[40svh] flex-1 flex-col gap-4 overflow-hidden rounded-[28px] bg-soleil p-5 text-encre sm:rounded-geant sm:p-10 lg:p-12"
-          >
-            <EtoileImprimee
-              id="accueil"
-              className="absolute top-4 right-5 w-11 rotate-12 sm:top-9 sm:right-12 sm:w-[4.5rem]"
-            />
-            <div className="flex flex-1 items-center justify-center pt-4 sm:pt-6">
-              <Impression
-                couches={30}
-                duree={1700}
-                buse="#141414"
-                className="w-full max-w-[34rem] lg:max-w-[40rem] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:-translate-y-1.5"
-              >
-                <PrenomStrie id="lina" lettres={LINA} />
-              </Impression>
+        <section id="sur-mesure" className="sur-mesure" aria-labelledby="titre-sur-mesure">
+          <EmauxFusion className="sur-mesure-emaux" />
+          <div className="sur-mesure-texte">
+            <h2 id="titre-sur-mesure">De votre dessin à l&apos;objet.</h2>
+            <p className="sur-mesure-chapo">
+              Un dessin d&apos;enfant, une photo de la pièce cassée, quelques cotes : c&apos;est assez pour commencer.
+              Nous étudions votre idée et vous envoyons un devis avant toute fabrication.
+            </p>
+            <dl className="sur-mesure-apports">
+              <div>
+                <dt>Un dessin</dt>
+                <dd>Le personnage de votre enfant, un prénom, une forme griffonnée.</dd>
+              </div>
+              <div>
+                <dt>Des photos</dt>
+                <dd>La pièce cassée ou introuvable, sous plusieurs angles.</dd>
+              </div>
+              <div>
+                <dt>Des cotes</dt>
+                <dd>Longueur, largeur, hauteur, diamètre de fixation, au millimètre si possible.</dd>
+              </div>
+            </dl>
+            <div className="sur-mesure-actions">
+              <a className="bouton-safran" href={idee} target="_blank" rel="noopener noreferrer">
+                Décrivez votre idée
+                <Fleche className="size-[18px]" />
+                <span className="masque"> (ouvre WhatsApp dans un nouvel onglet)</span>
+              </a>
+              <Link className="lien-trait" href="/comment-ca-marche/">
+                Comment ça marche
+              </Link>
             </div>
-            <div className="relative flex flex-col items-start gap-2 sm:gap-4">
-              <h2 className="text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-[4rem] lg:text-[5rem]">
-                Enfants
-              </h2>
-              <p className="max-w-[30rem] text-base leading-[1.45] sm:text-xl">
-                Jouets, déco de chambre, prénoms lumineux et créations faites à partir de leurs dessins.
-              </p>
-              <span className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-encre px-6 text-[17px] font-semibold text-white sm:min-h-14 sm:px-7 sm:text-lg">
-                Entrer dans l&apos;univers
-                <Fleche className="size-5 text-soleil motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link>
-
-          {/* Univers Auto & Moto. Le focus est tracé en encre : il se pose sur le papier. */}
-          <Link
-            href="/auto-moto/"
-            data-univers="auto-moto"
-            className="group grille relative isolate flex min-h-[40svh] flex-1 flex-col gap-4 overflow-hidden rounded-[28px] bg-nuit p-5 text-craie [--grille-trait:rgb(198_255_61/0.09)] [--ring:#141414] sm:rounded-geant sm:p-10 lg:p-12"
-          >
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 pt-2">
-              <Impression
-                mode="trace"
-                duree={1400}
-                delai={450}
-                className="w-[min(100%,15rem)] sm:w-[min(100%,26rem)]"
-              >
-                <SupportGuidonCote />
-              </Impression>
-              {support && (
-                <p className="text-sm text-acier-clair sm:text-[15px]">
-                  {support.nom}, <span className="font-mono font-bold text-neon">{formatPrix(support.prix_dh)}</span>
-                </p>
-              )}
-            </div>
-            <div className="relative flex flex-col items-start gap-2 sm:gap-4">
-              <h2 className="text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-[4rem] lg:text-[5rem]">
-                Auto &amp; Moto
-              </h2>
-              <p className="max-w-[30rem] text-base leading-[1.45] text-acier-clair sm:text-xl">
-                Accessoires, pièces introuvables et pièces conçues sur-mesure pour votre véhicule.
-              </p>
-              <span className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-neon px-6 text-[17px] font-semibold text-nuit sm:min-h-14 sm:px-7 sm:text-lg">
-                Entrer dans l&apos;univers
-                <Fleche className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link>
-        </div>
+          </div>
+        </section>
       </main>
-
-      <footer className="px-4 pt-2 pb-6 sm:pb-8">
-        <BandeauReassurance elements={["Paiement à la livraison", "Livraison partout au Maroc", "Imprimé à la commande dans notre atelier"]}>
-          <Link href="/comment-ca-marche/" className="underline decoration-rose hover:decoration-encre">
-            Comment ça marche
-          </Link>
-        </BandeauReassurance>
-      </footer>
+      <PiedDePage />
     </div>
   );
 }

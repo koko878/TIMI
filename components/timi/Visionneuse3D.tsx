@@ -72,12 +72,17 @@ function Modele({ url, couleur, onPret }: { url: string; couleur?: string; onPre
   useEffect(() => {
     if (!couleur) return;
     const teinte = new Color(couleur);
+    // Seules les mailles imprimées prennent la couleur du filament ; les creux
+    // (fentes, gravures) sont assombris ; les composants (inox, laiton, joints)
+    // gardent leur matière.
+    const creux = teinte.clone().multiplyScalar(0.55);
     clone.traverse((o) => {
-      if (!(o instanceof Mesh)) return;
+      if (!(o instanceof Mesh) || o.userData.imprime === false) return;
+      const couleurMaille = o.userData.role === "creux" ? creux : teinte;
       const appliquer = (m: Material) => {
         if (m instanceof MeshStandardMaterial) {
           const copie = m.clone();
-          copie.color = teinte;
+          copie.color = couleurMaille;
           return copie;
         }
         return m;

@@ -26,7 +26,8 @@ test.describe("Parcours étagère Enfants", () => {
 
     // Accueil → univers Enfants → étagère
     await aller(page, "./");
-    await page.locator('a[href$="/enfants/"]').first().click();
+    // Sur mobile, les rubriques de l'en-tête sont repliées dans le menu : on prend le premier lien visible.
+    await page.locator('a[href$="/enfants/"]:visible').first().click();
     await expect(page).toHaveURL(/\/enfants\/$/);
     await page.locator('a[href$="/enfants/etagere/"]').first().click();
     await expect(page).toHaveURL(/\/enfants\/etagere\/$/);

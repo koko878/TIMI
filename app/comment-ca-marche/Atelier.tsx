@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Impression } from "@/components/timi/Impression";
-import { cn } from "@/lib/utils";
 
 type Mode = "etagere" | "perso";
 type Texte = { vous: string; nous: string };
@@ -16,7 +15,8 @@ type Poste = {
 };
 
 /**
- * Les cinq postes de l'atelier (maquette CommentCaMarche, logique renderVals).
+ * Les cinq postes de l'atelier (maquette CommentCaMarche, logique renderVals),
+ * la seule séquence numérotée du site : l'ordre est l'information.
  * Aucun délai n'est affiché : ils ne sont pas encore décidés (PRODUCT.md).
  */
 const POSTES: readonly Poste[] = [
@@ -101,38 +101,22 @@ export function Atelier() {
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Choisir le parcours"
-        className="mb-6 inline-flex gap-1 rounded-full border-2 border-encre bg-white p-1.5"
-      >
+      <div role="group" aria-label="Choisir le parcours" className="atelier-modes">
         {MODES.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            aria-pressed={mode === m.id}
-            onClick={() => choisirMode(m.id)}
-            className={cn(
-              "min-h-11 rounded-full px-5 text-base font-bold transition-colors sm:px-6",
-              mode === m.id ? "bg-encre text-white" : "text-encre hover:bg-creme"
-            )}
-          >
+          <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => choisirMode(m.id)}>
             {m.libelle}
           </button>
         ))}
       </div>
 
-      <section
-        aria-label="L'atelier"
-        className="grille rounded-[28px] bg-nuit p-4 text-craie [--ring:#c6ff3d] [--grille-pas:28px] [--grille-trait:rgb(198_255_61/0.06)] sm:rounded-geant sm:p-10"
-      >
-        <p className="mb-5 px-1 text-[15px] text-acier-clair sm:mb-8 sm:text-base">
+      <section aria-label="L'atelier" className="atelier-postes glacure">
+        <p className="atelier-note">
           {mode === "perso"
             ? "Le sur-mesure passe par les cinq postes."
-            : "L'étagère saute le design et la validation : l'objet est déjà conçu."}
+            : "L'étagère saute le design et la validation : l'objet est déjà conçu."}
         </p>
 
-        <ol className="grid gap-2 sm:gap-3 md:grid-cols-5 md:gap-4">
+        <ol>
           {POSTES.map((p) => {
             const ok = actif(p, mode);
             const on = ok && p.n === sel;
@@ -143,45 +127,27 @@ export function Atelier() {
                   aria-pressed={on}
                   aria-disabled={!ok || undefined}
                   onClick={() => ok && setSel(p.n)}
-                  className={cn(
-                    "relative flex w-full items-center gap-4 rounded-2xl border p-3.5 text-left transition-[background-color,border-color,box-shadow,color] sm:p-4",
-                    "md:min-h-52 md:flex-col md:items-start md:justify-between md:gap-5 md:rounded-3xl md:p-5",
-                    on
-                      ? "border-neon bg-surface-2 shadow-[0_10px_30px_-12px_rgb(198_255_61/0.35)]"
-                      : ok
-                        ? "border-trait bg-surface hover:border-trait-fort hover:bg-surface-2"
-                        : "cursor-not-allowed border-dashed border-trait bg-transparent text-acier-fonce"
-                  )}
+                  className="poste"
+                  data-etat={!ok ? "saute" : on ? "affiche" : undefined}
                 >
-                  <span className={cn("w-7 font-mono text-lg font-bold md:w-auto md:text-[22px]", ok ? "text-rose" : "text-acier-fonce")}>
-                    {p.n}
+                  <span className="poste-numero" aria-hidden="true">
+                    <span>{Number(p.n)}</span>
                   </span>
+                  <span className="masque">Poste {Number(p.n)} : </span>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={cn("size-8 shrink-0 md:size-14", ok ? "text-neon" : "text-acier-fonce")}
+                    className="poste-icone"
                   >
                     <path d={p.icone} />
                   </svg>
-                  <span className="flex flex-1 items-center justify-between gap-3 md:w-full md:flex-none">
-                    <span className={cn("text-lg font-bold md:text-[22px] md:leading-tight", ok ? "text-craie" : "text-acier-fonce")}>
-                      {p.nom}
-                    </span>
-                    {!ok ? (
-                      <span className="rounded-full border border-dashed border-trait-fort px-2.5 py-0.5 text-[13px] text-acier md:absolute md:top-5 md:right-5">
-                        Sauté
-                      </span>
-                    ) : on ? (
-                      <span aria-hidden="true" className="rounded-full bg-neon px-2.5 py-0.5 text-[13px] font-semibold text-nuit md:absolute md:top-5 md:right-5">
-                        Affiché
-                      </span>
-                    ) : null}
-                  </span>
+                  <span className="poste-nom">{p.nom}</span>
+                  {!ok && <span className="poste-saute">Sauté</span>}
                 </button>
               </li>
             );
@@ -189,43 +155,35 @@ export function Atelier() {
         </ol>
       </section>
 
-      <section
-        aria-live="polite"
-        aria-labelledby="poste-courant"
-        className="mt-5 grid gap-4 rounded-[28px] border-2 border-encre bg-white p-5 sm:mt-7 sm:rounded-[2rem] sm:p-10 lg:grid-cols-[1.1fr_1fr_1fr] lg:gap-6"
-      >
-        <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-          <Impression key={`${mode}-${courant.n}`} couches={18} duree={900} buse="#3D5AFE" className="shrink-0">
-            <span className="flex size-20 items-center justify-center rounded-3xl border-2 border-encre bg-soleil couches sm:size-24">
+      <section aria-live="polite" aria-labelledby="poste-courant" className="atelier-detail">
+        <div className="atelier-detail-tete">
+          <Impression key={`${mode}-${courant.n}`} couches={18} duree={900} buse="#E3A21A" className="shrink-0">
+            <span className="atelier-detail-icone">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#141414"
-                strokeWidth="1.6"
+                stroke="currentColor"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="size-11 sm:size-12"
               >
                 <path d={courant.icone} />
               </svg>
             </span>
           </Impression>
-          <h2
-            id="poste-courant"
-            className="flex flex-wrap items-baseline gap-x-3 text-[2.25rem] leading-none font-extrabold tracking-[-0.035em] sm:text-[3.25rem]"
-          >
-            <span className="font-mono text-[0.6em] font-bold tracking-normal text-rose-ombre">{courant.n}</span>
-            <span>{courant.nom}</span>
+          <h2 id="poste-courant">
+            <span className="masque">Poste {Number(courant.n)} : </span>
+            {courant.nom}
           </h2>
         </div>
-        <div className="rounded-3xl bg-[#ffe3ef] p-5 sm:p-6">
-          <h3 className="mb-2 text-base font-bold">Ce que vous faites</h3>
-          <p className="text-lg leading-[1.45] font-semibold sm:text-[19px]">{texte.vous}</p>
+        <div className="atelier-vous">
+          <h3>Ce que vous faites</h3>
+          <p>{texte.vous}</p>
         </div>
-        <div className="rounded-3xl bg-nuit p-5 text-craie sm:p-6">
-          <h3 className="mb-2 text-base font-bold text-neon">Ce que nous faisons</h3>
-          <p className="text-lg leading-[1.45] font-semibold sm:text-[19px]">{texte.nous}</p>
+        <div className="atelier-nous">
+          <h3>Ce que nous faisons</h3>
+          <p>{texte.nous}</p>
         </div>
       </section>
     </>

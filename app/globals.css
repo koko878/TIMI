@@ -2,13 +2,22 @@
 @import "tw-animate-css";
 
 /*
- * TIMI : tokens des deux univers.
+ * TIMI : le monde « mâalem numérique » (direction A, .impeccable/surfaces/app-page-tsx.md).
  *
- * 1. Palette brute (@theme) : utilisable partout (bg-rose, text-neon…).
- * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs neutres
- *    sur :root (accueil), remappées par l'attribut data-univers="enfants" |
- *    "auto-moto" posé sur un conteneur. Les composants shadcn et 21st.dev
- *    suivent automatiquement l'univers dans lequel ils sont placés.
+ * Un mur en enduit de chaux, des régions d'émail (vert zellige, cobalt de Fès,
+ * bleu nuit), du blanc d'émail, du safran réservé à l'action. Deux humeurs
+ * d'une même maison : Enfants (zellige, cobalt) et Auto & Moto (émail bleu
+ * nuit, métal, lumière froide). Consigne d'Hamza : « pas trop de noir » ; le
+ * noir n'est qu'un trait ou un texte, jamais une grande surface.
+ *
+ * 1. Palette brute (@theme) : bg-zellige, text-email, bg-safran…
+ * 2. Variables sémantiques shadcn (--background, --primary…) : valeurs du mur
+ *    de chaux sur :root, remappées par l'attribut data-univers="enfants" |
+ *    "auto-moto" posé sur un conteneur.
+ * 3. Alias de compatibilité : les anciens noms (creme, papier, nuit, surface,
+ *    neon, rose…) restent définis pour les écrans de la boutique, refaits
+ *    dans un second passage. Ils pointent vers le nouveau monde quand un
+ *    équivalent existe (creme et papier → chaux, nuit et surface → bleu nuit).
  */
 
 @custom-variant enfants (&:where([data-univers="enfants"], [data-univers="enfants"] *));
@@ -16,140 +25,170 @@
 
 @theme {
   /* Polices auto-hébergées (@fontsource, importées dans app/layout.tsx). */
-  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-titre: "Familjen Grotesk Variable", "Familjen Grotesk", "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
   --font-ronde: "Baloo 2 Variable", "Baloo 2", system-ui, sans-serif;
   --font-attachee: "Pacifico", cursive;
 
-  /* Univers Enfants */
-  --color-creme: #fff6dc;
-  --color-creme-fonce: #f1e6c8;
-  --color-encre: #141414;
-  --color-encre-douce: #4a4740;
+  /* Le mur : enduit de chaux, encre */
+  --color-chaux: #eae3d6;
+  --color-chaux-2: #e1d8c8;
+  --color-chaux-filet: #c9beac;
+  --color-chaux-trait: #8c8170; /* filet porteur de sens : 3:1 sur la chaux */
+  --color-encre: #1a1915;
+  --color-encre-2: #544d42;
+
+  /* Émaux Enfants */
+  --color-zellige: #0e5a47;
+  --color-zellige-profond: #083b2f;
+  --color-zellige-clair: #2e7a66;
+  --color-cobalt: #1d3fa6;
+  --color-cobalt-profond: #132b78;
+  --color-cobalt-texte: #d3dbf5;
+  --color-email: #f5f1e8;
+  --color-email-2: #cfe1d9;
+
+  /* L'action */
+  --color-safran: #e3a21a;
+  --color-safran-clair: #edb03a;
+  --color-safran-fonce: #c98a0b;
+
+  /* Émail bleu nuit, métal, lumière froide (Auto & Moto) */
+  --color-nuit: #1b2f45;
+  --color-nuit-profonde: #13233a;
+  --color-nuit-claire: #2a4560;
+  --color-nuit-filet: #3d5470;
+  --color-metal: #aeb5bb;
+  --color-givre: #e6ecf1;
+  /* Vert acide : réservé aux états actifs de l'univers Auto & Moto. */
+  --color-neon: #c6ff3d;
+
+  /* Alias de compatibilité (écrans de la boutique, second passage à venir) */
+  --color-papier: #eae3d6;
+  --color-creme: #eae3d6;
+  --color-creme-fonce: #e1d8c8;
+  --color-encre-douce: #544d42;
+  --color-surface: #22384f;
+  --color-surface-2: #2a4560;
+  --color-trait: #3d5470;
+  --color-trait-fort: #536b86;
+  --color-acier: #aeb5bb;
+  --color-acier-clair: #c4cbd1;
+  --color-acier-fonce: #7d8a97;
+  --color-craie: #f2f2ee;
+  /* Aplats de filament de l'ancien monde pop : à retirer avec le second passage. */
   --color-rose: #ff5da2;
   --color-rose-ombre: #c93a7c;
   --color-soleil: #ffc93c;
   --color-soleil-ombre: #d9a400;
-  --color-bleu: #3d5afe;
+  --color-bleu: #1d3fa6; /* alias : cobalt (lisible sur la chaux) */
   --color-bleu-ombre: #2236b0;
   --color-bleu-pale: #e3e8ff;
   --color-vert: #1fb57a;
-  --color-vert-ombre: #11845a;
+  --color-vert-ombre: #0e5a47; /* alias : zellige */
   --color-orange: #ff8a3d;
   --color-lilas: #b69cff;
 
-  /* Univers Auto & Moto */
-  --color-nuit: #0c0e11;
-  --color-surface: #15181c;
-  --color-surface-2: #1e2227;
-  --color-trait: #2a2f35;
-  --color-trait-fort: #3a4046;
-  --color-neon: #c6ff3d;
-  --color-acier: #9aa3ab;
-  --color-acier-clair: #b8bec4;
-  --color-acier-fonce: #6b737b;
-  --color-craie: #f2f2ee;
-
-  /* Accueil */
-  --color-papier: #faf7f0;
-
-  /* Rayons au-delà de l'échelle shadcn (panneaux des maquettes, 36 à 40 px) */
   --radius-panneau: 2.25rem;
   --radius-geant: 2.5rem;
+
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --radius: 1.5rem; /* 24 px */
-  --border-width: 2px;
+  --radius: 0.375rem; /* 6 px : la pierre est taillée, pas arrondie */
+  --border-width: 1px;
+  --gouttiere: clamp(16px, 3.4vw, 56px);
 
-  /* Accueil (neutre, papier) */
-  --background: #faf7f0;
-  --foreground: #141414;
-  --card: #ffffff;
-  --card-foreground: #141414;
-  --popover: #ffffff;
-  --popover-foreground: #141414;
-  --primary: #141414;
-  --primary-foreground: #ffffff;
-  --secondary: #ffc93c;
-  --secondary-foreground: #141414;
-  --muted: #f1e6c8;
-  --muted-foreground: #4a4740;
-  --accent: #ff5da2;
-  --accent-foreground: #141414;
-  --destructive: #c62828;
-  --border: #141414;
-  --input: #141414;
-  --ring: #3d5afe;
+  /* Mur de chaux */
+  --background: #eae3d6;
+  --foreground: #1a1915;
+  --card: #f5f1e8;
+  --card-foreground: #1a1915;
+  --popover: #f5f1e8;
+  --popover-foreground: #1a1915;
+  --primary: #0e5a47;
+  --primary-foreground: #f5f1e8;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #e1d8c8;
+  --muted-foreground: #544d42;
+  --accent: #e3a21a;
+  --accent-foreground: #1a1915;
+  --destructive: #b3261e;
+  --border: #8c8170;
+  --input: #8c8170;
+  --ring: #1a1915;
 
-  /* Motif signature : couleur des fines lignes de couches d'impression */
-  --couches-trait: rgb(0 0 0 / 0.12);
-  /* Grille fine Auto & Moto */
-  --grille-trait: rgb(198 255 61 / 0.08);
+  /* Motif signature : stries de plâtre taillé, couches d'impression */
+  --couches-trait: rgb(26 25 21 / 0.1);
+  /* Compatibilité : ancienne grille Auto & Moto, désormais des filets d'émail */
+  --grille-trait: rgb(174 181 187 / 0.07);
   --grille-pas: 32px;
 
-  /* Surfaces du navigateur (sélection, caret, barre de défilement) */
-  --selection: #ffc93c;
-  --selection-texte: #141414;
-  --defilement-pouce: #141414;
-  --defilement-piste: #f1e6c8;
+  /* Surfaces du navigateur */
+  --selection: #e3a21a;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #544d42;
+  --defilement-piste: #e1d8c8;
 }
 
 [data-univers="enfants"] {
-  --radius: 1.5rem;
-  --border-width: 2px;
-  --background: #fff6dc;
-  --foreground: #141414;
-  --card: #ffffff;
-  --card-foreground: #141414;
-  --popover: #fff6dc;
-  --popover-foreground: #141414;
-  --primary: #141414;
-  --primary-foreground: #ffffff;
-  --secondary: #ffc93c;
-  --secondary-foreground: #141414;
-  --muted: #f1e6c8;
-  --muted-foreground: #4a4740;
-  --accent: #ff5da2;
-  --accent-foreground: #141414;
-  --border: #141414;
-  --input: #141414;
-  --ring: #3d5afe;
-  --couches-trait: rgb(0 0 0 / 0.12);
-  --selection: #ff5da2;
-  --selection-texte: #141414;
-  --defilement-pouce: #141414;
-  --defilement-piste: #f1e6c8;
+  --radius: 0.375rem;
+  --border-width: 1px;
+  --background: #eae3d6;
+  --foreground: #1a1915;
+  --card: #f5f1e8;
+  --card-foreground: #1a1915;
+  --popover: #f5f1e8;
+  --popover-foreground: #1a1915;
+  --primary: #0e5a47;
+  --primary-foreground: #f5f1e8;
+  --secondary: #e3a21a;
+  --secondary-foreground: #1a1915;
+  --muted: #e1d8c8;
+  --muted-foreground: #544d42;
+  --accent: #e3a21a;
+  --accent-foreground: #1a1915;
+  --border: #8c8170;
+  --input: #8c8170;
+  --ring: #1a1915;
+  --couches-trait: rgb(26 25 21 / 0.1);
+  --selection: #e3a21a;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #0e5a47;
+  --defilement-piste: #e1d8c8;
   color-scheme: light;
 }
 
 [data-univers="auto-moto"] {
-  --radius: 1.5rem;
+  --radius: 0.375rem;
   --border-width: 1px;
-  --background: #0c0e11;
-  --foreground: #f2f2ee;
-  --card: #15181c;
-  --card-foreground: #f2f2ee;
-  --popover: #15181c;
-  --popover-foreground: #f2f2ee;
-  --primary: #c6ff3d;
-  --primary-foreground: #0c0e11;
-  --secondary: #1e2227;
-  --secondary-foreground: #f2f2ee;
-  --muted: #1e2227;
-  --muted-foreground: #9aa3ab;
+  --background: #1b2f45;
+  --foreground: #e6ecf1;
+  --card: #22384f;
+  --card-foreground: #e6ecf1;
+  --popover: #22384f;
+  --popover-foreground: #e6ecf1;
+  --primary: #e3a21a;
+  --primary-foreground: #1a1915;
+  --secondary: #2a4560;
+  --secondary-foreground: #e6ecf1;
+  --muted: #2a4560;
+  --muted-foreground: #aeb5bb;
   --accent: #c6ff3d;
-  --accent-foreground: #0c0e11;
-  --destructive: #ff6b6b;
-  --border: #2a2f35;
-  --input: #3a4046;
+  --accent-foreground: #1a1915;
+  --destructive: #ff8a80;
+  --border: #3d5470;
+  --input: #6b819a;
   --ring: #c6ff3d;
-  --couches-trait: rgb(255 255 255 / 0.06);
-  --grille-trait: rgb(198 255 61 / 0.08);
+  --couches-trait: rgb(230 236 241 / 0.07);
+  --grille-trait: rgb(174 181 187 / 0.06);
   --selection: #c6ff3d;
-  --selection-texte: #0c0e11;
-  --defilement-pouce: #3a4046;
-  --defilement-piste: #0c0e11;
+  --selection-texte: #1a1915;
+  --defilement-pouce: #6b819a;
+  --defilement-piste: #13233a;
   color-scheme: dark;
 }
 
@@ -173,11 +212,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 12px);
-  --radius-md: calc(var(--radius) - 8px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+  --radius-2xl: calc(var(--radius) + 18px);
 }
 
 /* Motif signature : fines lignes horizontales des couches d'impression. */
@@ -224,13 +263,13 @@
 
   /* La page d'un univers donne sa couleur au fond du document et à sa barre de défilement. */
   html:has(body [data-univers="enfants"]:not(a)) {
-    --background: #fff6dc;
-    --defilement-piste: #f1e6c8;
+    --background: #eae3d6;
+    --defilement-pouce: #0e5a47;
   }
   html:has(body [data-univers="auto-moto"]:not(a)) {
-    --background: #0c0e11;
-    --defilement-pouce: #3a4046;
-    --defilement-piste: #15181c;
+    --background: #1b2f45;
+    --defilement-pouce: #6b819a;
+    --defilement-piste: #13233a;
     color-scheme: dark;
   }
 
@@ -246,8 +285,8 @@
   }
 
   a {
-    text-underline-offset: 0.22em;
-    text-decoration-thickness: 2px;
+    text-underline-offset: 0.24em;
+    text-decoration-thickness: 1px;
   }
 
   /* Prix, cotes et mesures : chiffres de même largeur. */
@@ -261,6 +300,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-family: var(--font-titre);
   }
 
   p {
@@ -277,7 +317,7 @@
 
   /* Focus visible partout, à la couleur de l'univers. */
   :focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 

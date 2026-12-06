@@ -1,41 +1,59 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { LINA, PrenomStrie } from "@/components/timi/Dessins";
+import { EnTete } from "@/components/timi/EnTete";
 import { Fleche } from "@/components/timi/Fleche";
-import { Logo } from "@/components/timi/Logo";
+import { FilamentDiffere } from "@/components/timi/FilamentDiffere";
+import { PiedDePage } from "@/components/timi/PiedDePage";
+import { objetsVitrine } from "@/components/timi/vitrine.server";
+import { lireSettings } from "@/lib/catalogue";
 
-/** Hauteur imprimée du prénom figé : les couches basses seulement. */
-const ARRET = "62%";
-
+/**
+ * 404 : la niche, et dedans la fusée dont l'impression s'est arrêtée à mi-hauteur.
+ * Sur ordinateur, un filament aux couleurs des bobines en stock suit le curseur.
+ */
 export default function PageIntrouvable() {
-  return (
-    <div className="flex min-h-dvh flex-col gap-10 bg-papier p-5 text-encre sm:p-10">
-      <Logo />
-      <main className="mx-auto grid w-full max-w-[1200px] flex-1 content-center items-center gap-8 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-        {/* LINA figée à mi-impression : l'impression s'est arrêtée, la buse attend. */}
-        <div aria-hidden="true" className="relative mx-auto w-full max-w-[440px] lg:order-2 lg:max-w-[560px]">
-          <div className="opacity-[0.13] grayscale">
-            <PrenomStrie id="introuvable-fantome" lettres={LINA} />
-          </div>
-          <div className="absolute inset-0" style={{ clipPath: `inset(${ARRET} -4% -8% -4%)` }}>
-            <PrenomStrie id="introuvable" lettres={LINA} />
-          </div>
-          <span className="absolute right-[14%] left-[16%] border-t-2 border-bleu" style={{ top: ARRET }} />
-        </div>
+  const [fusee] = objetsVitrine(["fusee-tirelire"]);
+  const bobines = lireSettings().filaments.PLA.couleurs.filter((c) => c.slug !== "noir").map((c) => c.hex);
 
-        <div className="flex flex-col items-start gap-5">
-          <h1 className="text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance sm:text-[4.75rem]">
-            Cette page n&apos;a pas été imprimée.
-          </h1>
-          <p className="max-w-[560px] text-lg text-encre-douce">
-            Le lien est peut-être ancien, ou l&apos;objet a quitté l&apos;étagère. Erreur 404.
-          </p>
-          <Link href="/" className={buttonVariants({ size: "lg" })}>
+  return (
+    <div className="vitrine enduit">
+      <FilamentDiffere couleurs={bobines} />
+      <EnTete />
+      <main className="introuvable">
+        <div className="introuvable-texte">
+          <h1>Cette page n&apos;a pas été imprimée.</h1>
+          <p>Le lien est peut-être ancien, ou l&apos;objet a quitté l&apos;étagère. Erreur 404.</p>
+          <Link className="bouton-safran" href="/">
             Retour à l&apos;accueil
-            <Fleche className="text-soleil" />
+            <Fleche className="size-[18px]" />
           </Link>
         </div>
+        {fusee && (
+          <div className="introuvable-champ" aria-hidden="true">
+            <div className="niche-champ glacure" data-humeur="zellige">
+              <div className="alfiz" data-humeur="zellige">
+                <div className="arche">
+                  <div className="arche-fond" />
+                  <div className="niche-scene">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                    <img src={fusee.image} alt="" className="niche-image niche-fantome" />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                    <img src={fusee.image} alt="" className="niche-image" />
+                    <span className="niche-buse" />
+                  </div>
+                  <div className="seuil" />
+                </div>
+              </div>
+              <div className="cartel">
+                <p className="cartel-ligne">
+                  <span className="cartel-nom">Impression interrompue</span>
+                  <span className="cartel-prix">Erreur 404</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
+      <PiedDePage />
     </div>
   );
 }

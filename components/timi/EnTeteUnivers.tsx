@@ -7,8 +7,8 @@ import { Logo } from "./Logo";
 import { BoutonPanier } from "./panier/BoutonPanier";
 
 /**
- * En-tête commun des pages d'un univers : logo, badge d'univers, lien retour
- * et panier (maquettes Étagère). Compact sur mobile : le lien retour n'y garde
+ * En-tête commun des pages de la boutique d'un univers : logo, badge
+ * d'univers (émail zellige ou bleu nuit), lien retour et panier. Compact sur mobile : le lien retour n'y garde
  * que sa flèche, son libellé restant annoncé.
  */
 export function EnTeteUnivers({
@@ -26,8 +26,8 @@ export function EnTeteUnivers({
         <Logo univers={univers} />
         <span
           className={cn(
-            "rounded-full px-3.5 py-1.5 text-sm font-bold whitespace-nowrap sm:px-4 sm:py-2 sm:text-[15px]",
-            univers === "enfants" ? "bordure bg-soleil text-encre" : "bg-neon text-nuit"
+            "rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap sm:px-4 sm:py-2 sm:text-[15px]",
+            univers === "enfants" ? "bg-zellige text-email" : "border border-metal/50 bg-nuit-claire text-givre"
           )}
         >
           <span className="max-sm:masque">Univers </span>
