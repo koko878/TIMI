@@ -26,17 +26,29 @@ const ACTION_TURNSTILE = "commande";
 // ---------------------------------------------------------------------------
 const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/** Classe de caractères construite à partir de points de code ([a, b] = plage). */
+function classe(plages: Array<number | [number, number]>, suffixe = ""): RegExp {
+  const c = (n: number) => String.fromCharCode(n);
+  const corps = plages.map((p) => (Array.isArray(p) ? `${c(p[0])}-${c(p[1])}` : c(p))).join("");
+  return new RegExp(`[${corps}]${suffixe}`, "g");
+}
+// Construites par points de code : certains outils de déploiement décodent les
+// échappements unicode du source, ce qui casserait des littéraux de regex.
+// Bidi, séparateurs de ligne et caractères de largeur nulle :
+const INVISIBLES = classe([0x061c, [0x200b, 0x200f], 0x2028, 0x2029, [0x202a, 0x202e], [0x2066, 0x2069], 0xfeff]);
+// Contrôles C0 et C1 :
+const CONTROLES = classe([[0x00, 0x1f], [0x7f, 0x9f]], "+");
+
 function uneLigne(v: string): string {
-  // deno-lint-ignore no-control-regex
   return v
-    .replace(/[\u061C\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g, "") // bidi, séparateurs et largeur nulle
-    .replace(/[\u0000-\u001F\u007F-\u009F]+/g, " ") // contrôles C0 et C1
+    .replace(INVISIBLES, "")
+    .replace(CONTROLES, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
 function normaliserTelephone(brut: string): string | null {
-  let n = brut.trim().replace(/[\s  .\-()/]/g, "");
+  let n = brut.trim().replace(/[\s.\-()/]/g, "");
   if (n.startsWith("+")) {
     if (!n.startsWith("+212")) return null;
     n = n.slice(4);
