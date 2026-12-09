@@ -10,7 +10,7 @@
 // prix à partir du catalogue avant de confirmer (règle 8).
 //
 // Secrets de la fonction (supabase secrets set) : ALLOWED_ORIGINS, TURNSTILE_SECRET,
-// TURNSTILE_HOSTNAMES.
+// TURNSTILE_HOSTNAMES. Alertes, facultatives : voir « Alertes à TIMI » plus bas.
 // Fournis automatiquement par Supabase : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 import { z } from "npm:zod@4.6.7";
@@ -195,6 +195,67 @@ async function verifierTurnstile(jeton: string, ip: string | null): Promise<bool
 }
 
 // ---------------------------------------------------------------------------
+// Alertes à TIMI (email et WhatsApp) après chaque nouvelle demande
+// ---------------------------------------------------------------------------
+// Loi 09-08 : l'alerte passe par des services tiers. Elle ne contient donc aucune
+// donnée personnelle (ni nom, ni téléphone, ni adresse) : seulement la référence,
+// le nombre d'articles, le total indicatif et le lien vers la table.
+// Chaque canal est facultatif : sans ses secrets, il est ignoré.
+//   Email (Resend)       : RESEND_API_KEY, ALERTE_EMAIL, ALERTE_EMAIL_DE (facultatif)
+//   WhatsApp (CallMeBot) : ALERTE_WHATSAPP_NUMERO, ALERTE_WHATSAPP_APIKEY
+declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
+
+function lienTable(): string {
+  const ref = (Deno.env.get("SUPABASE_URL") ?? "").match(/^https:\/\/([a-z0-9]+)\.supabase\.co/)?.[1];
+  return ref ? `https://supabase.com/dashboard/project/${ref}/editor` : "https://supabase.com/dashboard";
+}
+
+function texteAlerte(id: string, nbArticles: number, total: number): string {
+  const articles = `${nbArticles} article${nbArticles > 1 ? "s" : ""}`;
+  return `TIMI : nouvelle demande de commande ${id.slice(0, 8)} (${articles}, ${total} DH indicatif). ` +
+    `À rappeler pour confirmer. Détails dans Supabase, table commandes : ${lienTable()}`;
+}
+
+async function alerterEmail(texte: string): Promise<void> {
+  const cle = Deno.env.get("RESEND_API_KEY");
+  const a = Deno.env.get("ALERTE_EMAIL");
+  if (!cle || !a) return;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: Deno.env.get("ALERTE_EMAIL_DE") || "TIMI <onboarding@resend.dev>",
+      to: [a],
+      subject: "TIMI : nouvelle demande de commande",
+      text: texte,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) console.error(`creer-commande : alerte email refusée (HTTP ${r.status})`);
+}
+
+async function alerterWhatsApp(texte: string): Promise<void> {
+  const numero = Deno.env.get("ALERTE_WHATSAPP_NUMERO");
+  const cle = Deno.env.get("ALERTE_WHATSAPP_APIKEY");
+  if (!numero || !cle) return;
+  const url = new URL("https://api.callmebot.com/whatsapp.php");
+  url.searchParams.set("phone", numero);
+  url.searchParams.set("text", texte);
+  url.searchParams.set("apikey", cle);
+  const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!r.ok) console.error(`creer-commande : alerte WhatsApp refusée (HTTP ${r.status})`);
+}
+
+/** Envoie les alertes sans retarder la réponse au client ; un échec n'annule rien. */
+function alerter(id: string, nbArticles: number, total: number): void {
+  const texte = texteAlerte(id, nbArticles, total);
+  const envois = Promise.allSettled([alerterEmail(texte), alerterWhatsApp(texte)]).then((res) => {
+    for (const e of res) if (e.status === "rejected") console.error("creer-commande : alerte injoignable");
+  });
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(envois);
+}
+
+// ---------------------------------------------------------------------------
 // Lecture du corps avec limite stricte (même sans Content-Length)
 // ---------------------------------------------------------------------------
 async function lireCorps(req: Request): Promise<string | null> {
@@ -301,6 +362,7 @@ Deno.serve(async (req) => {
     const lignes = (await r.json()) as Array<{ id?: unknown }>;
     const id = lignes?.[0]?.id;
     if (typeof id !== "string") return erreur(500, "interne", cors);
+    alerter(id, demande.articles.length, demande.total_affiche_dh);
     return json(201, { id }, cors);
   } catch {
     console.error("creer-commande : base injoignable");

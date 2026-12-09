@@ -13,6 +13,7 @@ WhatsApp.
 ```
 supabase/
   migrations/0001_commandes_demandes.sql   tables commandes et demandes, RLS, bucket demandes-photos
+  migrations/0002_conservation.sql         date de clôture et purge nocturne (loi 09-08)
   functions/creer-commande/index.ts        Edge Function (Deno) : Turnstile, validation, insertion
 ```
 
@@ -113,6 +114,34 @@ curl -i -X POST "https://<ref>.supabase.co/functions/v1/creer-commande" \
 
 Toute variable `NEXT_PUBLIC_*` est copiée dans le JavaScript publié : n'y mettre
 que les trois valeurs publiques ci-dessus.
+
+## 6. Alertes de nouvelle demande (email et WhatsApp)
+
+La fonction prévient TIMI après chaque demande enregistrée. Le message ne contient
+**aucune donnée personnelle** (loi 09-08 : il transite par des services tiers) :
+référence courte, nombre d'articles, total indicatif et lien vers la table.
+Chaque canal est facultatif : sans ses secrets, il est ignoré, et un échec
+d'alerte n'empêche jamais l'enregistrement de la demande.
+
+| Secret de la fonction | Rôle |
+|---|---|
+| `RESEND_API_KEY` | clé API Resend (<https://resend.com>, offre gratuite) |
+| `ALERTE_EMAIL` | adresse qui reçoit l'alerte. Sans domaine vérifié chez Resend, ce doit être l'adresse du compte Resend |
+| `ALERTE_EMAIL_DE` | facultatif, expéditeur (par défaut `TIMI <onboarding@resend.dev>`) |
+| `ALERTE_WHATSAPP_NUMERO` | numéro qui reçoit l'alerte, format international (`+212…`) |
+| `ALERTE_WHATSAPP_APIKEY` | clé CallMeBot, obtenue en envoyant le message d'activation indiqué sur <https://www.callmebot.com/blog/free-api-whatsapp-messages/> |
+
+CallMeBot est un service gratuit et personnel, adapté au POC. En production,
+passer à l'API WhatsApp Business (Meta Cloud API) avec un modèle de message approuvé.
+
+## 7. Conservation des données (loi 09-08)
+
+Décision d'Hamza : une commande est supprimée **12 mois** après sa clôture
+(livrée ou annulée), une demande sur-mesure **6 mois** après sa clôture (livrée,
+refusée ou annulée). Un trigger pose `cloture_le` au passage dans un statut final
+et l'efface si on rouvre. La tâche pg_cron `purge-loi-09-08` tourne chaque nuit
+à 3 h 17 UTC (`select prive.purger_donnees_expirees()`). Les commandes jamais
+clôturées ne sont pas purgées : penser à les passer en `annulee`.
 
 ## Règles à respecter
 

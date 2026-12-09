@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { CONTACT } from "../lib/contact";
 import {
   CLIENT,
   LIVRAISON_DH,
@@ -218,7 +219,7 @@ test.describe("Parcours étagère Auto & Moto", () => {
     await expect.poll(() => ouvertures(page)).toHaveLength(1);
     const [lien] = await ouvertures(page);
     const { numero, texte } = decoderWhatsApp(lien);
-    expect(numero).toBe("212600000000");
+    expect(numero).toBe(CONTACT.whatsapp);
     expect(texte).toContain("2 × Boîtier");
     expect(texte).toContain("Gris acier");
     expect(texte).toContain("ASA");
