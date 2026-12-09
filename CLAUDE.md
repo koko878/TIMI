@@ -8,8 +8,8 @@
 Site e-commerce marocain qui vend des objets imprimés en 3D et propose de la conception sur-mesure.
 
 - **Deux univers**, avec deux vitrines visuellement distinctes :
-  - **Enfants** (prioritaire) : pop, coloré, fond crème.
-  - **Auto & Moto** (en parallèle) : technique, sombre, accent vert néon.
+  - **Enfants** (prioritaire) : mur de chaux, émaux zellige et cobalt.
+  - **Auto & Moto** (en parallèle) : ardoise et bleu nuit, néon réservé aux états actifs.
 - **Deux parcours dans chaque univers** :
   - **Sur étagère** : produits prêts, prix fixe, choix de couleur ou de matériau.
   - **Personnalisé** : partir d'un produit de l'étagère (prénom, couleurs, adaptation véhicule) ou partir de zéro (dessin, photos, cotes, puis devis).
@@ -115,11 +115,11 @@ Les fichiers `.dc.html` viennent d'un canvas de design. Ils ne s'exécutent pas 
 | `CommentCaMarche` | L'atelier en 5 postes, modes étagère et sur-mesure |
 | `AdminNouveauProduit` | L'Atelier : du .gcode.3mf à la fiche publiée |
 
-**Tokens visuels :**
-- Polices : Bricolage Grotesque (titres et texte), Space Mono (étiquettes et prix), Baloo 2 et Pacifico (styles de lettres du configurateur).
-- Univers Enfants : fond `#FFF6DC`, encre `#141414`, accents `#FF5DA2`, `#FFC93C`, `#3D5AFE`, `#1FB57A`, `#FF8A3D`, `#B69CFF`. Bordures de 2 px noires, rayons de 24 à 40 px.
-- Univers Auto & Moto : fond `#0C0E11` avec une grille fine, surfaces `#15181C` et `#1E2227`, accent `#C6FF3D`, texte secondaire `#9AA3AB`.
-- Motif signature : les fines lignes horizontales qui rappellent les couches d'impression.
+**Système visuel :** les maquettes `.dc.html` gardent leur logique et leurs écrans, mais pas leur style. Le site a adopté la direction « mâalem numérique », choisie par Hamza. **`DESIGN.md` fait autorité** (tokens dans `.impeccable/design.json`). En bref :
+- Enfants : mur de chaux `#EAE3D6`, encre `#1A1915` (texte et traits seulement), émaux zellige `#0E5A47` et cobalt `#1D3FA6`, safran `#E3A21A` réservé à l'action.
+- Auto & Moto : mur d'ardoise, émail bleu nuit `#1B2F45`, métal ; le néon `#C6FF3D` ne marque qu'un état actif. **Pas de grande surface noire** (consigne d'Hamza).
+- Polices : Familjen Grotesk (titres), Hanken Grotesk (texte) ; Baloo 2 et Pacifico restent réservées aux styles de lettres du configurateur.
+- Formes : l'arche dans son alfiz, les alvéoles khatam, et les fines stries qui rappellent les couches d'impression.
 
 ## Composants 21st.dev à intégrer (adaptés)
 

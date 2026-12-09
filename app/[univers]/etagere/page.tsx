@@ -20,7 +20,7 @@ const TEXTES: Record<Univers, { titre: string; intro: string; reassurance: strin
   enfants: {
     titre: "L'étagère.",
     intro: "Prenez un objet pour le voir de près, choisissez sa couleur de filament, et il part chez vous.",
-    reassurance: ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison partout au Maroc"],
+    reassurance: ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison au Maroc, modalités confirmées par téléphone"],
     filtres: "Filtrer par catégorie",
   },
   "auto-moto": {

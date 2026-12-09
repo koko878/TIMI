@@ -64,7 +64,7 @@ export default async function PageProduit({ params }: PageProps<"/[univers]/prod
         className="univers-reassurance"
         elements={
           enfants
-            ? ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison partout au Maroc"]
+            ? ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison au Maroc, modalités confirmées par téléphone"]
             : ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Aucune pièce de sécurité"]
         }
       />

@@ -72,7 +72,7 @@ const TEXTES: Record<
     },
     socle:
       "Nous n'imprimons aucune pièce de sécurité : freinage, commandes, ceintures, zones d'airbag, fixations de rétroviseurs et plaques.",
-    reassurance: ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison partout au Maroc"],
+    reassurance: ["Paiement à la livraison", "Imprimé à la commande au Maroc", "Livraison au Maroc, modalités confirmées par téléphone"],
   },
 };
 
