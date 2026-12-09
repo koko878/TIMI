@@ -75,11 +75,11 @@ const POSTES: readonly Poste[] = [
     icone: "M3.5 20.5V11a4.5 4.5 0 0 1 9 0v9.5 M10 15.5h.01 M14 14h6.5v6.5H14Z M17.25 14v2.5 M2 20.5h20",
     etagere: {
       vous: "Vous payez à la livraison.",
-      nous: "Nous expédions votre objet partout au Maroc.",
+      nous: "Nous vous livrons au Maroc, aux modalités convenues avec vous par téléphone.",
     },
     perso: {
       vous: "Vous payez à la livraison.",
-      nous: "Nous expédions votre objet partout au Maroc.",
+      nous: "Nous vous livrons au Maroc, aux modalités convenues avec vous par téléphone.",
     },
   },
 ];
