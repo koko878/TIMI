@@ -31,3 +31,6 @@ npm-debug.log*
 # Playwright
 playwright-report/
 test-results/
+
+# Atelier : documents privés (coûts, notes internes), jamais versionnés
+atelier/prive/

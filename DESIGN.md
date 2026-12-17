@@ -189,7 +189,7 @@ L'imprimante est le mâalem d'aujourd'hui. Là où l'artisan taille le plâtre l
 
 Deux humeurs d'une même maison. **Enfants** : mur de chaux, champs zellige et cobalt, blanc d'émail. **Auto & Moto** : mur d'ardoise claire, émail bleu nuit, métal et lumière froide, le vert acide seulement pour l'état actif. Les deux restent claires (`color-scheme: light`) : la consigne d'Hamza, « pas trop de noir », est une loi du système. Le noir n'est qu'un trait ou un texte.
 
-La densité est celle d'une vitrine, pas d'un catalogue : un objet dans une niche en arche, des portes, des alvéoles en étoile. Le vrai objet est toujours le sujet ; tout le reste (arche, alfiz, stries, alvéoles) est l'architecture qui le présente. Le mouvement raconte une seule chose, la fabrication : l'objet s'imprime en couches, puis repose. Le site est pensé d'abord pour un téléphone moyen en 4G : image fixe d'abord, 3D ensuite, et seulement si l'appareil la porte.
+La densité est celle d'une vitrine, pas d'un catalogue : un objet dans une niche en arche, des portes, des alvéoles en étoile. Le vrai objet est toujours le sujet ; tout le reste (arche, alfiz, stries, alvéoles) est l'architecture qui le présente. Le mouvement raconte une seule chose, la fabrication : l'objet s'imprime en couches, puis repose. Le site est pensé d'abord pour un téléphone moyen en 4G : des photos détourées légères, à la bonne taille.
 
 **Key Characteristics:**
 - Mur de chaux (Enfants) ou d'ardoise claire (Auto & Moto), avec grain fixe, jamais une surface sombre.
@@ -308,7 +308,6 @@ Tactiles et chauds : une pilule d'émail safran qui se soulève d'un pixel.
 - **Contour** (`bouton-contour`) : transparent, filet d'encre à 55 %, texte encre en graisse 600 ; au survol, filet plein et voile d'encre à 5 %.
 - **Rond** (`bouton-rond`) : 46 px, filet de bordure de l'univers, transparent ; panier, fermer.
 - **Lien d'action** (`lien-trait`) : texte souligné à 6 px de la ligne, soulignement à 45 % qui se fonce au survol. Hauteur 44 px.
-- **Bouton de niche** (`bouton-niche`) : pilule à filet d'émail blanc sur le champ d'émail, « Faire tourner en 3D ».
 - **Focus :** contour de 2 px à la couleur de l'anneau de l'univers (encre), décalé de 3 px ; blanc d'émail sur une région d'émail.
 
 ### Chips
@@ -333,22 +332,21 @@ Tactiles et chauds : une pilule d'émail safran qui se soulève d'un pixel.
 - **Pied de page** : filet de plâtre strié de 13 px en tête, liens de 44 px.
 
 ### Signature : la niche et son cartel
-Le champ d'émail (zellige ou nuit) porte l'alfiz, l'arche et l'objet. L'image fixe s'affiche d'abord (LCP) ; elle s'imprime au chargement par un découpage en 56 couches avec la buse safran au front. La 3D (react-three-fiber) prend ensuite sa place, en différé. Sous l'arche, le cartel : nom en Familjen 600 (animé lettre par lettre), prix tabulaire, pastilles de couleurs de filament, barre d'impression safran et lignes de progression (une couche par objet) qui avancent seules et s'arrêtent au survol, au focus ou hors écran. Au survol ou au focus d'une porte, une bulle d'émail se répand depuis la porte, la niche change d'objet et d'émail, puis réimprime.
+Le champ d'émail (zellige ou nuit) porte l'alfiz, l'arche et l'objet. L'image fixe s'affiche d'abord (LCP) ; elle s'imprime au chargement par un découpage en 56 couches avec la buse safran au front. Sous l'arche, le cartel : nom en Familjen 600 (animé lettre par lettre), prix tabulaire, pastilles de couleurs de filament, barre d'impression safran et lignes de progression (une couche par objet) qui avancent seules et s'arrêtent au survol, au focus ou hors écran. Au survol ou au focus d'une porte, une bulle d'émail se répand depuis la porte, la niche change d'objet et d'émail, puis réimprime.
 
 ### Signature : les portes d'univers
 Deux portes d'émail côte à côte sur le seuil (`porte-zellige`, `porte-cobalt`, `porte-nuit`) : nom en `title-porte`, description, pied avec action et flèche. Un khatam fileté déborde du coin haut droit. La porte active (son objet est dans la niche) garde ses couches levées : des stries d'émail qui montent au survol en 24 pas.
 
 ### Signature : le mur d'alvéoles
-Une bande d'émail pleine largeur (cobalt pour Enfants, nuit claire pour Auto & Moto) striée au pas de 6 px, où les alvéoles khatam et losange sont creusées en frise. À l'arrivée, chaque alvéole se remplit en strates (20 pas), puis l'objet s'imprime (40 pas) avec la buse safran, en cascade de 140 ms. Une mention « Aperçus 3D, rendus finaux à venir » coiffe la bande tant que les objets sont des aperçus. À l'ouverture de la fiche, l'objet passe de l'alvéole à la niche par une transition de vue (560 ms).
+Une bande d'émail pleine largeur (cobalt pour Enfants, nuit claire pour Auto & Moto) striée au pas de 6 px, où les alvéoles khatam et losange sont creusées en frise. À l'arrivée, chaque alvéole se remplit en strates (20 pas), puis l'objet s'imprime (40 pas) avec la buse safran, en cascade de 140 ms. À l'ouverture de la fiche, l'objet passe de l'alvéole à la niche par une transition de vue (560 ms).
 
 ### Mouvement
-Une seule courbe de sortie (`cubic-bezier(0.16, 1, 0.3, 1)`) pour les transitions d'état ; les révélations d'impression sont en marches (`steps()`), une couche à la fois. Un ressort (`cubic-bezier(0.34, 1.4, 0.64, 1)`) seulement pour l'entrée de l'image dans la niche. Ce qui est sous la ligne de flottaison attend d'être vu. Avec `prefers-reduced-motion`, une règle globale ramène animations et transitions à 0,01 ms, et chaque surface est montrée finie : objet entier, alvéoles remplies, lignes de progression pleines, buse masquée, émaux en fusion immobiles, 3D tenue dans sa pose.
+Une seule courbe de sortie (`cubic-bezier(0.16, 1, 0.3, 1)`) pour les transitions d'état ; les révélations d'impression sont en marches (`steps()`), une couche à la fois. Un ressort (`cubic-bezier(0.34, 1.4, 0.64, 1)`) seulement pour l'entrée de l'image dans la niche. Ce qui est sous la ligne de flottaison attend d'être vu. Avec `prefers-reduced-motion`, une règle globale ramène animations et transitions à 0,01 ms, et chaque surface est montrée finie : objet entier, alvéoles remplies, lignes de progression pleines, buse masquée, émaux en fusion immobiles.
 
-### 3D et aperçus
-- **Garde WebGL** (`lib/webgl.ts`) : la 3D ne se lance d'elle-même que si WebGL est présent, que le visiteur n'a pas demandé l'économie de données et que le rendu n'est pas logiciel (SwiftShader, llvmpipe…). Sinon, l'image fixe reste et le bouton « Faire tourner en 3D » la lance à la demande. Le filament qui suit le curseur obéit à la même garde.
-- **Poses** (`lib/poses3d.ts`) : les objets qui ne se lisent que sous un angle sont tenus dans leur pose (fusée de face, lune presque de face) sur un plateau immobile ; les autres tournent lentement depuis le trois-quarts.
-- **Stries de couches** (`lib/couches3d.ts`) : le matériau porte des sillons horizontaux au pas réel de 0,2 mm, relevé pour qu'une strie mesure au moins environ 3 px à l'écran (anti-moiré).
-- **Aperçus procéduraux étiquetés** : tant que les rendus Blender et les GLB des fichiers d'impression ne sont pas publiés, chaque objet est un aperçu procédural, toujours étiqueté (« Aperçu 3D, rendu final à venir » dans la niche, « Aperçus 3D, rendus finaux à venir » sur le mur, « Vignettes : aperçus 3D, rendus finaux à venir » dans le panier et le reçu).
+### Photos
+- **Photos détourées** (`atelier/photos/preparer.py`) : chaque produit est montré par ses vraies photos, détourées, cadrées à l'identique (l'objet occupe toujours la même place), avec une ombre de contact douce, sur un fond neutre commun (chaux `#eae3d6`). Seul le fond change ; l'objet n'est ni retouché ni recoloré.
+- **Tailles** : 1600 px pour la fiche, 600 px pour les vignettes (alvéoles, panier, reçu).
+- **Garde WebGL** (`lib/webgl.ts`) : le filament qui suit le curseur ne se lance que si WebGL est présent, que le visiteur n'a pas demandé l'économie de données et que le rendu n'est pas logiciel.
 
 ### Composants 21st.dev adaptés
 Chaque fichier garde en tête la mention « Adapté de <nom> (21st.dev) ». On garde la mécanique, pas les habits : ni fond noir, ni néon, ni image stock, ni chiffre inventé, ni script de CDN.
@@ -365,8 +363,7 @@ Chaque fichier garde en tête la mention « Adapté de <nom> (21st.dev) ». On g
 - **Do** donner à chaque émail une région entière et pleine : le champ de la niche, la bande de l'étagère, une porte.
 - **Do** réserver le safran (`#e3a21a`) à l'action et à la buse, et le néon (`#c6ff3d`) au témoin d'état actif d'Auto & Moto.
 - **Do** présenter un objet dans une arche, une alvéole khatam ou un losange, jamais dans une vignette rectangulaire nue.
-- **Do** afficher l'image fixe d'abord, puis la 3D en différé, seulement si `peutLancerLa3D()` l'autorise ; sinon proposer « Faire tourner en 3D ».
-- **Do** étiqueter tout aperçu procédural tant que le rendu final n'est pas publié.
+- **Do** montrer les photos détourées du produit, toutes sur le même fond neutre, au même cadrage.
 - **Do** montrer chaque surface finie avec `prefers-reduced-motion` et faire attendre hors écran ce qui s'imprime.
 - **Do** écrire au vouvoiement, en français, et chaque montant en dirhams avec des chiffres tabulaires (« 1 500 DH »).
 - **Do** garder 44 px de cible au moins, un focus visible de 2 px, et des contrastes AA (texte secondaire de l'univers sur son émail : émail 2, cobalt texte, métal).
@@ -379,7 +376,7 @@ Chaque fichier garde en tête la mention « Adapté de <nom> (21st.dev) ». On g
 - **Don't** mettre un surtitre, une étiquette en capitales espacées ou une pastille au-dessus d'un titre.
 - **Don't** utiliser d'ombre dure décalée, de lueur colorée ou d'ombre d'un noir neutre sur une surface.
 - **Don't** mélanger les émaux en fondus délavés ou en dégradés entre deux émaux ; ils se touchent par un joint de chaux.
-- **Don't** montrer un objet embelli, inventé ou recoloré hors des filaments en stock ; une IA peut générer le décor, jamais l'objet.
+- **Don't** montrer un objet embelli, inventé ou recoloré : l'objet est toujours la vraie photo ; seul le fond est généré.
 - **Don't** utiliser d'image stock, de personnage sous licence ni de logo de marque.
 - **Don't** charger une police, un script ou un décodeur depuis un CDN : tout est auto-hébergé pour l'export statique.
 - **Don't** inventer de chiffre (avis, délais, nombre de commandes, jauges) pour habiller un composant.

@@ -4,7 +4,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { calculerCout, entreeDepuisProduit, marge } from "@/lib/prix";
 import { produitSchema, UNIVERS, type ProduitEntree } from "@/lib/schemas/produit";
 import { settingsSchema } from "@/lib/schemas/settings";
 
@@ -45,18 +44,6 @@ describe.each(fichiers)("content/products/%s", (fichier) => {
     expect(absentes).toEqual([]);
   });
 
-  it("tient dans le volume utile de l'imprimante", () => {
-    const vol = settings.imprimante.volume_mm;
-    p.dimensions_mm.forEach((d, i) => expect(d).toBeLessThanOrEqual(vol[i]));
-  });
-
-  if (p.publie) {
-    it("marge ≥ marge_min (30 %) à son prix affiché", () => {
-      const cout = calculerCout(entreeDepuisProduit(p), p.prix_dh, settings).total;
-      expect(marge(p.prix_dh, cout)).toBeGreaterThanOrEqual(settings.marge_min);
-    });
-  }
-
   it("les médias référencés existent dans public/products/<slug>/", () => {
     const dossier = path.join(RACINE, "public/products", p.slug);
     const refs = [...p.medias.rendus, ...p.medias.photos, ...(p.medias.glb ? [p.medias.glb] : [])];
@@ -76,7 +63,7 @@ describe("produitSchema : cas négatifs", () => {
     description: "Un dragon articulé imprimé d'une seule pièce.",
     materiaux: ["PLA"],
     couleurs: ["vert"],
-    impression: { minutes: 180, filament_g: { PLA: 60 }, couleurs_ams: 1, main_oeuvre_min: 10 },
+    impression: { minutes: 1, filament_g: { PLA: 1 }, couleurs_ams: 1, main_oeuvre_min: 1 },
     dimensions_mm: [200, 60, 30],
     medias: { rendus: ["studio.webp"], glb: "model.glb", photos: [] },
     compat_vehicules: [],
@@ -92,7 +79,7 @@ describe("produitSchema : cas négatifs", () => {
     categorie: "supports",
     materiaux: ["ASA"],
     couleurs: ["noir"],
-    impression: { minutes: 95, filament_g: { ASA: 45 }, couleurs_ams: 1, main_oeuvre_min: 8 },
+    impression: { minutes: 1, filament_g: { ASA: 1 }, couleurs_ams: 1, main_oeuvre_min: 1 },
     compat_vehicules: [{ type: "moto" }],
   };
 
@@ -105,7 +92,7 @@ describe("produitSchema : cas négatifs", () => {
     const r = produitSchema.safeParse({
       ...base,
       materiaux: ["PETG"],
-      impression: { ...base.impression, filament_g: { PETG: 60 } },
+      impression: { ...base.impression, filament_g: { PETG: 1 } },
     });
     expect(r.success).toBe(false);
   });
@@ -114,7 +101,7 @@ describe("produitSchema : cas négatifs", () => {
     const r = produitSchema.safeParse({
       ...base,
       materiaux: ["PLA", "PETG"],
-      impression: { ...base.impression, filament_g: { PLA: 50, PETG: 10 } },
+      impression: { ...base.impression, filament_g: { PLA: 1, PETG: 1 } },
     });
     expect(r.success).toBe(false);
   });
@@ -154,7 +141,7 @@ describe("produitSchema : cas négatifs", () => {
   });
 
   it("filament d'un matériau absent de materiaux refusé", () => {
-    const r = produitSchema.safeParse({ ...base, impression: { ...base.impression, filament_g: { PLA: 50, TPU: 10 } } });
+    const r = produitSchema.safeParse({ ...base, impression: { ...base.impression, filament_g: { PLA: 1, TPU: 1 } } });
     expect(r.success).toBe(false);
   });
 

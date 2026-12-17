@@ -1,25 +1,11 @@
 {
   "devise": "DH",
-  "imprimante": {
-    "modele": "Bambu Lab P2S Combo",
-    "prix_dh": 11500,
-    "amortissement_mois": 24,
-    "puissance_kw": 0.15,
-    "maintenance_dh_h": 1.5,
-    "volume_mm": [256, 256, 256]
+  "livraison": {
+    "facturee_client_dh": 20
   },
-  "energie": { "prix_kwh_dh": 1.4 },
-  "taux_echec": 0.1,
-  "main_oeuvre_dh_h": 60,
-  "emballage_dh": 8,
-  "livraison": { "transport_dh": 35, "facturee_client_dh": 20 },
-  "taux_refus": { "catalogue": 0.25, "personnalise": 0.05 },
-  "taux_impot_ca": 0.01,
   "acompte": 0.3,
-  "marge_min": 0.3,
   "filaments": {
     "PLA": {
-      "prix_kg_dh": 200,
       "couleurs": [
         { "slug": "jaune-soleil", "nom": "Jaune soleil", "hex": "#FFC93C" },
         { "slug": "rose-bonbon", "nom": "Rose bonbon", "hex": "#FF5DA2" },
@@ -32,7 +18,6 @@
       ]
     },
     "PETG": {
-      "prix_kg_dh": 200,
       "couleurs": [
         { "slug": "noir", "nom": "Noir", "hex": "#1E2227" },
         { "slug": "gris-acier", "nom": "Gris acier", "hex": "#6B737B" },
@@ -41,7 +26,6 @@
       ]
     },
     "ASA": {
-      "prix_kg_dh": 220,
       "couleurs": [
         { "slug": "noir", "nom": "Noir", "hex": "#1E2227" },
         { "slug": "gris-acier", "nom": "Gris acier", "hex": "#6B737B" },
@@ -50,7 +34,6 @@
       ]
     },
     "TPU": {
-      "prix_kg_dh": 280,
       "couleurs": [
         { "slug": "noir", "nom": "Noir", "hex": "#1E2227" },
         { "slug": "blanc", "nom": "Blanc", "hex": "#E8E8E3" }

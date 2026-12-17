@@ -15,7 +15,7 @@
 - Produits du catalogue (`content/products/`) posés sur des étagères, 4 par rangée, avec des filtres :
   - Enfants : catégorie (Jouets, Déco chambre, Rangement, Veilleuses).
   - Auto/Moto : type de véhicule (Moto, Scooter, Voiture), puis marque, modèle et année plus tard.
-- Un clic ouvre la fiche en surimpression : GLB qu'on fait tourner au doigt (image fixe en attendant le chargement), prix, couleur (et matériau ASA ou PETG côté moto), quantité, ajout au panier.
+- Un clic ouvre la fiche en surimpression : photos détourées du produit sur fond neutre, prix, couleur (et matériau ASA ou PETG côté moto), quantité, ajout au panier.
 - La fiche a aussi un lien « Personnaliser » ou « Adapter à mon véhicule ».
 - Une page statique par produit (`/[univers]/produit/[slug]`) pour le référencement et le partage.
 
@@ -58,18 +58,19 @@
 ## 2. L'Atelier (outil local, `AdminNouveauProduit`)
 
 ### 2.1 Ajouter un produit
-1. **Dépôt** du `.gcode.3mf` exporté de Bambu Studio. Un `.3mf` ou un `.stl` est accepté, avec saisie manuelle du temps et du poids.
-2. **Lecture automatique** dans l'archive (métadonnées de tranchage) : temps d'impression, poids par filament, nombre de couleurs AMS et boîte englobante en mm.
-3. **Prix** : coût de revient selon le § 4, puis 3 prix proposés, dont un conseillé. La marge s'affiche en vert au-dessus de 30 % et en orange en dessous, avec une alerte.
-4. **Rendus Blender** sur le GPU local : studio, ambiance de l'univers, macro sur les couches, et export GLB compressé (Draco, moins de 2 Mo). La couleur suit le filament choisi. Chaque rendu peut être retenu ou écarté, et on peut ajouter de vraies photos.
-5. **Fiche rédigée par Claude** : nom, description, univers, catégorie, mots-clés, à relire.
-6. **Garde-fous** : la case « droit de vendre ce modèle » est obligatoire, et l'option « personnalisable » propose de définir des `options`.
-7. **Publier** : l'Atelier écrit le JSON et les médias, valide le JSON contre le schéma (§ 3), fait le commit `catalogue: ajoute <slug>` et le push. La GitHub Action redéploie.
+Le flux tient en un message : Hamza envoie à Claude les photos du produit avec son **nom**, son **prix** (fixé à la main) et son **univers**.
+
+1. **Photos** : Claude les prépare avec `atelier/photos/preparer.py` : détourage de l'objet, cadrage identique, ombre douce et fond neutre commun à tout le catalogue. L'objet n'est ni retouché ni recoloré (règle 2 de `CLAUDE.md`).
+2. **Fiche** : Claude rédige la description, choisit la catégorie et les couleurs proposées, puis la soumet à Hamza.
+3. **Garde-fous** : la confirmation « J'ai le droit de vendre ce modèle » est obligatoire, et l'option « personnalisable » demande de définir des `options`.
+4. **Publier** : Claude écrit `content/products/<slug>.json` et `public/products/<slug>/*`, valide le JSON contre le schéma (§ 3), fait le commit `catalogue: ajoute <slug>` et le push. La GitHub Action redéploie.
+
+Rien de la fabrication (fichier d'impression, temps, matière, coûts) n'entre dans le repo : il est public.
 
 ### 2.2 Traiter les demandes
 - Liste des `commandes` et `demandes` lues depuis Supabase avec la clé `service_role`, en local seulement.
 - Changement de statut et recalcul du prix à partir du catalogue.
-- Pour le sur-mesure : export du GLB d'aperçu vers un lien non listé, et compteur de retouches (2 incluses).
+- Pour le sur-mesure : envoi de l'aperçu par un lien non listé, et compteur de retouches (2 incluses).
 
 ## 3. Modèle de données
 
@@ -86,9 +87,8 @@
   "description": "…",
   "materiaux": ["PLA"],
   "couleurs": ["vert", "rose-bonbon", "bleu"],
-  "impression": { "minutes": 180, "filament_g": { "PLA": 60 }, "couleurs_ams": 1 },
   "dimensions_mm": [0, 0, 0],
-  "medias": { "rendus": ["studio.webp", "chambre.webp"], "glb": "model.glb", "photos": [] },
+  "medias": { "photos": ["photo-1.webp", "photo-2.webp"] },
   "compat_vehicules": [],
   "options": [],
   "droits_confirmes": { "le": "2026-11-29", "par": "hamza" },
@@ -96,21 +96,18 @@
 }
 ```
 
-### 3.2 `content/settings.json` (hypothèses du business case)
+Le schéma exact fait foi dans `lib/schemas/produit.ts`. Le prix est saisi à la main ; aucune donnée de fabrication n'y figure.
+
+### 3.2 `content/settings.json` (réglages publics du site)
+
+Seulement ce que le site affiche :
 
 | Paramètre | Valeur |
 |---|---|
-| Prix de l'imprimante | 11 500 DH, amortis sur 24 mois |
-| Puissance moyenne | 0,15 kW à 1,4 DH/kWh |
-| Maintenance | 1,5 DH par heure |
-| Taux d'échec | 10 % |
-| Main d'œuvre | 60 DH/h |
-| Emballage | 8 DH |
-| Transporteur | 35 DH, dont 20 DH facturés au client |
-| Taux de refus | 25 % catalogue, 5 % personnalisé avec acompte |
-| Impôt sur le chiffre d'affaires | 1 % |
-| Acompte | 30 % |
-| Filaments | PLA 200, PETG 200, ASA 220, TPU 280 DH/kg, avec les couleurs proposées (nom et hex) |
+| Devise | DH |
+| Livraison facturée au client | 20 DH |
+| Acompte du personnalisé | 30 % |
+| Couleurs proposées | par matériau (PLA, PETG, ASA, TPU) : slug, nom et hex |
 
 ### 3.3 Supabase
 - **`commandes`** : `id`, `cree_le`, `articles` (jsonb), `client` (nom, téléphone, ville, adresse), `total_affiche`, `statut`, `notes`.
@@ -119,23 +116,9 @@
 - **Bucket `demandes-photos`** : privé, insertion seule pour la clé anon, types et tailles limités.
 - **Anti-abus** : jeton Turnstile vérifié par une Edge Function avant l'insertion. L'insertion passe donc par cette fonction et non directement par la table.
 
-## 4. Formule du coût de revient
+## 4. Prix
 
-```
-matière       = poids_g / 1000 × prix_kg(matériau) × (1 + taux_échec)
-machine       = heures × (maintenance_h + kW × prix_kWh) × (1 + taux_échec)
-main_d_oeuvre = minutes / 60 × taux_horaire
-logistique    = étagère      : transport / (1 − refus_catalogue) − livraison_facturée
-                personnalisé : transport / (1 − refus_perso)
-                               + refus_perso / (1 − refus_perso) × (composants + matière + machine)
-                               − livraison_facturée
-impôt         = prix × taux_impôt
-coût          = composants + matière + machine + main_d_oeuvre + emballage + logistique + impôt
-```
-
-Prix conseillé : le plus petit prix se terminant par 9 qui donne au moins 30 % de marge.
-
-**Cas de test de référence** : le dragon articulé (60 g de PLA, 180 min d'impression, 10 min de main d'œuvre, sur étagère, prix 99 DH) doit donner un coût d'environ 64,5 DH et une marge d'environ 35 %.
+Chaque prix de vente est fixé à la main par Hamza et saisi dans la fiche (`prix_dh`). Le calcul des coûts reste hors du repo, qui est public. Avant de confirmer une commande, le prix est toujours recalculé à partir du catalogue (règle 8 de `CLAUDE.md`).
 
 ## 5. Déploiement
 
@@ -147,15 +130,14 @@ Prix conseillé : le plus petit prix se terminant par 9 qui donne au moins 30 % 
 | Lot | Contenu |
 |---|---|
 | **0. Socle** | Next.js statique, Tailwind et shadcn, tokens des deux univers, déploiement sur Pages, schéma produit, 3 produits de démo par univers. |
-| **1. Vitrines** | Accueil, univers, étagères des deux univers, fiche produit avec GLB, panier, demande de commande (Supabase et WhatsApp), confirmation, page « Comment ça marche ». |
-| **2. Atelier v1** | Analyse du .gcode.3mf, calcul du prix, fiche rédigée par Claude, publication git. Photos téléversées à la main. |
+| **1. Vitrines** | Accueil, univers, étagères des deux univers, fiche produit avec photos, panier, demande de commande (Supabase et WhatsApp), confirmation, page « Comment ça marche ». |
+| **2. Atelier v1** | Photos préparées par Claude (`atelier/photos/preparer.py` : détourage, fond neutre), fiche rédigée par Claude, publication git. |
 | **3. Personnalisé** | Configurateur générique (lampe prénom d'abord), formulaire sur-mesure avec photos, traitement des demandes dans l'Atelier. |
-| **4. Atelier v2** | Rendus Blender automatiques et export GLB. |
-| **5. [PROD]** | Hébergement commercial, domaine, paiement à la livraison, acompte par lien de paiement, suivi de commande, notifications. |
+| **4. [PROD]** | Hébergement commercial, domaine, paiement à la livraison, acompte par lien de paiement, suivi de commande, notifications. |
 
 ## 7. Tests attendus (agent quality)
 
-- **Unitaires** : formule de prix (cas de référence du § 4), analyse d'un .gcode.3mf de test versionné dans `atelier/tests/fixtures/`, validation du schéma produit.
+- **Unitaires** : validation du schéma produit et des réglages publics, panier et demande de commande.
 - **e2e Playwright** sur le build statique :
   - accueil vers étagère vers fiche vers panier vers demande de commande ;
   - configurateur lampe vers confirmation ;

@@ -28,13 +28,13 @@ Le sur-mesure est la signature : « votre idée devient un objet ». L'étagère
 - Parcours par univers : accueil, choix de l'univers, puis étagère ou personnalisé (partir d'un produit ou partir de zéro).
 - Commandes en phase POC : ce sont des demandes, sans paiement, confirmées par téléphone ou WhatsApp. En production : paiement à la livraison, acompte de 30 % pour le sur-mesure.
 - Suivi en 5 étapes : reçue, design 3D, validation du client, impression, livraison (l'étagère saute le design et la validation).
-- Catalogue publié depuis l'Atelier, un outil local qui part du fichier d'impression (.gcode.3mf) pour produire prix, rendus et fiche.
+- Catalogue publié depuis l'Atelier : Hamza envoie les photos du produit avec son nom, son prix et son univers ; Claude détoure les photos, les pose sur le fond neutre commun et publie la fiche.
 
 ## Capabilities and Constraints
 
 - Site statique (Next.js en export statique), hébergé en POC sur GitHub Pages : aucune vente réelle tant que le site y est hébergé.
-- Mobile d'abord sur réseau moyen : LCP inférieur à 2,5 s en 4G, Lighthouse mobile d'au moins 85. La 3D se charge en différé, après une image fixe.
-- Rendus fidèles : l'objet montré est toujours le vrai modèle, à la bonne couleur et à la bonne échelle. Une IA peut générer le décor, jamais l'objet.
+- Mobile d'abord sur réseau moyen : LCP inférieur à 2,5 s en 4G, Lighthouse mobile d'au moins 85. Photos en WebP à la bonne taille, vignettes légères.
+- Photos fidèles : l'objet montré est toujours la vraie photo du produit, dans la bonne couleur. On ne génère ni ne retouche l'objet, seulement le fond.
 - Couleurs proposées limitées aux filaments en stock (`content/settings.json`). Enfants : PLA uniquement, pas de petites pièces pour les moins de 3 ans.
 - Auto & Moto : aucune pièce de sécurité (freinage, commandes, ceintures, airbags, fixations de rétroviseurs, plaques).
 - Pas de personnages sous licence ni de logos de marques.
@@ -52,8 +52,8 @@ Le sur-mesure est la signature : « votre idée devient un objet ». L'étagère
 ## Evidence on Hand
 
 - Maquettes de référence de tous les écrans : `design/maquettes/*.dc.html`.
-- Catalogue de démonstration : 6 produits dans `content/products/`, avec des aperçus 3D procéduraux (`public/products/<slug>/apercu.webp`, `apercu-600.webp`, `modele.glb`, générés par `npm run apercus`), étiquetés « Aperçu 3D, rendu final à venir » en attendant les rendus Blender et les GLB issus des fichiers d'impression.
-- Hypothèses de coût réelles du business case : `content/settings.json`.
+- Catalogue de démonstration : 6 produits dans `content/products/`, présentés en photos détourées sur fond neutre (`public/products/<slug>/`, préparées par `atelier/photos/preparer.py`).
+- Réglages publics (livraison facturée, acompte, couleurs en stock) : `content/settings.json`.
 - Absents, à ne jamais inventer : témoignages et avis clients, nombre de commandes, photos réelles de produits ou de l'atelier, délais garantis, partenaires ou presse.
 
 ## Product Principles

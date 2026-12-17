@@ -59,7 +59,7 @@ GitHub Pages ne permet pas de définir d'en-têtes HTTP : **pas de Content-Secur
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 ```
 
-Remplacer `'unsafe-inline'` dans `script-src` par des empreintes (hash) si l'hébergeur le permet ; ajouter le domaine du prestataire de paiement à `connect-src` / `frame-src` / `form-action` selon son intégration ; `blob:` sert au chargement des GLB par three.js.
+Remplacer `'unsafe-inline'` dans `script-src` par des empreintes (hash) si l'hébergeur le permet ; ajouter le domaine du prestataire de paiement à `connect-src` / `frame-src` / `form-action` selon son intégration ; `blob:` ne sert plus qu'à three.js (filament qui suit le curseur) : le retirer si cet effet disparaît, le site présentant désormais des photos détourées.
 
 ## Checklist d'activation (passage du mode démo à Supabase)
 
