@@ -7,7 +7,8 @@
  * Adaptation TIMI : la mosaïque est faite d'alvéoles en étoile à huit
  * branches (khatam). Une grande alvéole porte l'objet phare, les petites les
  * autres objets du catalogue, avec leurs vrais noms et prix. Au défilement,
- * les alvéoles se remplissent en strates, une à une, puis l'objet s'imprime.
+ * les alvéoles se remplissent en strates, une à une, puis la photo de l'objet
+ * se révèle couche par couche.
  * Sans JavaScript ou avec prefers-reduced-motion, tout est montré fini.
  */
 
@@ -63,9 +64,11 @@ export function MosaiqueAlveoles({
               {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
               <img
                 src={o.image}
-                srcSet={o.imageSrcSet ?? undefined}
+                srcSet={o.imageSrcSet}
                 sizes={i === 0 ? "(max-width: 1080px) 90vw, 560px" : "(max-width: 1080px) 45vw, 280px"}
                 alt=""
+                width={800}
+                height={800}
                 loading="lazy"
                 decoding="async"
                 className="etoile-objet"

@@ -1,22 +1,18 @@
 import Link from "next/link";
 import { EnTete } from "@/components/timi/EnTete";
 import { Fleche } from "@/components/timi/Fleche";
-import { FilamentDiffere } from "@/components/timi/FilamentDiffere";
 import { PiedDePage } from "@/components/timi/PiedDePage";
 import { objetsVitrine } from "@/components/timi/vitrine.server";
-import { lireSettings } from "@/lib/catalogue";
 
 /**
- * 404 : la niche, et dedans la fusée dont l'impression s'est arrêtée à mi-hauteur.
- * Sur ordinateur, un filament aux couleurs des bobines en stock suit le curseur.
+ * 404 : la niche, et dedans la fusée dont l'impression s'est arrêtée à mi-hauteur :
+ * le haut de l'objet n'est qu'un fantôme, la buse safran attend au front de la couche.
  */
 export default function PageIntrouvable() {
   const [fusee] = objetsVitrine(["fusee-tirelire"]);
-  const bobines = lireSettings().filaments.PLA.couleurs.filter((c) => c.slug !== "noir").map((c) => c.hex);
 
   return (
     <div className="vitrine enduit">
-      <FilamentDiffere couleurs={bobines} />
       <EnTete />
       <main className="introuvable">
         <div className="introuvable-texte">
@@ -34,11 +30,13 @@ export default function PageIntrouvable() {
                 <div className="arche">
                   <div className="arche-fond" />
                   <div className="niche-scene">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-                    <img src={fusee.image} alt="" className="niche-image niche-fantome" />
-                    {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-                    <img src={fusee.image} alt="" className="niche-image" />
-                    <span className="niche-buse" />
+                    <div className="niche-objet">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                      <img src={fusee.image} alt="" width={800} height={800} className="niche-image niche-fantome" />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                      <img src={fusee.image} alt="" width={800} height={800} className="niche-image" />
+                      <span className="niche-buse" />
+                    </div>
                   </div>
                   <div className="seuil" />
                 </div>

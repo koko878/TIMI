@@ -180,7 +180,7 @@ export function Etagere({
 
       {nombre > 0 ? (
         <section className="mur-bande" data-univers={univers} aria-label={enfants ? "Les objets" : "Les pièces"}>
-          <p className="mur-mention">Aperçus 3D, rendus finaux à venir</p>
+          {produits.some((p) => p.provisoire) && <p className="mur-mention">Photos provisoires</p>}
           <MurAlveoles produits={visibles} onPrendre={prendre} refMur={mur} />
         </section>
       ) : (
@@ -333,12 +333,14 @@ function Alveole({
       >
         <span className="alveole-forme" aria-hidden="true">
           <span className="alveole-strates" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- export statique, image déjà dimensionnée par l'Atelier */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- export statique, photo déjà dimensionnée par l'Atelier */}
           <img
-            src={p.visuel.src}
-            srcSet={p.visuel.srcSet ?? undefined}
+            src={p.photos[0].src}
+            srcSet={p.photos[0].srcSet}
             sizes="(max-width: 699px) 45vw, (max-width: 1079px) 30vw, 420px"
             alt=""
+            width={800}
+            height={800}
             loading={i < 4 ? "eager" : "lazy"}
             fetchPriority={i < 2 ? "high" : undefined}
             decoding="async"

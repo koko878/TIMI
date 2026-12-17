@@ -10,15 +10,6 @@ import { Quantite } from "./Quantite";
 import "./boutique.css";
 
 /**
- * Vrai si l'image de la ligne montre l'objet dans la couleur choisie : la vignette de
- * cette couleur (« apercu-rose-bonbon-600.webp », medias.vignettes). Une autre image
- * (l'aperçu dans la couleur par défaut, un ancien panier) montrerait une autre couleur.
- */
-function imageEnCouleur(l: LignePanier): boolean {
-  return l.image.endsWith(`-${l.couleur.slug}-600.webp`) || l.image.endsWith(`-${l.couleur.slug}.webp`);
-}
-
-/**
  * La vignette de la ligne (règle 2 : l'objet a toujours la bonne couleur) : l'objet
  * dans le filament choisi, sinon une pastille de ce filament, jamais l'objet d'une
  * autre couleur. Le nom de la couleur est écrit à côté, dans les détails de la ligne.
@@ -26,7 +17,8 @@ function imageEnCouleur(l: LignePanier): boolean {
 function Vignette({ ligne }: { ligne: LignePanier }) {
   const [echec, setEchec] = useState(false);
   const enfants = ligne.univers === "enfants";
-  const image = imageEnCouleur(ligne) && !echec;
+  // Une ligne d'un ancien panier (sans la marque de couleur) montre la pastille.
+  const image = ligne.image_en_couleur === true && !echec;
   return (
     <span
       className="vignette-alveole"
@@ -94,13 +86,4 @@ export function LigneArticle({
       </div>
     </li>
   );
-}
-
-/** Vrai si la vignette affichée est un aperçu procédural (apercu-<couleur>-600.webp), pas un rendu final. */
-const estApercu = (l: LignePanier) => /^apercu[.-]/.test(l.image) && imageEnCouleur(l);
-
-/** Mention discrète sous une liste de vignettes, tant qu'elles sont des aperçus. */
-export function MentionApercus({ lignes }: { lignes: LignePanier[] }) {
-  if (!lignes.some(estApercu)) return null;
-  return <p className="mention-apercus">Vignettes : aperçus 3D, rendus finaux à venir.</p>;
 }

@@ -17,15 +17,6 @@
     "orange",
     "lilas"
   ],
-  "impression": {
-    "minutes": 180,
-    "filament_g": {
-      "PLA": 60
-    },
-    "couleurs_ams": 1,
-    "main_oeuvre_min": 10
-  },
-  "composants_dh": 0,
   "dimensions_mm": [
     220,
     70,
@@ -33,20 +24,22 @@
   ],
   "age_min_ans": 3,
   "medias": {
-    "rendus": [
-      "apercu.webp",
-      "apercu-600.webp"
+    "photos": [
+      "photo-1.webp",
+      "photo-2.webp",
+      "photo-3.webp",
+      "photo-4.webp",
+      "photo-5.webp"
     ],
-    "glb": "modele.glb",
-    "photos": [],
-    "vignettes": {
-      "rose-bonbon": "apercu-rose-bonbon-600.webp",
-      "bleu": "apercu-bleu-600.webp",
-      "vert": "apercu-vert-600.webp",
-      "orange": "apercu-orange-600.webp",
-      "lilas": "apercu-lilas-600.webp"
+    "photos_couleur": {
+      "vert": "photo-1.webp",
+      "rose-bonbon": "photo-2.webp",
+      "bleu": "photo-3.webp",
+      "orange": "photo-4.webp",
+      "lilas": "photo-5.webp"
     }
   },
+  "photos_provisoires": true,
   "compat_vehicules": [],
   "options": [
     {

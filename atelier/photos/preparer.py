@@ -14,6 +14,8 @@ Pour chaque photo, dans l'ordre :
        photo-<n>.webp       1600 px, objet détouré avec son ombre, fond transparent
        photo-<n>-fond.webp  1600 px, même image posée sur le fond neutre
        photo-<n>-600.webp   600 px, version fond neutre pour les vignettes
+       photo-<n>-800.webp   800 px, objet détouré, fond transparent (alvéoles,
+                            niches et panier sur les champs d'émail, mobile)
 
 Les métadonnées des photos d'origine (EXIF, GPS) ne sont jamais recopiées.
 Les originaux ne sont pas versionnés : ils restent là où vous les avez mis.
@@ -134,6 +136,7 @@ def main() -> int:
         image.thumbnail((3000, 3000), Image.LANCZOS)
         cadre = cadrer(harmoniser(detourer(image, session)))
         cadre.save(sortie / f"photo-{n}.webp", "WEBP", quality=88, method=6)
+        cadre.resize((800, 800), Image.LANCZOS).save(sortie / f"photo-{n}-800.webp", "WEBP", quality=84, method=6)
         plein = sur_fond(cadre, args.fond)
         plein.save(sortie / f"photo-{n}-fond.webp", "WEBP", quality=86, method=6)
         plein.resize((600, 600), Image.LANCZOS).save(sortie / f"photo-{n}-600.webp", "WEBP", quality=82, method=6)

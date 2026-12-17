@@ -10,13 +10,12 @@ export type ObjetVitrine = {
   libelleUnivers: string;
   /** Lien vers la fiche produit. */
   href: string;
-  /** Image fixe (WebP de l'Atelier, ou silhouette SVG provisoire). */
+  /** Photo principale détourée (photo-1-800.webp), posée sur l'émail. */
   image: string;
-  imageSrcSet: string | null;
-  /** true si l'image est un rendu (WebP) et non une silhouette. */
-  rendu: boolean;
-  /** Modèle 3D publié (GLB), ou null. */
-  glb: string | null;
+  /** Ses deux tailles (800 et 1600 px). */
+  imageSrcSet: string;
+  /** Photo provisoire (tirée d'un aperçu, pas de l'objet imprimé) : une mention le dit. */
+  provisoire: boolean;
   /** Hauteur réelle de l'objet, en millimètres. */
   hauteurMm: number;
   /** Matière(s) d'impression, « PLA », « ASA »… */

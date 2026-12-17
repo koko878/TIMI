@@ -19,7 +19,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Code tiers et outils, non écrits ici :
-    "public/draco/**",
     ".claude/**",
     ".impeccable/**",
     "playwright-report/**",

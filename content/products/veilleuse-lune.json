@@ -15,15 +15,6 @@
     "blanc",
     "lilas"
   ],
-  "impression": {
-    "minutes": 300,
-    "filament_g": {
-      "PLA": 90
-    },
-    "couleurs_ams": 1,
-    "main_oeuvre_min": 12
-  },
-  "composants_dh": 18,
   "dimensions_mm": [
     150,
     60,
@@ -31,18 +22,18 @@
   ],
   "age_min_ans": 3,
   "medias": {
-    "rendus": [
-      "apercu.webp",
-      "apercu-600.webp"
+    "photos": [
+      "photo-1.webp",
+      "photo-2.webp",
+      "photo-3.webp"
     ],
-    "glb": "modele.glb",
-    "photos": [],
-    "vignettes": {
-      "jaune-soleil": "apercu-jaune-soleil-600.webp",
-      "lilas": "apercu-lilas-600.webp",
-      "blanc": "apercu-blanc-600.webp"
+    "photos_couleur": {
+      "jaune-soleil": "photo-1.webp",
+      "blanc": "photo-2.webp",
+      "lilas": "photo-3.webp"
     }
   },
+  "photos_provisoires": true,
   "compat_vehicules": [],
   "options": [
     {

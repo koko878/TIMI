@@ -31,21 +31,19 @@ export interface ProduitVue {
   /** Véhicules compatibles détaillés (Auto & Moto). */
   vehicules: string[];
   materiaux: MateriauVue[];
-  /** Nom de fichier de l'image fixe (medias.rendus[0], sinon apercu.svg). */
-  image: string;
-  /** Image fixe prête à afficher (URL avec basePath), et ses tailles quand c'est un rendu WebP. */
-  visuel: { src: string; srcSet: string | null; rendu: boolean };
-  /** Vignette de l'objet dans chaque couleur (slug de couleur → nom de fichier), pour le panier. */
-  vignettes: Record<string, string>;
-  /** Couleur de filament dans laquelle l'aperçu WebP a été rendu (slug). */
-  couleurApercu: string;
+  /**
+   * Photos du produit, dans l'ordre (la première est la principale) : la photo détourée
+   * (800 et 1600 px), la miniature sur fond chaux, et la couleur de filament qu'elle
+   * montre quand elle est connue (slug), sinon null.
+   */
+  photos: PhotoVue[];
+  /** Photos tirées d'aperçus provisoires, pas de l'objet imprimé : une mention le dit. */
+  provisoire: boolean;
   /**
    * Options de personnalisation (prénom gravé…), demandées sur WhatsApp. Une option à
    * choix (« Lumière ») liste ses valeurs, chacune avec son supplément.
    */
   options: { label: string; supplement_dh: number; valeurs: { label: string; supplement_dh: number }[] }[];
-  /** URL du GLB (basePath compris), ou null : la visionneuse 3D n'est alors jamais chargée. */
-  glb: string | null;
   /** Taille relative sur l'étagère (0,4 à 1), d'après dimensions_mm. */
   echelle: number;
   /** Vrai quand l'objet est affiché plus grand que son échelle réelle (petite pièce). */
@@ -53,14 +51,14 @@ export interface ProduitVue {
   personnalisable: boolean;
 }
 
-/** Silhouette vectorielle tirée de l'aperçu SVG, recolorable à la couleur choisie. */
-export interface Silhouette {
-  viewBox: string;
-  chemins: string[];
-  trait: string;
-  epaisseur: number;
-  /** Boîte englobante du dessin, en unités du viewBox : [x0, y0, x1, y1]. */
-  boite: [number, number, number, number];
+export interface PhotoVue {
+  /** Nom du fichier publié (« photo-2.webp »). */
+  fichier: string;
+  /** Photo détourée, variante légère (800 px), basePath compris. */
+  src: string;
+  srcSet: string;
+  /** Miniature sur fond chaux (600 px), basePath compris. */
+  miniature: string;
+  /** Couleur de filament montrée par la photo (slug), ou null si elle n'est pas renseignée. */
+  couleur: string | null;
 }
-
-export type Silhouettes = Record<string, Silhouette>;

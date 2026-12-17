@@ -66,8 +66,19 @@ test.describe("Parcours étagère Enfants", () => {
     // Couleur puis ajout au panier.
     await ouvrirFiche(page, "dragon-articule");
     await expect(page.getByTestId("prix-fiche")).toHaveText(prix(99));
-    // Continuité : la fiche s'ouvre sur la couleur de l'aperçu de l'alvéole (le dragon vert).
+    // Continuité : la fiche s'ouvre sur la couleur de la photo de l'alvéole (le dragon vert).
     await expect(page.getByTestId("couleur-choisie")).toHaveText("Vert");
+    const fiche = page.getByTestId("fiche-produit");
+    const photoNiche = fiche.getByTestId("visuel-produit").locator(".niche-image");
+    await expect(photoNiche).toHaveAttribute("src", /\/photo-1-800\.webp$/);
+    // La couleur choisie amène sa photo dans la niche (règle 2).
+    await page.getByTestId("couleur-rose-bonbon").click();
+    await expect(page.getByTestId("couleur-choisie")).toHaveText("Rose bonbon");
+    await expect(photoNiche).toHaveAttribute("src", /\/photo-2-800\.webp$/);
+    await expect(fiche.getByTestId("photo-2")).toHaveAttribute("aria-pressed", "true");
+    // Et la miniature d'une couleur choisit cette couleur.
+    await fiche.getByTestId("photo-3").click();
+    await expect(page.getByTestId("couleur-choisie")).toHaveText("Bleu");
     await page.getByTestId("couleur-rose-bonbon").click();
     await expect(page.getByTestId("couleur-choisie")).toHaveText("Rose bonbon");
     await page.getByTestId("ajouter-panier").click();
@@ -83,6 +94,8 @@ test.describe("Parcours étagère Enfants", () => {
     const ligne = tiroir.getByTestId("ligne-panier");
     await expect(ligne).toHaveCount(1);
     await expect(ligne).toHaveAttribute("data-cle", "dragon-articule|rose-bonbon|PLA");
+    // La vignette montre le dragon rose, pas celui d'une autre couleur.
+    await expect(ligne.locator(".vignette-objet")).toHaveAttribute("src", /dragon-articule\/photo-2-800\.webp$/);
     await tiroir.getByTestId("aller-commande").click();
     await expect(page).toHaveURL(/\/commande\/$/);
 

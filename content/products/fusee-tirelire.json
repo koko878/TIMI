@@ -16,15 +16,6 @@
     "blanc",
     "jaune-soleil"
   ],
-  "impression": {
-    "minutes": 330,
-    "filament_g": {
-      "PLA": 110
-    },
-    "couleurs_ams": 1,
-    "main_oeuvre_min": 12
-  },
-  "composants_dh": 0,
   "dimensions_mm": [
     95,
     95,
@@ -32,19 +23,20 @@
   ],
   "age_min_ans": 3,
   "medias": {
-    "rendus": [
-      "apercu.webp",
-      "apercu-600.webp"
+    "photos": [
+      "photo-1.webp",
+      "photo-2.webp",
+      "photo-3.webp",
+      "photo-4.webp"
     ],
-    "glb": "modele.glb",
-    "photos": [],
-    "vignettes": {
-      "jaune-soleil": "apercu-jaune-soleil-600.webp",
-      "rose-bonbon": "apercu-rose-bonbon-600.webp",
-      "bleu": "apercu-bleu-600.webp",
-      "blanc": "apercu-blanc-600.webp"
+    "photos_couleur": {
+      "bleu": "photo-1.webp",
+      "rose-bonbon": "photo-2.webp",
+      "blanc": "photo-3.webp",
+      "jaune-soleil": "photo-4.webp"
     }
   },
+  "photos_provisoires": true,
   "compat_vehicules": [],
   "options": [],
   "droits_confirmes": {

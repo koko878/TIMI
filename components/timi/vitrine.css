@@ -519,11 +519,8 @@ html:has(.mur-ardoise) {
 .niche-scene {
   position: absolute;
   inset: 0 0 var(--seuil, 34px);
-  cursor: grab;
-  touch-action: pan-y;
-}
-.niche-scene:active {
-  cursor: grabbing;
+  /* au-dessus du seuil : l'ombre de contact de la photo se pose sur la tablette */
+  z-index: 1;
 }
 .niche-scene[data-initial] {
   animation: q-impression 2.6s steps(56, end) both;
@@ -536,18 +533,28 @@ html:has(.mur-ardoise) {
     --q: 1;
   }
 }
+/*
+ * La photo détourée (atelier/photos/preparer.py) est un carré où l'objet
+ * occupe toujours la même place, le pied à 86 % de la hauteur. Le carré est
+ * décalé de 14 % vers le bas : le pied de l'objet tombe sur le seuil.
+ */
+.niche-objet {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 108%;
+  aspect-ratio: 1;
+  transform: translate(-50%, 14%);
+  pointer-events: none;
+}
 .niche-image {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 9%;
-  bottom: 0;
-  width: 86%;
-  height: 91%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  object-position: 50% 100%;
-  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.28));
-  clip-path: inset(calc((1 - var(--q)) * 100%) -8% calc(var(--r, 0) * 100%) -8%);
+  /* révélation couche par couche, du pied (86 %) vers le haut */
+  clip-path: inset(calc((1 - var(--q)) * 88%) -4% 0 -4%);
   user-select: none;
   -webkit-user-drag: none;
   animation: entree-ressort 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both;
@@ -556,32 +563,23 @@ html:has(.mur-ardoise) {
 @keyframes entree-ressort {
   from {
     transform: translateY(10px) rotate(-3deg) scale(0.96);
-    filter: blur(6px) drop-shadow(0 18px 18px rgb(0 0 0 / 0.28));
+    filter: blur(6px);
   }
 }
 .niche-scene[data-initial] .niche-image {
   animation: none;
 }
-.niche-scene[data-3d]:not([data-releve]) .niche-image {
-  visibility: hidden;
-}
-.niche-canvas {
-  position: absolute !important;
-  inset: 0;
-}
 .niche-buse {
+  /* la buse : un trait safran au front de la couche en cours */
   position: absolute;
-  left: 12%;
-  right: 12%;
-  top: calc(9% + (1 - var(--q)) * 91%);
+  left: 16%;
+  right: 16%;
+  top: calc((1 - var(--q)) * 88%);
   height: 2px;
   background: var(--color-safran);
   box-shadow: 0 0 0 1px rgb(227 162 26 / 0.25);
   opacity: clamp(0, calc((1 - var(--q)) * 40), 1);
   pointer-events: none;
-}
-.niche-scene[data-3d] .niche-buse {
-  display: none;
 }
 .seuil {
   /* tablette d'émail blanc */
@@ -1184,13 +1182,14 @@ html:has(.mur-ardoise) {
     linear-gradient(to bottom, #1b2f45, #3a5574);
 }
 .etoile-objet {
+  /* photo détourée carrée, pied à 86 % : elle déborde un peu pour remplir l'étoile */
   position: absolute;
-  inset: 16% 16% 12%;
-  width: 68%;
-  height: 72%;
+  inset: 6% 6% 8%;
+  width: 88%;
+  height: 86%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.3));
+  /* la photo porte sa propre ombre de contact (atelier/photos/preparer.py) */
   transition: transform 0.7s var(--ease-sortie);
 }
 .alveole-lien:hover .etoile-objet,
@@ -1881,8 +1880,9 @@ html:has(.mur-ardoise) {
   --cartel: 64px;
   --seuil: 34px;
 }
+/* L'impression s'est arrêtée à mi-hauteur de l'objet (pied à 86 % de la photo). */
 .introuvable .niche-image {
-  clip-path: inset(68% -8% 0 -8%);
+  clip-path: inset(56% -4% 0 -4%);
   animation: none;
 }
 .introuvable .niche-fantome {
@@ -1891,7 +1891,7 @@ html:has(.mur-ardoise) {
   filter: grayscale(1) brightness(2.4);
 }
 .introuvable .niche-buse {
-  top: calc(9% + 0.68 * 91%);
+  top: 56%;
   opacity: 1;
 }
 @media (max-width: 1080px) {

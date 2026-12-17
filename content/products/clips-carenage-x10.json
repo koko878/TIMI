@@ -14,32 +14,22 @@
     "noir",
     "gris-acier"
   ],
-  "impression": {
-    "minutes": 75,
-    "filament_g": {
-      "ASA": 15
-    },
-    "couleurs_ams": 1,
-    "main_oeuvre_min": 6
-  },
-  "composants_dh": 0,
   "dimensions_mm": [
     20,
     20,
     25
   ],
   "medias": {
-    "rendus": [
-      "apercu.webp",
-      "apercu-600.webp"
+    "photos": [
+      "photo-1.webp",
+      "photo-2.webp"
     ],
-    "glb": "modele.glb",
-    "photos": [],
-    "vignettes": {
-      "noir": "apercu-noir-600.webp",
-      "gris-acier": "apercu-gris-acier-600.webp"
+    "photos_couleur": {
+      "gris-acier": "photo-1.webp",
+      "noir": "photo-2.webp"
     }
   },
+  "photos_provisoires": true,
   "compat_vehicules": [
     {
       "type": "moto"

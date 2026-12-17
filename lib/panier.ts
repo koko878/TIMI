@@ -19,8 +19,13 @@ export interface LignePanier {
   quantite: number;
   couleur: { slug: string; nom: string; hex: string };
   materiau: Materiau;
-  /** Nom de fichier dans public/products/<slug>/. */
+  /** Photo détourée de l'objet (nom de fichier dans public/products/<slug>/). */
   image: string;
+  /**
+   * Vrai quand `image` montre l'objet dans la couleur choisie. Sinon, la vignette
+   * montre une pastille du filament, jamais l'objet d'une autre couleur (règle 2).
+   */
+  image_en_couleur?: boolean;
 }
 
 export const QUANTITE_MAX = 9;
@@ -41,6 +46,7 @@ const lignePanierSchema = z.object({
   }),
   materiau: materiauSchema,
   image: z.string().max(120).regex(/^[a-z0-9][a-z0-9._-]*\.[a-z0-9]+$/),
+  image_en_couleur: z.boolean().optional(),
 });
 
 /** Pour relire le localStorage sans lui faire confiance. */

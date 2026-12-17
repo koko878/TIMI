@@ -26,7 +26,6 @@ const TYPES = {
   ".webp": "image/webp",
   ".avif": "image/avif",
   ".ico": "image/x-icon",
-  ".glb": "model/gltf-binary",
   ".wasm": "application/wasm",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
