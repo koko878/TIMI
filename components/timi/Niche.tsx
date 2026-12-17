@@ -150,14 +150,15 @@ export function Niche({
   }, [objets]);
 
   const phaseVue = reduit ? "repos" : phase;
+  // « Photo provisoire » reste lisible pendant que la photo se révèle, pas seulement au repos.
   const etat =
-    phaseVue === "repos"
-      ? affiche.provisoire
+    phaseVue === "efface"
+      ? "Changement d'objet"
+      : affiche.provisoire
         ? "Photo provisoire"
-        : "Imprimé à la commande"
-      : phaseVue === "efface"
-        ? "Changement d'objet"
-        : "Impression couche par couche";
+        : phaseVue === "repos"
+          ? "Imprimé à la commande"
+          : "Impression couche par couche";
 
   return (
     <div

@@ -7,7 +7,9 @@ Pour chaque photo, dans l'ordre :
   1. détourage de l'objet (BiRefNet via rembg, tourne en local) ;
   2. recadrage serré sur l'objet, puis mise à l'échelle pour qu'il occupe
      toujours la même place dans un cadre carré ;
-  3. ombre de contact douce sous l'objet ;
+  3. ombre tirée de la silhouette de l'objet : contact serré au pied, ombre
+     portée large et légère (plus dense sur les photos détourées, posées sur
+     les émaux, que sur les photos à fond chaux) ;
   4. léger réglage de l'exposition et du contraste, sans toucher aux teintes
      (CLAUDE.md, règle 2 : la couleur du filament reste fidèle) ;
   5. export dans public/products/<slug>/ :
@@ -27,13 +29,16 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 
 RACINE = Path(__file__).resolve().parents[2]
 TAILLE = 1600  # côté du cadre carré, en px
 OCCUPATION = 0.74  # part du cadre occupée par le plus grand côté de l'objet
 BAS = 0.86  # position du pied de l'objet (fraction de la hauteur)
 FOND_DEFAUT = "#EAE3D6"  # chaux (DESIGN.md)
+TEINTE_OMBRE = (10, 8, 6)  # brun très sombre, jamais un noir neutre (DESIGN.md)
+DENSITE_DETOUREE = 190  # ombre des photos transparentes, posées sur les émaux
+DENSITE_FOND = 120  # ombre des photos sur fond chaux
 
 
 def detourer(image: Image.Image, session) -> Image.Image:
@@ -66,7 +71,7 @@ def harmoniser(rgba: Image.Image) -> Image.Image:
 
 
 def cadrer(rgba: Image.Image) -> Image.Image:
-    """Objet recadré, mis à l'échelle et posé dans un cadre carré transparent."""
+    """Objet recadré, mis à l'échelle et posé dans un cadre carré transparent, sans ombre."""
     boite = rgba.getchannel("A").point(lambda a: 255 if a > 16 else 0).getbbox()
     if not boite:
         raise ValueError("aucun objet détecté sur la photo")
@@ -81,30 +86,48 @@ def cadrer(rgba: Image.Image) -> Image.Image:
     x = (TAILLE - objet.width) // 2
     y = round(TAILLE * BAS) - objet.height
     y = max(round(TAILLE * 0.06), y)
-
-    # Ombre de contact : ellipse floue sous le pied de l'objet.
-    ombre = Image.new("L", (TAILLE, TAILLE), 0)
-    largeur = round(objet.width * 0.92)
-    hauteur = max(12, round(objet.width * 0.07))
-    pied = y + objet.height
-    from PIL import ImageDraw
-
-    ImageDraw.Draw(ombre).ellipse(
-        (
-            TAILLE // 2 - largeur // 2,
-            pied - hauteur // 2,
-            TAILLE // 2 + largeur // 2,
-            pied + hauteur // 2,
-        ),
-        fill=120,
-    )
-    ombre = ombre.filter(ImageFilter.GaussianBlur(radius=max(8, hauteur * 0.9)))
-    calque_ombre = Image.new("RGBA", (TAILLE, TAILLE), (40, 30, 20, 0))
-    calque_ombre.putalpha(ombre)
-
-    cadre = Image.alpha_composite(cadre, calque_ombre)
     cadre.alpha_composite(objet, (x, y))
     return cadre
+
+
+def _ecraser(masque: Image.Image, facteur: float, pied: int, flou: float) -> Image.Image:
+    """Le masque écrasé verticalement (facteur), centré sur la ligne du pied, puis flouté."""
+    hauteur = max(1, round(masque.height * facteur))
+    plat = masque.resize((masque.width, hauteur), Image.LANCZOS)
+    calque = Image.new("L", (TAILLE, TAILLE), 0)
+    calque.paste(plat, (0, pied - hauteur // 2))
+    return calque.filter(ImageFilter.GaussianBlur(radius=flou))
+
+
+def ombre(cadre: Image.Image) -> Image.Image:
+    """
+    Ombre tirée de la silhouette réelle de l'objet (son masque alpha), jamais d'une ellipse :
+      - contact : les ~6 % les plus bas de l'objet, écrasés ×0,15, flou léger ;
+      - portée : toute la silhouette écrasée ×0,06, flou large, faible densité.
+    Renvoie un masque L (0 à 255) à teinter et doser selon le fond.
+    """
+    alpha = cadre.getchannel("A").point(lambda a: 255 if a > 16 else 0)
+    boite = alpha.getbbox()
+    if not boite:
+        return Image.new("L", cadre.size, 0)
+    haut, bas = boite[1], boite[3]
+    pied = bas - 1
+    h = bas - haut
+    bande = max(2, round(h * 0.06))
+    contact_src = Image.new("L", (TAILLE, bande), 0)
+    contact_src.paste(alpha.crop((0, bas - bande, TAILLE, bas)), (0, 0))
+    contact = _ecraser(contact_src, 0.15, pied, flou=TAILLE * 0.004)
+    portee_src = alpha.crop((0, haut, TAILLE, bas))
+    portee = _ecraser(portee_src, 0.06, pied + round(h * 0.01), flou=TAILLE * 0.022)
+    # Contact plein, portée à 40 % ; la somme est bornée à 255.
+    return ImageChops.add(contact, portee.point(lambda v: round(v * 0.4)))
+
+
+def poser(cadre: Image.Image, masque_ombre: Image.Image, densite: int) -> Image.Image:
+    """L'objet posé sur son ombre ; densite = alpha maximal de l'ombre (0 à 255)."""
+    calque = Image.new("RGBA", cadre.size, (*TEINTE_OMBRE, 0))
+    calque.putalpha(masque_ombre.point(lambda v: round(v * densite / 255)))
+    return Image.alpha_composite(calque, cadre)
 
 
 def sur_fond(rgba: Image.Image, fond: str) -> Image.Image:
@@ -135,9 +158,11 @@ def main() -> int:
             image = ImageOps.exif_transpose(brute).convert("RGB")  # orientation, puis EXIF abandonné
         image.thumbnail((3000, 3000), Image.LANCZOS)
         cadre = cadrer(harmoniser(detourer(image, session)))
-        cadre.save(sortie / f"photo-{n}.webp", "WEBP", quality=88, method=6)
-        cadre.resize((800, 800), Image.LANCZOS).save(sortie / f"photo-{n}-800.webp", "WEBP", quality=84, method=6)
-        plein = sur_fond(cadre, args.fond)
+        masque = ombre(cadre)
+        detouree = poser(cadre, masque, DENSITE_DETOUREE)
+        detouree.save(sortie / f"photo-{n}.webp", "WEBP", quality=88, method=6)
+        detouree.resize((800, 800), Image.LANCZOS).save(sortie / f"photo-{n}-800.webp", "WEBP", quality=84, method=6)
+        plein = sur_fond(poser(cadre, masque, DENSITE_FOND), args.fond)
         plein.save(sortie / f"photo-{n}-fond.webp", "WEBP", quality=86, method=6)
         plein.resize((600, 600), Image.LANCZOS).save(sortie / f"photo-{n}-600.webp", "WEBP", quality=82, method=6)
         print(f"photo-{n} : {chemin.name} → {sortie.relative_to(RACINE)}")

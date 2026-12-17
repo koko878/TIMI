@@ -10,7 +10,7 @@ import "@fontsource/pacifico/latin-400.css";
 import "./globals.css";
 import "@/components/timi/vitrine.css";
 import { FournisseurPanier } from "@/components/timi/panier/FournisseurPanier";
-import { lireSettings } from "@/lib/catalogue";
+import { lireSettings, referencePanier } from "@/lib/catalogue";
 import { MARQUE } from "@/lib/marque";
 
 export const metadata: Metadata = {
@@ -34,7 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr">
       <body className="min-h-dvh">
         {/* Panier global (localStorage) et son tiroir, accessibles depuis toutes les pages. */}
-        <FournisseurPanier livraison_dh={lireSettings().livraison.facturee_client_dh}>{children}</FournisseurPanier>
+        <FournisseurPanier livraison_dh={lireSettings().livraison.facturee_client_dh} catalogue={referencePanier()}>
+          {children}
+        </FournisseurPanier>
       </body>
     </html>
   );

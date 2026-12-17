@@ -1,7 +1,8 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import { produitSchema, type Produit, type Univers } from "./schemas/produit";
+import type { ReferencePanier } from "./panier";
+import { photoDeCouleur, produitSchema, type Produit, type Univers } from "./schemas/produit";
 import { settingsSchema, type Settings } from "./schemas/settings";
 
 /**
@@ -41,4 +42,34 @@ export function produitsPublies(univers?: Univers): Produit[] {
 
 export function trouverProduit(univers: Univers, slug: string): Produit | undefined {
   return produitsPublies(univers).find((p) => p.slug === slug);
+}
+
+/** Le catalogue publié tel que le panier le consulte pour se remettre à jour (lib/panier.ts). */
+export function referencePanier(): ReferencePanier {
+  const filaments = lireSettings().filaments;
+  return Object.fromEntries(
+    produitsPublies().map((p) => [
+      p.slug,
+      {
+        univers: p.univers,
+        nom: p.nom,
+        prix_dh: p.prix_dh,
+        materiaux: Object.fromEntries(
+          p.materiaux.map((m) => [
+            m,
+            (filaments[m]?.couleurs ?? [])
+              .filter((c) => p.couleurs.includes(c.slug))
+              .map((c) => ({ slug: c.slug, nom: c.nom, hex: c.hex })),
+          ]),
+        ),
+        photos_couleur: Object.fromEntries(
+          p.couleurs.flatMap((c) => {
+            const f = photoDeCouleur(p, c);
+            return f ? [[c, f]] : [];
+          }),
+        ),
+        photo: p.medias.photos[0],
+      },
+    ]),
+  );
 }

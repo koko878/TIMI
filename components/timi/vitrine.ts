@@ -23,6 +23,10 @@ export type ObjetVitrine = {
   /** Couleurs de filament proposées (en stock), pour les pastilles. */
   couleurs: { nom: string; hex: string }[];
   personnalisable: boolean;
+  /** Taille relative de l'objet dans son univers (0,4 à 1), d'après ses cotes. */
+  echelle: number;
+  /** Vrai quand l'objet est montré plus grand que son échelle réelle (petite pièce). */
+  agrandi: boolean;
 };
 
 /** Humeur d'émail d'un objet : zellige pour Enfants, bleu nuit pour Auto & Moto. */

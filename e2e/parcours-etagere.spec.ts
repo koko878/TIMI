@@ -95,7 +95,7 @@ test.describe("Parcours étagère Enfants", () => {
     await expect(ligne).toHaveCount(1);
     await expect(ligne).toHaveAttribute("data-cle", "dragon-articule|rose-bonbon|PLA");
     // La vignette montre le dragon rose, pas celui d'une autre couleur.
-    await expect(ligne.locator(".vignette-objet")).toHaveAttribute("src", /dragon-articule\/photo-2-800\.webp$/);
+    await expect(ligne.locator(".vignette-objet")).toHaveAttribute("src", /dragon-articule\/photo-2-600\.webp$/);
     await tiroir.getByTestId("aller-commande").click();
     await expect(page).toHaveURL(/\/commande\/$/);
 

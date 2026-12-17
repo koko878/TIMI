@@ -59,7 +59,8 @@ export function MosaiqueAlveoles({
           style={{ "--i": i } as CSSProperties}
         >
           <Link href={o.href} className="alveole-lien">
-            <span className="etoile" aria-hidden="true">
+            {/* --echelle : taille relative de l'objet (la grande alvéole phare l'ignore) */}
+            <span className="etoile" aria-hidden="true" style={{ "--echelle": o.echelle } as CSSProperties}>
               <span className="etoile-strates" />
               {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
               <img
@@ -78,6 +79,7 @@ export function MosaiqueAlveoles({
               <span className="alveole-nom">{o.nom}</span>
               <span className="alveole-meta">
                 <span>{o.libelleUnivers}</span>
+                {o.agrandi && <span className="alveole-agrandi">Agrandi</span>}
                 <b>{o.prix}</b>
               </span>
               {i === 0 && o.personnalisable && <span className="alveole-note">Personnalisable</span>}

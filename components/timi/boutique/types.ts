@@ -23,8 +23,8 @@ export interface ProduitVue {
   etiquette: string;
   /** Clés de filtre : la catégorie (Enfants) ou les types de véhicule (Auto & Moto). */
   filtres: string[];
-  /** « 220 × 70 × 35 mm », ou null si les cotes ne sont pas connues. */
-  dimensions: string | null;
+  /** Plus grande cote, en cm et avec son sens (« 22 cm de long »), ou null si inconnue. */
+  taille: string | null;
   /** Cotes réelles [longueur, largeur, hauteur] en mm, ou null si inconnues. */
   cotes_mm: [number, number, number] | null;
   age_min_ans: number | null;

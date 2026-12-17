@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { variantePhoto } from "@/lib/chemins";
 import { lienWhatsApp } from "@/lib/commande";
 import { formatPrix } from "@/lib/format";
 import { MARQUE } from "@/lib/marque";
@@ -60,7 +59,7 @@ export function FicheProduit({
   if (!materiau || !couleur) return null;
 
   const Titre = mode === "page" ? "h1" : "h2";
-  const meta = [produit.etiquette, produit.age_min_ans !== null ? `Dès ${produit.age_min_ans} ans` : null]
+  const meta = [produit.etiquette, produit.age_min_ans !== null ? `Dès ${produit.age_min_ans} ans` : null, produit.taille]
     .filter(Boolean)
     .join(" · ");
   const nomsCouleurs = Object.fromEntries(produit.materiaux.flatMap((m) => m.couleurs).map((c) => [c.slug, c.nom]));
@@ -69,10 +68,9 @@ export function FicheProduit({
     ? `Bonjour ${MARQUE.nom}, je souhaite personnaliser « ${produit.nom} » (couleur : ${couleur.nom}). Voici mon idée (prénom, motif…) : `
     : `Bonjour ${MARQUE.nom}, je souhaite adapter « ${produit.nom} » à mon véhicule. Marque, modèle et année : `;
 
-  /** Photo détourée légère (800 px) de l'objet dans cette couleur, s'il y en a une. */
+  /** Photo de l'objet dans cette couleur (« photo-2.webp »), s'il y en a une. */
   function photoDeCouleur(slug: string): string | undefined {
-    const p = produit.photos.find((x) => x.couleur === slug);
-    return p ? variantePhoto(p.fichier, "800") : undefined;
+    return produit.photos.find((x) => x.couleur === slug)?.fichier;
   }
 
   function choisirMateriau(i: number) {
@@ -93,7 +91,7 @@ export function FicheProduit({
       couleur: { slug: couleur.slug, nom: couleur.nom, hex: couleur.hex },
       materiau: materiau.materiau,
       // La vignette du panier montre l'objet dans la couleur choisie, sinon une pastille (règle 2).
-      image: photoDeCouleur(couleur.slug) ?? variantePhoto(produit.photos[0].fichier, "800"),
+      image: photoDeCouleur(couleur.slug) ?? produit.photos[0].fichier,
       image_en_couleur: photoDeCouleur(couleur.slug) !== undefined,
     });
     setAjout((a) => ({
@@ -232,7 +230,11 @@ export function FicheProduit({
                   Ajouté au panier
                 </>
               ) : (
-                "Ajouter au panier"
+                <span>
+                  {/* Sur mobile, la barre collée porte le prix : il n'est pas encore à l'écran. */}
+                  Ajouter<span className="max-lg:masque"> au panier</span>
+                  <span className="tabular-nums"> · {formatPrix(produit.prix_dh * quantite)}</span>
+                </span>
               )}
             </button>
           </div>

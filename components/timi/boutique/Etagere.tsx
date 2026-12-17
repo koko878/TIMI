@@ -180,8 +180,10 @@ export function Etagere({
 
       {nombre > 0 ? (
         <section className="mur-bande" data-univers={univers} aria-label={enfants ? "Les objets" : "Les pièces"}>
-          {produits.some((p) => p.provisoire) && <p className="mur-mention">Photos provisoires</p>}
           <MurAlveoles produits={visibles} onPrendre={prendre} refMur={mur} />
+          {visibles.some((p) => p.provisoire) && (
+            <p className="mur-mention">Photos provisoires : ce sont des rendus, pas encore les objets imprimés.</p>
+          )}
         </section>
       ) : (
         <EtatVide univers={univers} filtre={filtreActif?.label ?? ""} onToutVoir={() => setFiltre(null)} />
@@ -331,7 +333,8 @@ function Alveole({
         aria-haspopup="dialog"
         className="alveole-bouton"
       >
-        <span className="alveole-forme" aria-hidden="true">
+        {/* --echelle : taille relative de l'objet, héritée par la photo et la buse */}
+        <span className="alveole-forme" aria-hidden="true" style={{ "--echelle": p.echelle } as React.CSSProperties}>
           <span className="alveole-strates" />
           {/* eslint-disable-next-line @next/next/no-img-element -- export statique, photo déjà dimensionnée par l'Atelier */}
           <img
@@ -356,6 +359,7 @@ function Alveole({
           <span className="alveole-titre">{p.nom}</span>
           <span className="alveole-infos">
             <span>{p.etiquette}</span>
+            {p.agrandi && <span className="alveole-agrandi">Agrandi</span>}
             <b>{formatPrix(p.prix_dh)}</b>
           </span>
         </span>

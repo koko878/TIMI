@@ -340,7 +340,7 @@ dialog.tiroir[data-univers="auto-moto"] {
   --alveole-strie: rgb(174 181 187 / 0.1);
 }
 .mur-mention {
-  margin: 0 0 22px;
+  margin: clamp(28px, 4vw, 48px) 0 0;
   font-size: 13.5px;
   color: var(--bande-texte);
 }
@@ -439,24 +439,30 @@ dialog.tiroir[data-univers="auto-moto"] {
 
 /*
  * La photo détourée est un carré où l'objet occupe toujours la même place, le
- * pied à 86 % : le carré déborde un peu de l'alvéole pour que l'objet la remplisse.
+ * pied à 86 %. Sa taille suit l'échelle réelle de l'objet (--echelle, 0,4 à 1,
+ * posée par Etagere.tsx) et tous les pieds tombent sur la même ligne.
  */
+.alveole-forme {
+  --plein: 88cqw;
+  --pied: 22cqw;
+  --cote: calc(var(--plein) * (0.6 + 0.4 * var(--echelle, 1)));
+}
+.alveole-mur[data-forme="losange"] .alveole-forme {
+  --plein: 74cqw;
+  --pied: 25cqw;
+}
 .alveole-objet {
   position: absolute;
-  inset: 4% 4% 10%;
-  width: 92%;
-  height: 86%;
-  object-fit: contain;
-  object-position: 50% 100%;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--pied) - 0.14 * var(--cote));
+  width: var(--cote);
+  height: var(--cote);
+  margin-inline: auto;
   /* la photo porte sa propre ombre de contact (atelier/photos/preparer.py) */
   user-select: none;
   -webkit-user-drag: none;
   transition: transform 0.6s var(--ease-sortie);
-}
-.alveole-mur[data-forme="losange"] .alveole-objet {
-  inset: 10% 10% 14%;
-  width: 80%;
-  height: 76%;
 }
 .alveole-bouton:hover .alveole-objet,
 .alveole-bouton:focus-visible .alveole-objet {
@@ -465,9 +471,9 @@ dialog.tiroir[data-univers="auto-moto"] {
 /* La buse : un trait safran au front de la couche en cours. */
 .alveole-buse {
   position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: 20%;
+  left: calc(50% - 0.3 * var(--cote));
+  right: calc(50% - 0.3 * var(--cote));
+  bottom: calc(var(--pied) - 0.14 * var(--cote));
   height: 2px;
   background: var(--color-safran);
   opacity: 0;
@@ -504,6 +510,9 @@ dialog.tiroir[data-univers="auto-moto"] {
   gap: 0 10px;
   font-size: 14px;
   color: var(--bande-texte);
+}
+.alveole-agrandi {
+  font-style: italic;
 }
 .alveole-infos b {
   font-weight: 650;
@@ -575,11 +584,11 @@ dialog.tiroir[data-univers="auto-moto"] {
   }
   96% {
     opacity: 1;
-    transform: translateY(-72cqw);
+    transform: translateY(calc(-1 * var(--cote)));
   }
   100% {
     opacity: 0;
-    transform: translateY(-72cqw);
+    transform: translateY(calc(-1 * var(--cote)));
   }
 }
 .alveole-strates {
@@ -846,12 +855,16 @@ dialog[data-sortie]::backdrop {
 .niche-fiche .niche-scene[data-initial] .niche-image {
   animation: none;
 }
+/* Photo choisie après le chargement : même impression, en bref. */
+.niche-fiche .niche-scene[data-rapide] {
+  animation: q-impression 0.7s steps(14, end) both;
+}
 .niche-fiche-cartel {
   display: grid;
   align-content: start;
   gap: 6px;
   width: min(100%, 460px);
-  padding-top: 12px;
+  padding-top: 20px;
   font-size: 13.5px;
   color: var(--color-email-2);
 }
@@ -866,6 +879,10 @@ dialog[data-sortie]::backdrop {
   gap: 4px 14px;
   min-height: 24px;
   margin: 0;
+}
+.niche-fiche-provisoire {
+  font-weight: 600;
+  color: var(--color-chaux);
 }
 .niche-fiche-etat {
   margin: 0;
@@ -896,28 +913,25 @@ dialog[data-sortie]::backdrop {
   background: var(--color-chaux);
   cursor: pointer;
   overflow: hidden;
-  opacity: 0.72;
   transition:
-    opacity 0.25s var(--ease-sortie),
-    transform 0.25s var(--ease-sortie);
+    transform 0.25s var(--ease-sortie),
+    box-shadow 0.25s var(--ease-sortie);
 }
 .galerie-miniature img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.3);
 }
 /* Photo montrée : la tablette se lève, un filet d'émail blanc la souligne. */
 .galerie-miniature[aria-pressed="true"] {
-  opacity: 1;
   transform: translateY(-2px);
   box-shadow:
     0 0 0 1px rgb(245 241 232 / 0.9),
     0 6px 10px -6px rgb(0 0 0 / 0.5);
 }
-.galerie-miniature:hover {
-  opacity: 1;
+.galerie-miniature:hover:not([aria-pressed="true"]) {
+  transform: translateY(-1px);
 }
 .galerie-miniature:focus-visible {
   outline: 2px solid var(--color-email);
@@ -1322,12 +1336,18 @@ dialog[data-sortie]::backdrop {
 .vignette-alveole {
   --khatam-vignette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 24.7 8.7 32.7 7.3 31.3 15.3 38 20 31.3 24.7 32.7 32.7 24.7 31.3 20 38 15.3 31.3 7.3 32.7 8.7 24.7 2 20 8.7 15.3 7.3 7.3 15.3 8.7Z'/%3E%3C/svg%3E");
 }
+/* L'objet sur sa photo à fond chaux (-600), en petite tablette posée sur l'alvéole :
+   lisible quelle que soit sa couleur, même noir sur l'émail bleu nuit. */
 .vignette-objet {
   position: relative;
-  width: 66%;
-  height: 66%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.3));
+  width: 60%;
+  height: 60%;
+  border-radius: 2px;
+  background: var(--color-chaux);
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px rgb(245 241 232 / 0.9),
+    0 6px 10px -4px rgb(8 20 50 / 0.5);
 }
 /* Sans vignette dans la couleur choisie : une pastille du filament, striée de ses couches. */
 .vignette-pastille {

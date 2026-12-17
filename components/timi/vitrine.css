@@ -1192,6 +1192,21 @@ html:has(.mur-ardoise) {
   /* la photo porte sa propre ombre de contact (atelier/photos/preparer.py) */
   transition: transform 0.7s var(--ease-sortie);
 }
+/* Petites alvéoles : la photo suit l'échelle réelle de l'objet, pieds sur une même ligne
+   (la grande alvéole phare garde l'objet en majesté). */
+.alveole:not([data-phare]) .etoile {
+  container-type: inline-size;
+}
+.alveole:not([data-phare]) .etoile-objet {
+  --cote: calc(88cqw * (0.6 + 0.4 * var(--echelle, 1)));
+  inset: auto 0 calc(20cqw - 0.14 * var(--cote));
+  width: var(--cote);
+  height: var(--cote);
+  margin-inline: auto;
+}
+.alveole-agrandi {
+  font-style: italic;
+}
 .alveole-lien:hover .etoile-objet,
 .alveole-lien:focus-visible .etoile-objet {
   transform: scale(1.05) translateY(-4px);

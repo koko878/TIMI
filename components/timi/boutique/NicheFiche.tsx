@@ -7,6 +7,8 @@ import type { ProduitVue } from "./types";
 
 /** Révélation de la photo au chargement de la page produit (CSS, .niche-scene[data-initial]). */
 const DUREE_IMPRESSION = 2600;
+/** Révélation courte d'une photo choisie ensuite (CSS, .niche-scene[data-rapide]). */
+const DUREE_RAPIDE = 700;
 /** Balayage horizontal minimal (px) pour passer à la photo voisine. */
 const BALAYAGE = 40;
 
@@ -19,7 +21,8 @@ const BALAYAGE = 40;
  * - Sur la page produit, la photo se révèle couche par couche ; dans la fiche
  *   de l'étagère, elle arrive de l'alvéole par la transition de vue.
  * - Les photos du produit se parcourent par les miniatures du cartel, ou d'un
- *   balayage sur la niche (mobile). Chaque nouvelle photo se révèle à son tour.
+ *   balayage sur la niche (mobile). Chaque nouvelle photo se révèle à son tour,
+ *   plus vite : la longue impression n'a lieu qu'une fois, au chargement.
  * - Choisir une couleur montre la photo de cette couleur quand elle existe ;
  *   choisir la miniature d'une couleur choisit cette couleur (règle 2 : la
  *   photo et le choix restent d'accord). Sans photo de la couleur choisie, le
@@ -67,10 +70,11 @@ export function NicheFiche({
     }
   }
 
-  // Fin de la révélation de la page produit.
+  // Fin de la révélation : longue au chargement de la page produit, courte ensuite.
+  const premiere = revele === -1;
   useEffect(() => {
     if (revele === null) return;
-    const t = window.setTimeout(() => setRevele(null), DUREE_IMPRESSION);
+    const t = window.setTimeout(() => setRevele(null), revele === -1 ? DUREE_IMPRESSION : DUREE_RAPIDE);
     return () => window.clearTimeout(t);
   }, [revele]);
 
@@ -125,6 +129,7 @@ export function NicheFiche({
               key={revele === null ? "repos" : `revele-${revele}`}
               className="niche-scene"
               data-initial={(revele !== null && !reduit) || undefined}
+              data-rapide={(revele !== null && !premiere && !reduit) || undefined}
               role="img"
               aria-label={`${description}.`}
               onPointerDown={surBas}
@@ -174,10 +179,9 @@ export function NicheFiche({
               ))}
             </div>
           )}
-          <p className="niche-fiche-ligne">
-            <span>{produit.provisoire ? "Photo provisoire" : null}</span>
-            {produit.dimensions && <span className="tabular-nums">{produit.dimensions}</span>}
-          </p>
+          {produit.provisoire && (
+            <p className="niche-fiche-ligne niche-fiche-provisoire">Photo provisoire : rendu, pas l&apos;objet imprimé</p>
+          )}
           <p aria-live="polite" className={cn("niche-fiche-etat", !etat && "masque")}>
             {etat}
           </p>

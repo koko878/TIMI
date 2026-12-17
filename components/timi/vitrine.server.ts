@@ -3,6 +3,7 @@ import { lireSettings, produitsPublies } from "@/lib/catalogue";
 import { photoDetouree } from "@/lib/chemins";
 import { formatPrix, LIBELLE_UNIVERS } from "@/lib/format";
 import type { Produit } from "@/lib/schemas/produit";
+import { echelleObjet, referencesUnivers } from "./boutique/vue.server";
 import type { ObjetVitrine } from "./vitrine";
 
 function couleurs(p: Produit): ObjetVitrine["couleurs"] {
@@ -17,7 +18,7 @@ function couleurs(p: Produit): ObjetVitrine["couleurs"] {
 }
 
 /** Un produit tel que la vitrine le montre : sa photo principale détourée, son nom, son prix. */
-export function objetVitrine(p: Produit): ObjetVitrine {
+export function objetVitrine(p: Produit, reference = referencesUnivers(produitsPublies()).get(p.univers) ?? 0): ObjetVitrine {
   const photo = photoDetouree(p.slug, p.medias.photos[0]);
   return {
     slug: p.slug,
@@ -33,15 +34,18 @@ export function objetVitrine(p: Produit): ObjetVitrine {
     matiere: p.materiaux.join(", "),
     couleurs: couleurs(p),
     personnalisable: p.personnalisable,
+    ...echelleObjet(p, reference),
   };
 }
 
 /** Objets publiés, dans l'ordre demandé ; un slug absent du catalogue est ignoré. */
 export function objetsVitrine(slugs?: readonly string[]): ObjetVitrine[] {
   const tous = produitsPublies();
-  if (!slugs) return tous.map(objetVitrine);
+  const references = referencesUnivers(tous);
+  const vue = (p: Produit) => objetVitrine(p, references.get(p.univers) ?? 0);
+  if (!slugs) return tous.map(vue);
   return slugs.flatMap((s) => {
     const p = tous.find((x) => x.slug === s);
-    return p ? [objetVitrine(p)] : [];
+    return p ? [vue(p)] : [];
   });
 }

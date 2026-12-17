@@ -41,17 +41,33 @@ export function universDesLignes(lignes: P.LignePanier[]): Univers | undefined {
   return u.size === 1 ? [...u][0] : undefined;
 }
 
-export function FournisseurPanier({ livraison_dh, children }: { livraison_dh: number; children: ReactNode }) {
-  const lignes = useSyncExternalStore(abonnerPanier, lirePanier, lirePanierServeur);
+/**
+ * Le panier de tout le site. Ce que le navigateur a gardé n'est pas cru sur parole
+ * (règle 8) : chaque ligne est revue contre le catalogue publié (prix, couleur,
+ * matériau, photo), et une ligne qui ne correspond plus à rien est retirée.
+ */
+export function FournisseurPanier({
+  livraison_dh,
+  catalogue,
+  children,
+}: {
+  livraison_dh: number;
+  catalogue: P.ReferencePanier;
+  children: ReactNode;
+}) {
+  const brutes = useSyncExternalStore(abonnerPanier, lirePanier, lirePanierServeur);
+  const lignes = useMemo(() => P.reconcilier(brutes, catalogue), [brutes, catalogue]);
   const pret = useSyncExternalStore(sansAbonnement, toujoursVrai, toujoursFaux);
   const [tiroir, setTiroir] = useState<{ ouvert: boolean; univers?: Univers }>({ ouvert: false });
 
-  const ajouter = useCallback((l: P.LignePanier) => ecrirePanier(P.ajouter(lirePanier(), l)), []);
+  /** Le panier stocké, remis d'accord avec le catalogue avant toute modification. */
+  const actuel = useCallback(() => P.reconcilier(lirePanier(), catalogue), [catalogue]);
+  const ajouter = useCallback((l: P.LignePanier) => ecrirePanier(P.reconcilier(P.ajouter(actuel(), l), catalogue)), [actuel, catalogue]);
   const changerQuantite = useCallback(
-    (cle: string, q: number) => ecrirePanier(P.changerQuantite(lirePanier(), cle, q)),
-    []
+    (cle: string, q: number) => ecrirePanier(P.changerQuantite(actuel(), cle, q)),
+    [actuel]
   );
-  const retirer = useCallback((cle: string) => ecrirePanier(P.retirer(lirePanier(), cle)), []);
+  const retirer = useCallback((cle: string) => ecrirePanier(P.retirer(actuel(), cle)), [actuel]);
   const vider = useCallback(() => ecrirePanier([]), []);
   const ouvrir = useCallback((univers?: Univers) => setTiroir({ ouvert: true, univers }), []);
   const fermer = useCallback(() => setTiroir((t) => ({ ...t, ouvert: false })), []);

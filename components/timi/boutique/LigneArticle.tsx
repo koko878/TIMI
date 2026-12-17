@@ -2,7 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
-import { mediaProduit } from "@/lib/chemins";
+import { mediaProduit, variantePhoto } from "@/lib/chemins";
 import { formatPrix } from "@/lib/format";
 import { cleLigne, type LignePanier } from "@/lib/panier";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,8 @@ import "./boutique.css";
  * La vignette de la ligne (règle 2 : l'objet a toujours la bonne couleur) : l'objet
  * dans le filament choisi, sinon une pastille de ce filament, jamais l'objet d'une
  * autre couleur. Le nom de la couleur est écrit à côté, dans les détails de la ligne.
+ * L'objet est montré sur sa photo à fond chaux (-600), posée en petite tablette :
+ * un objet noir resterait invisible sur l'émail bleu nuit.
  */
 function Vignette({ ligne }: { ligne: LignePanier }) {
   const [echec, setEchec] = useState(false);
@@ -29,7 +31,7 @@ function Vignette({ ligne }: { ligne: LignePanier }) {
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element -- export statique, vignette déjà dimensionnée
         <img
-          src={mediaProduit(ligne.slug, ligne.image)}
+          src={mediaProduit(ligne.slug, variantePhoto(ligne.image, "600"))}
           alt=""
           decoding="async"
           loading="lazy"

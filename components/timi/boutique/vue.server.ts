@@ -1,5 +1,5 @@
 import "server-only";
-import { formatDimensions, LIBELLE_CATEGORIE, LIBELLE_VEHICULE } from "@/lib/format";
+import { formatTaille, LIBELLE_CATEGORIE, LIBELLE_VEHICULE } from "@/lib/format";
 import { mediaProduit, photoDetouree, variantePhoto } from "@/lib/chemins";
 import { photoDeCouleur, type CompatVehicule, type Produit } from "@/lib/schemas/produit";
 import type { Materiau, Settings } from "@/lib/schemas/settings";
@@ -39,6 +39,24 @@ function encombrement(p: Produit): number {
   return Math.max(l, h);
 }
 
+/**
+ * Taille d'affichage d'un objet, relative au plus grand objet de son univers (reference,
+ * en mm) : 0,4 à 1. « agrandi » quand l'objet est montré plus grand que son échelle réelle.
+ */
+export function echelleObjet(p: Produit, reference: number): { echelle: number; agrandi: boolean } {
+  const taille = encombrement(p);
+  if (taille <= 0 || reference <= 0) return { echelle: 1, agrandi: false };
+  const ratio = taille / reference;
+  return { echelle: Math.max(ECHELLE_MIN, Math.min(1, ratio)), agrandi: ratio < ECHELLE_MIN };
+}
+
+/** Plus grand encombrement de chaque univers, la référence des échelles. */
+export function referencesUnivers(produits: Produit[]): Map<string, number> {
+  const reference = new Map<string, number>();
+  for (const p of produits) reference.set(p.univers, Math.max(reference.get(p.univers) ?? 0, encombrement(p)));
+  return reference;
+}
+
 export function vueProduit(p: Produit, settings: Settings, reference: number): ProduitVue {
   const [l, w, h] = p.dimensions_mm;
   const types = [...new Set(p.compat_vehicules.map((v) => v.type))];
@@ -49,8 +67,6 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
       couleurs: p.couleurs.flatMap((slug) => settings.filaments[m]?.couleurs.filter((c) => c.slug === slug) ?? []),
     }))
     .filter((m) => m.couleurs.length > 0);
-  const taille = encombrement(p);
-
   return {
     slug: p.slug,
     univers: p.univers,
@@ -62,13 +78,12 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
         ? LIBELLE_CATEGORIE[p.categorie] ?? p.categorie
         : types.map((t) => LIBELLE_VEHICULE[t] ?? t).join(" · "),
     filtres: p.univers === "enfants" ? [p.categorie] : types,
-    dimensions: l > 0 && w > 0 && h > 0 ? formatDimensions(p.dimensions_mm) : null,
     cotes_mm: l > 0 && w > 0 && h > 0 ? [l, w, h] : null,
+    taille: l > 0 && w > 0 && h > 0 ? formatTaille(p.dimensions_mm) : null,
     age_min_ans: p.age_min_ans ?? null,
     vehicules: p.compat_vehicules.filter((v) => v.marque || v.modele || v.annee_min || v.annee_max).map(libelleVehicule),
     materiaux,
-    echelle: taille > 0 && reference > 0 ? Math.max(ECHELLE_MIN, Math.min(1, taille / reference)) : 1,
-    agrandi: taille > 0 && reference > 0 && taille / reference < ECHELLE_MIN,
+    ...echelleObjet(p, reference),
     personnalisable: p.personnalisable,
     photos: photos(p),
     provisoire: p.photos_provisoires,
@@ -86,7 +101,6 @@ export function vueProduit(p: Produit, settings: Settings, reference: number): P
 
 /** Vues de tous les produits publiés d'une liste, à l'échelle du plus grand objet de leur univers. */
 export function vuesProduits(produits: Produit[], settings: Settings): ProduitVue[] {
-  const reference = new Map<string, number>();
-  for (const p of produits) reference.set(p.univers, Math.max(reference.get(p.univers) ?? 0, encombrement(p)));
+  const reference = referencesUnivers(produits);
   return produits.map((p) => vueProduit(p, settings, reference.get(p.univers) ?? 0));
 }
