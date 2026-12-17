@@ -345,8 +345,7 @@ Une seule courbe de sortie (`cubic-bezier(0.16, 1, 0.3, 1)`) pour les transition
 
 ### Photos
 - **Photos détourées** (`atelier/photos/preparer.py`) : chaque produit est montré par ses vraies photos, détourées, cadrées à l'identique (l'objet occupe toujours la même place), avec une ombre de contact douce, sur un fond neutre commun (chaux `#eae3d6`). Seul le fond change ; l'objet n'est ni retouché ni recoloré.
-- **Tailles** : 1600 px pour la fiche, 600 px pour les vignettes (alvéoles, panier, reçu).
-- **Garde WebGL** (`lib/webgl.ts`) : le filament qui suit le curseur ne se lance que si WebGL est présent, que le visiteur n'a pas demandé l'économie de données et que le rendu n'est pas logiciel.
+- **Tailles** : 1600 px pour la fiche, 800 px et 600 px pour les vignettes (alvéoles, panier, reçu).
 
 ### Composants 21st.dev adaptés
 Chaque fichier garde en tête la mention « Adapté de <nom> (21st.dev) ». On garde la mécanique, pas les habits : ni fond noir, ni néon, ni image stock, ni chiffre inventé, ni script de CDN.
