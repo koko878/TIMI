@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BasculeUnivers } from "@/components/ui/bascule-univers";
 import { EnTete } from "@/components/timi/EnTete";
-import { Niche3D } from "@/components/timi/Niche3D";
+import { Niche } from "@/components/timi/Niche";
 import { PiedDePage } from "@/components/timi/PiedDePage";
 import { objetsVitrine } from "@/components/timi/vitrine.server";
 import { Atelier } from "./Atelier";
@@ -35,7 +35,7 @@ export default function CommentCaMarche() {
             </h1>
           }
           chapo="Notre atelier en cinq postes. Choisissez votre parcours, puis un poste pour voir qui fait quoi."
-          niche={objet && <Niche3D className="ccm-champ" objet={objet} objets={objets} />}
+          niche={objet && <Niche className="ccm-champ" objet={objet} objets={objets} />}
         />
 
         <div className="ccm-univers">

@@ -36,10 +36,11 @@ export function FicheProduit({
   const { ajouter, ouvrir, nombre } = usePanier();
   const [iMateriau, setIMateriau] = useState(0);
   const materiau = produit.materiaux[iMateriau] ?? produit.materiaux[0];
-  // Couleur de départ : celle de l'image fixe, pour que l'objet montré soit celui choisi.
+  // Couleur de départ : celle de la photo principale, pour que l'objet montré soit celui choisi.
+  const couleurPhoto = produit.photos[0]?.couleur;
   const [slugCouleur, setSlugCouleur] = useState(
-    materiau?.couleurs.some((c) => c.slug === produit.couleurApercu)
-      ? produit.couleurApercu
+    couleurPhoto && materiau?.couleurs.some((c) => c.slug === couleurPhoto)
+      ? couleurPhoto
       : (materiau?.couleurs[0]?.slug ?? ""),
   );
   const couleur = materiau?.couleurs.find((c) => c.slug === slugCouleur) ?? materiau?.couleurs[0];
@@ -58,16 +59,19 @@ export function FicheProduit({
   if (!materiau || !couleur) return null;
 
   const Titre = mode === "page" ? "h1" : "h2";
-  const meta = [produit.etiquette, produit.age_min_ans !== null ? `Dès ${produit.age_min_ans} ans` : null]
+  const meta = [produit.etiquette, produit.age_min_ans !== null ? `Dès ${produit.age_min_ans} ans` : null, produit.taille]
     .filter(Boolean)
     .join(" · ");
-  const couleurApercu = produit.materiaux
-    .flatMap((m) => m.couleurs)
-    .find((c) => c.slug === produit.couleurApercu);
+  const nomsCouleurs = Object.fromEntries(produit.materiaux.flatMap((m) => m.couleurs).map((c) => [c.slug, c.nom]));
 
   const messagePerso = enfants
     ? `Bonjour ${MARQUE.nom}, je souhaite personnaliser « ${produit.nom} » (couleur : ${couleur.nom}). Voici mon idée (prénom, motif…) : `
     : `Bonjour ${MARQUE.nom}, je souhaite adapter « ${produit.nom} » à mon véhicule. Marque, modèle et année : `;
+
+  /** Photo de l'objet dans cette couleur (« photo-2.webp »), s'il y en a une. */
+  function photoDeCouleur(slug: string): string | undefined {
+    return produit.photos.find((x) => x.couleur === slug)?.fichier;
+  }
 
   function choisirMateriau(i: number) {
     setIMateriau(i);
@@ -86,8 +90,9 @@ export function FicheProduit({
       quantite,
       couleur: { slug: couleur.slug, nom: couleur.nom, hex: couleur.hex },
       materiau: materiau.materiau,
-      // La vignette du panier montre l'objet dans la couleur choisie (règle 2).
-      image: produit.vignettes[couleur.slug] ?? produit.image,
+      // La vignette du panier montre l'objet dans la couleur choisie, sinon une pastille (règle 2).
+      image: photoDeCouleur(couleur.slug) ?? produit.photos[0].fichier,
+      image_en_couleur: photoDeCouleur(couleur.slug) !== undefined,
     });
     setAjout((a) => ({
       n: (a?.n ?? 0) + 1,
@@ -101,9 +106,10 @@ export function FicheProduit({
       <div className="fiche-niche">
         <NicheFiche
           produit={produit}
-          couleur={couleur.hex}
-          nomCouleur={couleur.nom}
-          nomCouleurApercu={produit.visuel.rendu ? (couleurApercu?.nom ?? null) : null}
+          couleur={couleur.slug}
+          nomsCouleurs={nomsCouleurs}
+          couleursChoisissables={materiau.couleurs.map((c) => c.slug)}
+          onCouleur={setSlugCouleur}
           imprimer={mode === "page"}
           nomTransition={nomTransition}
           prioritaire={mode === "page"}
@@ -224,7 +230,11 @@ export function FicheProduit({
                   Ajouté au panier
                 </>
               ) : (
-                "Ajouter au panier"
+                <span>
+                  {/* Sur mobile, la barre collée porte le prix : il n'est pas encore à l'écran. */}
+                  Ajouter<span className="max-lg:masque"> au panier</span>
+                  <span className="tabular-nums"> · {formatPrix(produit.prix_dh * quantite)}</span>
+                </span>
               )}
             </button>
           </div>

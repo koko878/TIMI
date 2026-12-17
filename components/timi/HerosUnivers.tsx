@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BasculeUnivers, type Porte } from "@/components/ui/bascule-univers";
 import { LignesProgression } from "@/components/ui/lignes-progression";
-import { Niche3D } from "./Niche3D";
+import { Niche } from "./Niche";
 import { useMouvementReduit } from "./useMouvementReduit";
 import type { ObjetVitrine } from "./vitrine";
 
@@ -62,7 +62,7 @@ export function HerosUnivers({
       </h1>
       <p className="heros-chapo">{intro}</p>
       {objet && (
-        <Niche3D
+        <Niche
           className="heros-champ"
           objet={objet}
           objets={objets}

@@ -52,7 +52,7 @@ const POSTES: readonly Poste[] = [
     nom: "Validation",
     icone: "M6 20V11a6 6 0 0 1 12 0v9 M4 20h16 M9.2 14.3l2 2 3.8-3.8",
     perso: {
-      vous: "Vous faites tourner l'aperçu 3D et vous validez. Deux retouches sont incluses.",
+      vous: "Vous recevez des vues de votre pièce et vous validez. Deux retouches sont incluses.",
       nous: "Nous ajustons jusqu'à ce que ce soit exactement ce que vous voulez.",
     },
   },

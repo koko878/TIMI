@@ -17,7 +17,7 @@ const ETAGERE = ["veilleuse-lune", "support-telephone-guidon", "fusee-tirelire",
 
 /**
  * Accueil, direction « mâalem numérique » (.impeccable/surfaces/app-page-tsx.md) :
- * la niche d'atelier où l'objet s'imprime, les deux portes d'univers, l'étagère
+ * la niche d'atelier où la photo de l'objet se révèle couche par couche, les deux portes d'univers, l'étagère
  * en alvéoles, puis le sur-mesure.
  */
 export default function Accueil() {
@@ -25,7 +25,7 @@ export default function Accueil() {
   const [phare] = objetsVitrine([PHARE]);
   const etagere = objetsVitrine(ETAGERE);
   const idee = lienWhatsApp(`Bonjour ${MARQUE.nom}, j'ai une idée d'objet à vous décrire.`);
-  const montreRendus = [phare, ...etagere, ...niche].some((o) => o?.rendu);
+  const provisoires = [phare, ...etagere].some((o) => o?.provisoire);
 
   return (
     <div className="vitrine enduit">
@@ -55,9 +55,7 @@ export default function Accueil() {
             </div>
           </div>
           {phare && <MosaiqueAlveoles phare={phare} objets={etagere} />}
-          <p className="mention-apercu">
-            {montreRendus ? "Aperçus 3D, rendus finaux à venir." : "Silhouettes provisoires, rendus à venir."}
-          </p>
+          {provisoires && <p className="mention-apercu">Photos provisoires.</p>}
         </section>
 
         <section id="sur-mesure" className="sur-mesure" aria-labelledby="titre-sur-mesure">

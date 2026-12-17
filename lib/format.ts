@@ -8,9 +8,16 @@ export function formatPrix(dh: number): string {
   return `${nombre.format(dh)} DH`;
 }
 
-/** [120, 80, 45] → « 120 × 80 × 45 mm ». */
-export function formatDimensions([l, p, h]: readonly [number, number, number]): string {
-  return `${nombre.format(l)} × ${nombre.format(p)} × ${nombre.format(h)} mm`;
+const centimetres = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+
+/**
+ * La plus grande cote d'un objet, en centimètres, avec son sens :
+ * [220, 70, 35] → « 22 cm de long », [95, 95, 180] → « 18 cm de haut ».
+ * À égalité, la hauteur l'emporte, puis la longueur.
+ */
+export function formatTaille([l, p, h]: readonly [number, number, number]): string {
+  const [mm, sens] = h >= l && h >= p ? [h, "de haut"] : l >= p ? [l, "de long"] : [p, "de large"];
+  return `${centimetres.format(mm / 10)} cm ${sens}`;
 }
 
 export const LIBELLE_UNIVERS: Record<Univers, string> = {

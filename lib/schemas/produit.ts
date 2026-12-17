@@ -7,7 +7,8 @@ import { materiauSchema } from "./settings";
  */
 
 const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const nomFichier = z.string().regex(/^[a-z0-9][a-z0-9._-]*\.[a-z0-9]+$/, "nom de fichier simple, sans dossier");
+/** Photo principale publiée par l'Atelier : « photo-1.webp », sans dossier ni variante. */
+const nomPhoto = z.string().regex(/^photo-[1-9][0-9]?\.webp$/, "photo-<n>.webp, sans dossier");
 
 export const UNIVERS = ["enfants", "auto-moto"] as const;
 export const universSchema = z.enum(UNIVERS);
@@ -75,32 +76,34 @@ export const produitSchema = z
     materiaux: z.array(materiauSchema).min(1),
     /** Slugs de couleurs définis dans content/settings.json (filaments.*.couleurs). */
     couleurs: z.array(z.string().regex(kebab)).min(1),
-    impression: z.object({
-      minutes: z.number().positive(),
-      filament_g: z.partialRecord(materiauSchema, z.number().positive()),
-      couleurs_ams: z.number().int().min(1).max(16),
-      /** Main d'œuvre (préparation, retrait, finition, emballage) en minutes. */
-      main_oeuvre_min: z.number().nonnegative(),
-    }),
-    /** Composants non imprimés (LED, aimants, vis, inserts…) en DH. */
-    composants_dh: z.number().nonnegative().default(0),
+    /** Encombrement [longueur, largeur, hauteur] en mm : la taille de l'objet, utile au client. */
     dimensions_mm: z.tuple([z.number().nonnegative(), z.number().nonnegative(), z.number().nonnegative()]),
     age_min_ans: z.number().int().min(0).max(18).optional(),
     medias: z.object({
-      rendus: z.array(nomFichier),
-      glb: nomFichier.nullable().default(null),
-      photos: z.array(nomFichier).default([]),
       /**
-       * Vignette de l'objet dans chaque couleur proposée (slug de couleur → fichier,
-       * « apercu-rose-bonbon-600.webp ») : panier, demande et reçu montrent la couleur choisie.
+       * Photos du produit, dans l'ordre (la première est la principale), préparées par
+       * atelier/photos/preparer.py : « photo-1.webp » (1600 px, détourée), et à côté
+       * « photo-1-800.webp » (détourée), « photo-1-fond.webp » et « photo-1-600.webp » (fond chaux).
        */
-      vignettes: z.record(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), nomFichier).default({}),
-    }),
+      photos: z.array(nomPhoto).min(1),
+      /**
+       * Photo de l'objet dans chaque couleur proposée (slug de couleur → fichier de `photos`,
+       * ou sa position à partir de 1) : la fiche et le panier montrent la couleur choisie
+       * (règle 2). Une couleur sans photo est montrée par une pastille, jamais par l'objet
+       * d'une autre couleur.
+       */
+      photos_couleur: z.record(z.string().regex(kebab), z.union([nomPhoto, z.number().int().positive()])).default({}),
+    }).strict(),
+    /** Photos tirées d'aperçus provisoires, pas de l'objet imprimé : une mention le dit. */
+    photos_provisoires: z.boolean().default(false),
     compat_vehicules: z.array(compatVehiculeSchema).default([]),
     options: z.array(optionSchema).default([]),
     droits_confirmes: z.object({ le: z.iso.date(), par: z.string().min(1) }),
     publie: z.boolean(),
   })
+  // Strict : un champ inconnu (temps d'impression, poids de filament, coût…) fait échouer
+  // la validation ; rien de la cuisine interne de l'atelier n'arrive dans le repo public.
+  .strict()
   .superRefine((p, ctx) => {
     const cats = CATEGORIES[p.univers] as readonly string[];
     if (!cats.includes(p.categorie)) {
@@ -118,9 +121,16 @@ export const produitSchema = z
     if (p.univers === "auto-moto" && p.compat_vehicules.length === 0) {
       ctx.addIssue({ code: "custom", path: ["compat_vehicules"], message: "au moins un type de véhicule compatible" });
     }
-    for (const m of Object.keys(p.impression.filament_g)) {
-      if (!p.materiaux.includes(m as (typeof p.materiaux)[number])) {
-        ctx.addIssue({ code: "custom", path: ["impression", "filament_g", m], message: `filament ${m} absent de materiaux` });
+    if (new Set(p.medias.photos).size !== p.medias.photos.length) {
+      ctx.addIssue({ code: "custom", path: ["medias", "photos"], message: "photo en double" });
+    }
+    for (const [couleur, ref] of Object.entries(p.medias.photos_couleur)) {
+      if (!p.couleurs.includes(couleur)) {
+        ctx.addIssue({ code: "custom", path: ["medias", "photos_couleur", couleur], message: `couleur ${couleur} absente de couleurs` });
+      }
+      const connue = typeof ref === "number" ? ref <= p.medias.photos.length : p.medias.photos.includes(ref);
+      if (!connue) {
+        ctx.addIssue({ code: "custom", path: ["medias", "photos_couleur", couleur], message: `photo inconnue : ${ref}` });
       }
     }
     if (p.personnalisable && p.options.length === 0) {
@@ -133,6 +143,13 @@ export const produitSchema = z
   });
 
 export type Produit = z.infer<typeof produitSchema>;
+
+/** Photo (fichier de `medias.photos`) qui montre l'objet dans cette couleur, ou null. */
+export function photoDeCouleur(p: Pick<Produit, "medias">, couleur: string): string | null {
+  const ref = p.medias.photos_couleur[couleur];
+  if (ref === undefined) return null;
+  return typeof ref === "number" ? (p.medias.photos[ref - 1] ?? null) : ref;
+}
 export type ProduitEntree = z.input<typeof produitSchema>;
 export type OptionProduit = z.infer<typeof optionSchema>;
 export type CompatVehicule = z.infer<typeof compatVehiculeSchema>;

@@ -7,7 +7,8 @@
  * Adaptation TIMI : la mosaïque est faite d'alvéoles en étoile à huit
  * branches (khatam). Une grande alvéole porte l'objet phare, les petites les
  * autres objets du catalogue, avec leurs vrais noms et prix. Au défilement,
- * les alvéoles se remplissent en strates, une à une, puis l'objet s'imprime.
+ * les alvéoles se remplissent en strates, une à une, puis la photo de l'objet
+ * se révèle couche par couche.
  * Sans JavaScript ou avec prefers-reduced-motion, tout est montré fini.
  */
 
@@ -58,14 +59,17 @@ export function MosaiqueAlveoles({
           style={{ "--i": i } as CSSProperties}
         >
           <Link href={o.href} className="alveole-lien">
-            <span className="etoile" aria-hidden="true">
+            {/* --echelle : taille relative de l'objet (la grande alvéole phare l'ignore) */}
+            <span className="etoile" aria-hidden="true" style={{ "--echelle": o.echelle } as CSSProperties}>
               <span className="etoile-strates" />
               {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
               <img
                 src={o.image}
-                srcSet={o.imageSrcSet ?? undefined}
+                srcSet={o.imageSrcSet}
                 sizes={i === 0 ? "(max-width: 1080px) 90vw, 560px" : "(max-width: 1080px) 45vw, 280px"}
                 alt=""
+                width={800}
+                height={800}
                 loading="lazy"
                 decoding="async"
                 className="etoile-objet"
@@ -75,6 +79,7 @@ export function MosaiqueAlveoles({
               <span className="alveole-nom">{o.nom}</span>
               <span className="alveole-meta">
                 <span>{o.libelleUnivers}</span>
+                {o.agrandi && <span className="alveole-agrandi">Agrandi</span>}
                 <b>{o.prix}</b>
               </span>
               {i === 0 && o.personnalisable && <span className="alveole-note">Personnalisable</span>}

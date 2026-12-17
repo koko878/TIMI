@@ -10,7 +10,7 @@ import { universSchema } from "@/lib/schemas/produit";
 import { Khatam } from "../Khatam";
 import { universDesLignes } from "../panier/FournisseurPanier";
 import { CadreBoutique } from "./CadreBoutique";
-import { LigneArticle, MentionApercus } from "./LigneArticle";
+import { LigneArticle } from "./LigneArticle";
 import type { DemandeEnregistree } from "./PageCommande";
 
 const sansAbonnement = () => () => {};
@@ -169,7 +169,6 @@ function Ticket({ e }: { e: DemandeEnregistree }) {
             <LigneArticle key={`${l.slug}|${l.couleur.slug}|${l.materiau}`} ligne={l} />
           ))}
         </ul>
-        <MentionApercus lignes={demande.articles} />
       </section>
 
       <dl className="recu-coordonnees">

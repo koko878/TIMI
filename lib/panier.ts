@@ -19,8 +19,16 @@ export interface LignePanier {
   quantite: number;
   couleur: { slug: string; nom: string; hex: string };
   materiau: Materiau;
-  /** Nom de fichier dans public/products/<slug>/. */
+  /**
+   * Photo de l'objet (nom de fichier de medias.photos dans public/products/<slug>/,
+   * « photo-2.webp ») ; la vignette en tire la variante voulue.
+   */
   image: string;
+  /**
+   * Vrai quand `image` montre l'objet dans la couleur choisie. Sinon, la vignette
+   * montre une pastille du filament, jamais l'objet d'une autre couleur (règle 2).
+   */
+  image_en_couleur?: boolean;
 }
 
 export const QUANTITE_MAX = 9;
@@ -41,10 +49,74 @@ const lignePanierSchema = z.object({
   }),
   materiau: materiauSchema,
   image: z.string().max(120).regex(/^[a-z0-9][a-z0-9._-]*\.[a-z0-9]+$/),
+  image_en_couleur: z.boolean().optional(),
 });
 
 /** Pour relire le localStorage sans lui faire confiance. */
 export const panierSchema: z.ZodType<LignePanier[]> = z.array(lignePanierSchema).max(50);
+
+/**
+ * Ce que le catalogue publié dit de chaque produit, pour revoir un panier relu du
+ * navigateur (règle 8) : prix, nom, couleurs par matériau, photo de chaque couleur.
+ */
+export type ReferencePanier = Record<
+  string,
+  {
+    univers: Univers;
+    nom: string;
+    prix_dh: number;
+    /** Couleurs proposées dans chaque matériau. */
+    materiaux: Partial<Record<Materiau, { slug: string; nom: string; hex: string }[]>>;
+    /** Photo (« photo-2.webp ») qui montre l'objet dans une couleur. */
+    photos_couleur: Record<string, string>;
+    /** Photo principale, quand aucune ne montre la couleur choisie. */
+    photo: string;
+  }
+>;
+
+/**
+ * Remet un panier relu du navigateur d'accord avec le catalogue : le prix, le nom,
+ * l'univers, la couleur et la photo viennent du catalogue, jamais du stockage. Une
+ * ligne dont le produit n'est plus publié, ou dont le matériau ou la couleur n'est
+ * plus proposé, est retirée. Renvoie le même tableau si rien ne change.
+ */
+export function reconcilier(lignes: LignePanier[], ref: ReferencePanier): LignePanier[] {
+  let change = false;
+  const sortie: LignePanier[] = [];
+  for (const l of lignes) {
+    const p = ref[l.slug];
+    const couleur = p?.materiaux[l.materiau]?.find((c) => c.slug === l.couleur.slug);
+    if (!p || !couleur) {
+      change = true;
+      continue;
+    }
+    const photo = p.photos_couleur[couleur.slug];
+    const juste: LignePanier = {
+      slug: l.slug,
+      univers: p.univers,
+      nom: p.nom,
+      prix_unitaire_dh: p.prix_dh,
+      quantite: l.quantite,
+      couleur: { slug: couleur.slug, nom: couleur.nom, hex: couleur.hex },
+      materiau: l.materiau,
+      image: photo ?? p.photo,
+      image_en_couleur: photo !== undefined,
+    };
+    if (
+      juste.univers !== l.univers ||
+      juste.nom !== l.nom ||
+      juste.prix_unitaire_dh !== l.prix_unitaire_dh ||
+      juste.couleur.nom !== l.couleur.nom ||
+      juste.couleur.hex !== l.couleur.hex ||
+      juste.image !== l.image ||
+      juste.image_en_couleur !== l.image_en_couleur
+    ) {
+      change = true;
+    }
+    sortie.push(juste);
+  }
+  return change ? sortie : lignes;
+}
 
 function borner(q: number): number {
   if (!Number.isFinite(q)) return 0;

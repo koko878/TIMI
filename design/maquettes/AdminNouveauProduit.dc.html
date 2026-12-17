@@ -58,24 +58,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 
-<section aria-label="Analyse et prix" style="flex: 1 1 380px; background: #FFFFFF; border: 2px solid #141414; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700">01 · LU DANS LE FICHIER</span>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Temps d'impression</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">3 h 00</div></div>
-<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Filament</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">60 g PLA</div></div>
-<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Dimensions</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">[L x l x h]</div></div>
-<div style="background: #F3F0E8; border-radius: 16px; padding: 14px"><div style="font-size: 13px; color: #4A4740">Couleurs AMS</div><div style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700">1</div></div>
-</div>
-<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; margin-top: 6px">02 · PRIX (FORMULES DU BUSINESS CASE)</span>
-<div style="display: flex; justify-content: space-between; font-size: 16px"><span style="color: #4A4740">Coût de revient</span><strong style="font-family: 'Space Mono', monospace">{{costLabel}}</strong></div>
+<section aria-label="Prix" style="flex: 1 1 380px; background: #FFFFFF; border: 2px solid #141414; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; margin-top: 6px">01 · PRIX DE VENTE (FIXÉ À LA MAIN)</span>
 <div role="group" aria-label="Prix de vente" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{prices}}" as="p" hint-placeholder-count="3">
 <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button>
 </sc-for>
-</div>
-<div style="{{marginBox}}">
-<div style="display: flex; justify-content: space-between; font-weight: 700"><span>Marge unitaire</span><span style="font-family: 'Space Mono', monospace">{{marginLabel}}</span></div>
-<div style="font-size: 14px; margin-top: 4px">{{marginHint}}</div>
 </div>
 </section>
 
@@ -139,7 +127,6 @@ button,input,textarea,select{font:inherit;color:inherit}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
-const BASE_COST = 63.5;
 const SHOTS = [
 ['studio','Rendu studio','background: #FFFFFF; background-image: radial-gradient(circle at 50% 40%, #FFFFFF, #E9E6DE);',130,false],
 ['chambre','Ambiance chambre','background: linear-gradient(#FFE3EF 0 68%, #F1E6C8 68% 72%, #FFF6DC 72%);',110,false],
@@ -151,11 +138,7 @@ class Component extends DCLogic {
 constructor(props){ super(props); this.state = { file: true, price: 99, picked: ['studio','chambre','tour'], color: '#1FB57A', rights: false, published: false }; }
 renderVals() {
 const s = this.state;
-const cost = BASE_COST + s.price * 0.01;
-const margin = s.price - cost;
-const pct = Math.round(margin / s.price * 100);
-const good = pct >= 30;
-const prices = [89, 99, 109].map(p => ({ label: p + ' DH' + (p === 99 ? ' · conseillé' : ''), on: s.price === p, pick: () => this.setState({ price: p, published: false }), style: 'padding: 11px 16px; border-radius: 999px; border: 2px solid #141414; cursor: pointer; font-weight: 700; font-size: 15px; background: ' + (s.price === p ? '#141414; color: #FFFFFF' : '#FFFFFF; color: #141414') }));
+const prices = [89, 99, 109].map(p => ({ label: p + ' DH', on: s.price === p, pick: () => this.setState({ price: p, published: false }), style: 'padding: 11px 16px; border-radius: 999px; border: 2px solid #141414; cursor: pointer; font-weight: 700; font-size: 15px; background: ' + (s.price === p ? '#141414; color: #FFFFFF' : '#FFFFFF; color: #141414') }));
 const shots = SHOTS.map(([id, label, scene, size, is360]) => { const on = s.picked.includes(id); return { label, is360, size, on,
 aria: label + (on ? ', retenue' : ', non retenue'),
 state: on ? 'retenue' : 'écartée',
@@ -169,11 +152,7 @@ return {
 noFile: !s.file, hasFile: s.file,
 load: () => this.setState({ file: true }),
 reset: () => this.setState({ file: false, published: false }),
-costLabel: cost.toFixed(1).replace('.', ',') + ' DH',
 prices,
-marginLabel: margin.toFixed(0) + ' DH · ' + pct + ' %',
-marginHint: good ? 'Bonne marge pour un produit catalogue.' : 'Marge faible : la livraison et les refus mangent le bénéfice. Monte le prix ou garde-le en produit d’appel.',
-marginBox: 'border-radius: 16px; padding: 14px 16px; border: 2px solid #141414; background: ' + (good ? '#DDF6EA' : '#FFE6D4'),
 shots, colors, color: s.color,
 photoCount: s.picked.length + ' sur 4 retenues',
 rights: s.rights,

@@ -4,8 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { calculerCout, entreeDepuisProduit, marge } from "@/lib/prix";
-import { produitSchema, UNIVERS, type ProduitEntree } from "@/lib/schemas/produit";
+import { photoDeCouleur, produitSchema, UNIVERS, type ProduitEntree } from "@/lib/schemas/produit";
 import { settingsSchema } from "@/lib/schemas/settings";
 
 const RACINE = process.cwd();
@@ -45,21 +44,10 @@ describe.each(fichiers)("content/products/%s", (fichier) => {
     expect(absentes).toEqual([]);
   });
 
-  it("tient dans le volume utile de l'imprimante", () => {
-    const vol = settings.imprimante.volume_mm;
-    p.dimensions_mm.forEach((d, i) => expect(d).toBeLessThanOrEqual(vol[i]));
-  });
-
-  if (p.publie) {
-    it("marge ≥ marge_min (30 %) à son prix affiché", () => {
-      const cout = calculerCout(entreeDepuisProduit(p), p.prix_dh, settings).total;
-      expect(marge(p.prix_dh, cout)).toBeGreaterThanOrEqual(settings.marge_min);
-    });
-  }
-
   it("les médias référencés existent dans public/products/<slug>/", () => {
     const dossier = path.join(RACINE, "public/products", p.slug);
-    const refs = [...p.medias.rendus, ...p.medias.photos, ...(p.medias.glb ? [p.medias.glb] : [])];
+    const variantes = (f: string) => [f, ...["-800", "-fond", "-600"].map((v) => f.replace(/\.webp$/, `${v}.webp`))];
+    const refs = p.medias.photos.flatMap(variantes);
     const manquants = refs.filter((f) => !fs.existsSync(path.join(dossier, f)));
     expect(manquants).toEqual([]);
   });
@@ -76,9 +64,8 @@ describe("produitSchema : cas négatifs", () => {
     description: "Un dragon articulé imprimé d'une seule pièce.",
     materiaux: ["PLA"],
     couleurs: ["vert"],
-    impression: { minutes: 180, filament_g: { PLA: 60 }, couleurs_ams: 1, main_oeuvre_min: 10 },
     dimensions_mm: [200, 60, 30],
-    medias: { rendus: ["studio.webp"], glb: "model.glb", photos: [] },
+    medias: { photos: ["photo-1.webp", "photo-2.webp"], photos_couleur: { vert: "photo-1.webp" } },
     compat_vehicules: [],
     options: [],
     droits_confirmes: { le: "2026-11-29", par: "hamza" },
@@ -92,7 +79,7 @@ describe("produitSchema : cas négatifs", () => {
     categorie: "supports",
     materiaux: ["ASA"],
     couleurs: ["noir"],
-    impression: { minutes: 95, filament_g: { ASA: 45 }, couleurs_ams: 1, main_oeuvre_min: 8 },
+    medias: { photos: ["photo-1.webp"], photos_couleur: { noir: 1 } },
     compat_vehicules: [{ type: "moto" }],
   };
 
@@ -102,20 +89,12 @@ describe("produitSchema : cas négatifs", () => {
   });
 
   it("univers Enfants en PETG refusé", () => {
-    const r = produitSchema.safeParse({
-      ...base,
-      materiaux: ["PETG"],
-      impression: { ...base.impression, filament_g: { PETG: 60 } },
-    });
+    const r = produitSchema.safeParse({ ...base, materiaux: ["PETG"] });
     expect(r.success).toBe(false);
   });
 
   it("univers Enfants en PLA + PETG refusé", () => {
-    const r = produitSchema.safeParse({
-      ...base,
-      materiaux: ["PLA", "PETG"],
-      impression: { ...base.impression, filament_g: { PLA: 50, PETG: 10 } },
-    });
+    const r = produitSchema.safeParse({ ...base, materiaux: ["PLA", "PETG"] });
     expect(r.success).toBe(false);
   });
 
@@ -153,13 +132,36 @@ describe("produitSchema : cas négatifs", () => {
     expect(produitSchema.safeParse(sans).success).toBe(false);
   });
 
-  it("filament d'un matériau absent de materiaux refusé", () => {
-    const r = produitSchema.safeParse({ ...base, impression: { ...base.impression, filament_g: { PLA: 50, TPU: 10 } } });
-    expect(r.success).toBe(false);
+  it("champ inconnu refusé : les données d'impression et les coûts restent à l'atelier", () => {
+    expect(produitSchema.safeParse({ ...base, impression: { duree: 180 } }).success).toBe(false);
+    expect(produitSchema.safeParse({ ...base, cout_dh: 12 }).success).toBe(false);
+    expect(produitSchema.safeParse({ ...base, medias: { ...base.medias, glb: "modele.glb" } }).success).toBe(false);
   });
 
   it("média avec chemin de dossier refusé", () => {
-    const r = produitSchema.safeParse({ ...base, medias: { ...base.medias, rendus: ["../secret.webp"] } });
+    const r = produitSchema.safeParse({ ...base, medias: { ...base.medias, photos: ["../photo-1.webp"] } });
     expect(r.success).toBe(false);
+  });
+
+  it("aucune photo refusé, et ni modèle 3D ni rendu comme photo", () => {
+    expect(produitSchema.safeParse({ ...base, medias: { photos: [] } }).success).toBe(false);
+    expect(produitSchema.safeParse({ ...base, medias: { photos: ["modele.glb"] } }).success).toBe(false);
+    expect(produitSchema.safeParse({ ...base, medias: { photos: ["apercu.webp"] } }).success).toBe(false);
+  });
+
+  it("photos_couleur : couleur hors catalogue ou photo inconnue refusée", () => {
+    const avec = (photos_couleur: Record<string, string | number>) =>
+      produitSchema.safeParse({ ...base, medias: { ...base.medias, photos_couleur } }).success;
+    expect(avec({ vert: 2 })).toBe(true);
+    expect(avec({ vert: 3 })).toBe(false);
+    expect(avec({ vert: "photo-9.webp" })).toBe(false);
+    expect(avec({ lilas: "photo-1.webp" })).toBe(false);
+  });
+
+  it("photoDeCouleur : par fichier ou par position, sinon null", () => {
+    const p = produitSchema.parse({ ...base, medias: { ...base.medias, photos_couleur: { vert: 2 } } });
+    expect(photoDeCouleur(p, "vert")).toBe("photo-2.webp");
+    expect(photoDeCouleur(produitSchema.parse(base), "vert")).toBe("photo-1.webp");
+    expect(photoDeCouleur(p, "bleu")).toBeNull();
   });
 });

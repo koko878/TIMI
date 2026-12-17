@@ -9,11 +9,8 @@ import "@fontsource-variable/baloo-2/index.css";
 import "@fontsource/pacifico/latin-400.css";
 import "./globals.css";
 import "@/components/timi/vitrine.css";
-import { MotifsCouches } from "@/components/timi/boutique/MotifsCouches";
-import { FournisseurSilhouettes } from "@/components/timi/boutique/Silhouettes";
-import { lireSilhouettes } from "@/components/timi/boutique/vue.server";
 import { FournisseurPanier } from "@/components/timi/panier/FournisseurPanier";
-import { lireSettings } from "@/lib/catalogue";
+import { lireSettings, referencePanier } from "@/lib/catalogue";
 import { MARQUE } from "@/lib/marque";
 
 export const metadata: Metadata = {
@@ -36,11 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr">
       <body className="min-h-dvh">
-        <MotifsCouches />
-        <FournisseurSilhouettes valeur={lireSilhouettes()}>
-          {/* Panier global (localStorage) et son tiroir, accessibles depuis toutes les pages. */}
-          <FournisseurPanier livraison_dh={lireSettings().livraison.facturee_client_dh}>{children}</FournisseurPanier>
-        </FournisseurSilhouettes>
+        {/* Panier global (localStorage) et son tiroir, accessibles depuis toutes les pages. */}
+        <FournisseurPanier livraison_dh={lireSettings().livraison.facturee_client_dh} catalogue={referencePanier()}>
+          {children}
+        </FournisseurPanier>
       </body>
     </html>
   );

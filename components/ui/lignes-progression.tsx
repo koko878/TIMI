@@ -7,7 +7,7 @@
  * se remplit pendant que l'objet reste dans la niche. Pas de gsap, pas de
  * three r128 : une animation CSS et un événement de fin suffisent. La bulle
  * d'émail et le titre lettre par lettre de Lumina vivent dans la niche
- * (components/timi/Niche3D.tsx et components/timi/vitrine.css).
+ * (components/timi/Niche.tsx et components/timi/vitrine.css).
  */
 
 import type { CSSProperties } from "react";

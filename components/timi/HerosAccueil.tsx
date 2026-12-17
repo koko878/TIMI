@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BasculeUnivers, type Porte } from "@/components/ui/bascule-univers";
 import { LignesProgression } from "@/components/ui/lignes-progression";
 import { Fleche } from "./Fleche";
-import { Niche3D } from "./Niche3D";
+import { Niche } from "./Niche";
 import { useMouvementReduit } from "./useMouvementReduit";
 import type { ObjetVitrine } from "./vitrine";
 
@@ -109,11 +109,11 @@ export function HerosAccueil({ objets, lienIdee }: { objets: readonly ObjetVitri
         </Link>
       </div>
 
-      <Niche3D
+      <Niche
         className="heros-champ"
         objet={objet}
         objets={objets}
-        origineBulle={objet.univers === "auto-moto" ? "0% 100%" : "0% 100%"}
+        origineBulle="0% 100%"
         pied={
           objets.length > 1 && (
             <LignesProgression

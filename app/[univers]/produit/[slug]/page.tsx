@@ -8,7 +8,7 @@ import { PiedDePage } from "@/components/timi/PiedDePage";
 import { FicheProduit } from "@/components/timi/boutique/FicheProduit";
 import { vuesProduits } from "@/components/timi/boutique/vue.server";
 import { lireSettings, produitsPublies } from "@/lib/catalogue";
-import { mediaProduit } from "@/lib/chemins";
+import { mediaProduit, variantePhoto } from "@/lib/chemins";
 import { universSchema } from "@/lib/schemas/produit";
 
 export const dynamicParams = false;
@@ -39,7 +39,8 @@ export async function generateMetadata({ params }: PageProps<"/[univers]/produit
       description,
       type: "website",
       locale: "fr_MA",
-      images: p.image.endsWith(".svg") ? undefined : [mediaProduit(p.slug, p.image)],
+      // Partage : la photo principale sur fond chaux (un fond transparent s'affiche mal dans les aperçus de lien).
+      images: [mediaProduit(p.slug, variantePhoto(p.photos[0].fichier, "fond"))],
     },
   };
 }

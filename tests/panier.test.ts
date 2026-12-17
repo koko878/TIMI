@@ -7,9 +7,12 @@ import {
   cleLigne,
   nombreArticles,
   panierSchema,
+  reconcilier,
   retirer,
   totaux,
+  type ReferencePanier,
 } from "@/lib/panier";
+import { formatTaille } from "@/lib/format";
 import { boitier, ligne } from "./fixtures/lignes";
 
 describe("cleLigne", () => {
@@ -130,5 +133,65 @@ describe("panierSchema (localStorage non fiable)", () => {
   ];
   it.each(corrompus)("rejette : %s", (_nom, donnees) => {
     expect(panierSchema.safeParse(donnees).success).toBe(false);
+  });
+});
+
+describe("reconcilier", () => {
+  const ref: ReferencePanier = {
+    "dragon-articule": {
+      univers: "enfants",
+      nom: "Dragon articulé",
+      prix_dh: 99,
+      materiaux: {
+        PLA: [
+          { slug: "rose-bonbon", nom: "Rose bonbon", hex: "#FF5DA2" },
+          { slug: "vert", nom: "Vert", hex: "#3DBE6E" },
+        ],
+      },
+      photos_couleur: { "rose-bonbon": "photo-2.webp" },
+      photo: "photo-1.webp",
+    },
+  };
+
+  it("reprend prix, nom et photo du catalogue, jamais du stockage", () => {
+    const [l] = reconcilier([ligne({ prix_unitaire_dh: 1, nom: "Truqué", image: "x.webp" })], ref);
+    expect(l.prix_unitaire_dh).toBe(99);
+    expect(l.nom).toBe("Dragon articulé");
+    expect(l.image).toBe("photo-2.webp");
+    expect(l.image_en_couleur).toBe(true);
+  });
+
+  it("ne prétend pas montrer la couleur quand aucune photo ne la montre", () => {
+    const [l] = reconcilier([ligne({ couleur: { slug: "vert", nom: "Vert", hex: "#000000" }, image_en_couleur: true })], ref);
+    expect(l.image).toBe("photo-1.webp");
+    expect(l.image_en_couleur).toBe(false);
+    expect(l.couleur.hex).toBe("#3DBE6E");
+  });
+
+  it("retire les lignes sans produit, matériau ou couleur au catalogue", () => {
+    const l = reconcilier(
+      [
+        boitier(),
+        ligne({ materiau: "PETG" }),
+        ligne({ couleur: { slug: "lilas", nom: "Lilas", hex: "#B39DDB" } }),
+      ],
+      ref,
+    );
+    expect(l).toEqual([]);
+  });
+
+  it("renvoie le même tableau quand tout est déjà juste", () => {
+    const lignes = [ligne({ image: "photo-2.webp", image_en_couleur: true })];
+    expect(reconcilier(lignes, ref)).toBe(lignes);
+  });
+});
+
+describe("formatTaille", () => {
+  it("donne la plus grande cote en cm avec son sens", () => {
+    expect(formatTaille([220, 70, 35])).toBe("22 cm de long");
+    expect(formatTaille([95, 95, 180])).toBe("18 cm de haut");
+    expect(formatTaille([150, 60, 150])).toBe("15 cm de haut");
+    expect(formatTaille([20, 20, 25])).toBe("2,5 cm de haut");
+    expect(formatTaille([40, 90, 30])).toBe("9 cm de large");
   });
 });
